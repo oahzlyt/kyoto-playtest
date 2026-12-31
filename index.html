@@ -316,7 +316,7 @@
       box-shadow: 0 0 0 1.5px #ffffff;
     }
 
-    /* Interactive Center Box with Hover / Tap City Baseline Tooltip */
+    /* Center Box + Interactive City Baseline Tooltip */
     .center-box {
       grid-column: 2 / 4;
       grid-row: 2 / 4;
@@ -327,13 +327,18 @@
       text-align: center;
       padding: 16px;
       border: 0.5px solid var(--hairline);
+      position: relative;
+      cursor: help;
       background:
         linear-gradient(to right, rgba(212,210,204,0.2) 1px, transparent 1px) 0 0 / 24px 24px,
         linear-gradient(to bottom, rgba(212,210,204,0.2) 1px, transparent 1px) 0 0 / 24px 24px;
-      position: relative;
-      cursor: help;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .center-box:hover,
+    .center-box.show-baseline {
+      border-color: var(--ink);
+      background-color: #faf9f6;
     }
 
     .center-box .title {
@@ -361,84 +366,64 @@
       line-height: 1.45;
     }
 
-    .baseline-trigger {
+    .baseline-hint {
       margin-top: 10px;
       font-family: var(--mono);
-      font-size: 8.8px;
+      font-size: 8.5px;
       letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--muted);
-      border-bottom: 1px dashed var(--muted);
-      padding-bottom: 1px;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      border: 0.5px solid var(--hairline);
+      padding: 2px 6px;
+      background: rgba(255, 255, 255, 0.85);
     }
 
-    .center-box:hover .baseline-trigger,
-    .center-box.is-open .baseline-trigger {
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
-    /* Overlay Tooltip inside Center Box */
-    .baseline-tooltip {
+    .baseline-overlay {
       position: absolute;
-      inset: 6px;
+      inset: 0;
       background: rgba(24, 24, 24, 0.96);
       color: #f6f5f1;
-      padding: 14px 14px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       text-align: left;
-      font-family: var(--mono);
-      font-size: 9.2px;
-      line-height: 1.5;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s ease;
       z-index: 10;
     }
 
-    .center-box:hover .baseline-tooltip,
-    .center-box.is-open .baseline-tooltip {
+    .center-box:hover .baseline-overlay,
+    .center-box.show-baseline .baseline-overlay {
       opacity: 1;
       pointer-events: auto;
-      transform: translateY(0);
     }
 
-    .bt-title {
+    .baseline-overlay .bl-title {
+      font-family: var(--mono);
       font-size: 9.5px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.08em;
-      border-bottom: 0.5px solid rgba(255, 255, 255, 0.28);
+      text-transform: uppercase;
+      color: #d4d2cc;
+      border-bottom: 0.5px solid rgba(255,255,255,0.25);
       padding-bottom: 4px;
       margin-bottom: 7px;
-      color: #ffffff;
-    }
-
-    .bt-list {
-      margin-top: 6px;
       display: flex;
-      flex-direction: column;
-      gap: 3px;
-      font-size: 8.8px;
-      color: #e2e0d8;
+      justify-content: space-between;
     }
 
-    .bt-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      margin-right: 5px;
-      vertical-align: middle;
+    .baseline-overlay p {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: #f1efe9;
     }
 
-    .bt-hint {
-      margin-top: 8px;
-      font-size: 7.8px;
-      color: #a9a79f;
-      text-align: right;
+    .baseline-overlay em {
+      font-style: italic;
+      color: #ffffff;
     }
 
     .legend {
@@ -472,7 +457,7 @@
       display: inline-block;
     }
 
-    /* Right Panel: 58mm Thermal Receipt (Unchanged!) */
+    /* Right Panel: 58mm Thermal Receipt (Unchanged) */
     .receipt-container {
       display: flex;
       flex-direction: column;
@@ -671,22 +656,20 @@
         <span id="flyingSummary"></span>
       </div>
       <div class="chart-wrapper" id="chartGrid">
-        <div class="center-box" id="centerBox" title="Hover or tap to read Kyoto 794 AD City Baseline">
+        <div class="center-box" id="centerBox" title="Hover or tap for City Baseline">
           <div class="title">HEIAN-KYŌ<br>794 AD GRID</div>
           <div class="axis">S (Top) / N (Bottom)<br>E (Right) / W (Left)</div>
           <div class="dynamic-note" id="centerNote"></div>
-          <div class="baseline-trigger">ⓘ CITY BASELINE (HOVER / TAP)</div>
+          <div class="baseline-hint">? City Baseline</div>
 
-          <div class="baseline-tooltip" id="baselineTooltip">
-            <div class="bt-title">CITY BASELINE · HEIAN-KYŌ (794 AD)</div>
-            <div>Originally anchored in <strong>Si (巳 · Tian Liang)</strong>—a defensive grid built on rules, hierarchy, and protective shelter.</div>
-            <div class="bt-list">
-              <div><span class="bt-dot" style="background:var(--lu)"></span><strong>Lu (申):</strong> Safeguarding inner territory &amp; belonging.</div>
-              <div><span class="bt-dot" style="background:var(--quan)"></span><strong>Quan (戌):</strong> Imposing order on external forces.</div>
-              <div><span class="bt-dot" style="background:var(--ke)"></span><strong>Ke (子):</strong> Maintaining resilient, dignified structure.</div>
-              <div><span class="bt-dot" style="background:var(--ji)"></span><strong>Ji (丑):</strong> Exposed depletion near the NE Kimon edge.</div>
+          <div class="baseline-overlay">
+            <div class="bl-title">
+              <span>City Baseline (794 AD)</span>
+              <span>原盤解讀</span>
             </div>
-            <div class="bt-hint">Tap outside or move cursor away to close</div>
+            <p>
+              On its original chart, Heian-kyō sits in the southeast palace of <em>Tian Liang</em> (天梁)—a city built on rules, hierarchy, and protective shelter. Its four fixed markers reveal the Emperor’s priorities: safeguarding inner territory (<em>Lu</em> in the west-southwest), imposing order on external forces (<em>Quan</em> in the west-northwest), maintaining a resilient, dignified structure (<em>Ke</em> in the north), and managing a persistent, exposed point of depletion near the northeast (<em>Ji</em>). Rotating the chart means testing how other bodies navigate this defensive architecture.
+            </p>
           </div>
         </div>
       </div>
@@ -703,7 +686,7 @@
       </div>
     </section>
 
-    <!-- Right Panel: 58mm Thermal Receipt -->
+    <!-- Right Panel: 58mm Receipt -->
     <aside class="receipt-container">
       <div class="receipt" id="receiptOutput"></div>
       <button class="print-btn" onclick="window.print()">[ PRINT Rx ]</button>
@@ -879,16 +862,6 @@
       rxNumber: 42
     };
 
-    // Tap/click toggle for touch devices (phones & iPads)
-    const centerBox = document.getElementById("centerBox");
-    centerBox.addEventListener("click", (e) => {
-      e.stopPropagation();
-      centerBox.classList.toggle("is-open");
-    });
-    document.addEventListener("click", () => {
-      centerBox.classList.remove("is-open");
-    });
-
     function getRotatedPalaceTheme(originId, targetId) {
       const oIdx = RING_ORDER.indexOf(originId);
       const tIdx = RING_ORDER.indexOf(targetId);
@@ -919,6 +892,16 @@
         el.style.background = `linear-gradient(135deg, ${c1} 50%, ${c2} 50%)`;
       }
     }
+
+    // Touch / Click toggle for City Baseline overlay on mobile
+    const centerBox = document.getElementById("centerBox");
+    centerBox.addEventListener("click", (e) => {
+      e.stopPropagation();
+      centerBox.classList.toggle("show-baseline");
+    });
+    document.addEventListener("click", () => {
+      centerBox.classList.remove("show-baseline");
+    });
 
     const presetContainer = document.getElementById("presetButtons");
     PRESETS.forEach(p => {
