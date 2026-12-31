@@ -187,6 +187,7 @@
       grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(4, 1fr);
       background: var(--paper);
+      position: relative;
     }
 
     .palace {
@@ -315,6 +316,7 @@
       box-shadow: 0 0 0 1.5px #ffffff;
     }
 
+    /* Interactive Center Box with Hover / Tap City Baseline Tooltip */
     .center-box {
       grid-column: 2 / 4;
       grid-row: 2 / 4;
@@ -323,11 +325,15 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 14px;
+      padding: 16px;
       border: 0.5px solid var(--hairline);
       background:
         linear-gradient(to right, rgba(212,210,204,0.2) 1px, transparent 1px) 0 0 / 24px 24px,
         linear-gradient(to bottom, rgba(212,210,204,0.2) 1px, transparent 1px) 0 0 / 24px 24px;
+      position: relative;
+      cursor: help;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .center-box .title {
@@ -335,60 +341,104 @@
       font-size: 11px;
       letter-spacing: 0.12em;
       font-weight: 600;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .center-box .axis {
       font-family: var(--mono);
-      font-size: 8.5px;
+      font-size: 9px;
       color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .center-box .baseline {
-      margin-top: 8px;
-      padding-top: 7px;
-      border-top: 0.5px solid var(--hairline);
-      font-family: var(--mono);
-      font-size: 8.2px;
-      color: #4c4b47;
       line-height: 1.45;
-      max-width: 220px;
-    }
-
-    .center-box .baseline strong {
-      color: var(--ink);
-      display: block;
-      margin-bottom: 2px;
-      letter-spacing: 0.04em;
-    }
-
-    .center-box .baseline-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px 8px;
-      margin-top: 4px;
-      text-align: left;
-      font-size: 7.8px;
-    }
-
-    .b-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      margin-right: 3px;
-      vertical-align: middle;
     }
 
     .center-box .dynamic-note {
-      margin-top: 8px;
+      margin-top: 10px;
       font-family: var(--mono);
-      font-size: 9px;
+      font-size: 9.5px;
       color: var(--ink);
-      border-top: 0.5px dashed var(--hairline);
-      padding-top: 6px;
-      line-height: 1.4;
+      border-top: 0.5px solid var(--hairline);
+      padding-top: 8px;
+      line-height: 1.45;
+    }
+
+    .baseline-trigger {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 8.8px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border-bottom: 1px dashed var(--muted);
+      padding-bottom: 1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .center-box:hover .baseline-trigger,
+    .center-box.is-open .baseline-trigger {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Overlay Tooltip inside Center Box */
+    .baseline-tooltip {
+      position: absolute;
+      inset: 6px;
+      background: rgba(24, 24, 24, 0.96);
+      color: #f6f5f1;
+      padding: 14px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 9.2px;
+      line-height: 1.5;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 10;
+    }
+
+    .center-box:hover .baseline-tooltip,
+    .center-box.is-open .baseline-tooltip {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .bt-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.28);
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+      color: #ffffff;
+    }
+
+    .bt-list {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 8.8px;
+      color: #e2e0d8;
+    }
+
+    .bt-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .bt-hint {
+      margin-top: 8px;
+      font-size: 7.8px;
+      color: #a9a79f;
+      text-align: right;
     }
 
     .legend {
@@ -422,7 +472,7 @@
       display: inline-block;
     }
 
-    /* Right Panel: 58mm Thermal Receipt (UNCHANGED) */
+    /* Right Panel: 58mm Thermal Receipt (Unchanged!) */
     .receipt-container {
       display: flex;
       flex-direction: column;
@@ -621,20 +671,23 @@
         <span id="flyingSummary"></span>
       </div>
       <div class="chart-wrapper" id="chartGrid">
-        <div class="center-box">
+        <div class="center-box" id="centerBox" title="Hover or tap to read Kyoto 794 AD City Baseline">
           <div class="title">HEIAN-KYŌ<br>794 AD GRID</div>
-          <div class="axis">S (Top) / N (Bottom) · E (Right) / W (Left)</div>
-          <div class="baseline">
-            <strong>CITY BASELINE · 城之原盤</strong>
-            原命巳・天梁 (Rules & Shelter)
-            <div class="baseline-grid">
-              <span><i class="b-dot" style="background:var(--lu)"></i>申祿 Territory</span>
-              <span><i class="b-dot" style="background:var(--quan)"></i>戌權 Order</span>
-              <span><i class="b-dot" style="background:var(--ke)"></i>子科 Structure</span>
-              <span><i class="b-dot" style="background:var(--ji)"></i>丑忌 Depletion</span>
-            </div>
-          </div>
+          <div class="axis">S (Top) / N (Bottom)<br>E (Right) / W (Left)</div>
           <div class="dynamic-note" id="centerNote"></div>
+          <div class="baseline-trigger">ⓘ CITY BASELINE (HOVER / TAP)</div>
+
+          <div class="baseline-tooltip" id="baselineTooltip">
+            <div class="bt-title">CITY BASELINE · HEIAN-KYŌ (794 AD)</div>
+            <div>Originally anchored in <strong>Si (巳 · Tian Liang)</strong>—a defensive grid built on rules, hierarchy, and protective shelter.</div>
+            <div class="bt-list">
+              <div><span class="bt-dot" style="background:var(--lu)"></span><strong>Lu (申):</strong> Safeguarding inner territory &amp; belonging.</div>
+              <div><span class="bt-dot" style="background:var(--quan)"></span><strong>Quan (戌):</strong> Imposing order on external forces.</div>
+              <div><span class="bt-dot" style="background:var(--ke)"></span><strong>Ke (子):</strong> Maintaining resilient, dignified structure.</div>
+              <div><span class="bt-dot" style="background:var(--ji)"></span><strong>Ji (丑):</strong> Exposed depletion near the NE Kimon edge.</div>
+            </div>
+            <div class="bt-hint">Tap outside or move cursor away to close</div>
+          </div>
         </div>
       </div>
 
@@ -650,7 +703,7 @@
       </div>
     </section>
 
-    <!-- Right Panel: 58mm Receipt -->
+    <!-- Right Panel: 58mm Thermal Receipt -->
     <aside class="receipt-container">
       <div class="receipt" id="receiptOutput"></div>
       <button class="print-btn" onclick="window.print()">[ PRINT Rx ]</button>
@@ -826,6 +879,16 @@
       rxNumber: 42
     };
 
+    // Tap/click toggle for touch devices (phones & iPads)
+    const centerBox = document.getElementById("centerBox");
+    centerBox.addEventListener("click", (e) => {
+      e.stopPropagation();
+      centerBox.classList.toggle("is-open");
+    });
+    document.addEventListener("click", () => {
+      centerBox.classList.remove("is-open");
+    });
+
     function getRotatedPalaceTheme(originId, targetId) {
       const oIdx = RING_ORDER.indexOf(originId);
       const tIdx = RING_ORDER.indexOf(targetId);
@@ -938,7 +1001,7 @@
         `Role Stem: ${origin.stem}干 (${origin.branch}) — 4/4 Complete`;
 
       document.getElementById("centerNote").innerHTML =
-        `<strong>ACTIVE ORIGIN</strong>: ${origin.stem}${origin.branch} · ${origin.star} (${origin.dir})`;
+        `<strong>ORIGIN</strong>: ${origin.stem}${origin.branch} · ${origin.star}<br>(${origin.dir})`;
 
       const grid = document.getElementById("chartGrid");
       grid.querySelectorAll(".palace").forEach(el => el.remove());
