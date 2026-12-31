@@ -505,4 +505,291 @@
       { id: "mao",  branch: "卯", name: "Mao",  dir: "DUE EAST (正東)",     star: "天機", enStar: "Tian Ji",    palace: "Career / Flow",   row: 3, col: 1, tags: "moving-outside-guard", lens: "Adaptive and restless, tracing shifting light, water currents, and improvised paths." },
       { id: "xu",   branch: "戌", name: "Xu",   dir: "WEST-NORTH (西偏北)", star: "貪狼", enStar: "Tan Lang",   palace: "Desire / Market", row: 3, col: 4, tags: "moving-inside-act",    lens: "Curious and tactile, pulled toward signage, displays, and fleeting street encounters." },
       { id: "yin",  branch: "寅", name: "Yin",  dir: "EAST-NORTH (東偏北)", star: "太陽", enStar: "Tai Yang",   palace: "Open Square",     row: 4, col: 1, tags: "moving-inside-guard",  lens: "Outward-facing, tracking where morning exposure and public visibility gather." },
-      { id: "chou", branch: "丑", name
+      { id: "chou", branch: "丑", name: "Chou", dir: "NORTH-EAST (北偏東)", star: "太陰", enStar: "Tai Yin",    palace: "Inner Mind",      row: 4, col: 2, tags: "still-outside-observe",lens: "Quiet and receptive, pausing at shaded corners or calm pockets where attention lingers." },
+      { id: "zi",   branch: "子", name: "Zi",   dir: "DUE NORTH (正北)",    star: "天府", enStar: "Tian Fu",    palace: "Archive / Store", row: 4, col: 3, tags: "still-outside-act",    lens: "Grounded and storing, watching how objects, water, and quietness accumulate in place." },
+      { id: "hai",  branch: "亥", name: "Hai",  dir: "NORTH-WEST (北偏西)", star: "天同", enStar: "Tian Tong",  palace: "Travel / Outsider",row: 4, col: 4, tags: "moving-outside-observe",lens: "An observant, quiet outsider moving through Kyoto's edges rather than claiming the center." }
+    ];
+
+    // Quick preset personas
+    const PRESETS = [
+      { label: "Visiting Artist (天同)", name: "Visiting Artist", status: "moving", scale: "outside", mode: "observe" },
+      { label: "Kyoto Crow (七殺)",      name: "Kyoto Crow",      status: "moving", scale: "outside", mode: "act" },
+      { label: "100-Yr Machiya (廉貞)",  name: "100-Yr Machiya",  status: "still",  scale: "inside",  mode: "act" }
+    ];
+
+    // 4 Si Hua base prompts (open, non-prescriptive instructions)
+    const SI_HUA_BASE = {
+      lu:   { label: "FLOW (祿)",     text: "Notice movement and change. Follow a path, water flow, or shifting light without deciding your destination in advance." },
+      quan: { label: "ORDER (權)",    text: "Notice rules and shelter. Look at walls, eaves, signs, or boundaries—how do they both block you and protect what is inside?" },
+      ke:   { label: "FRAME (科)",    text: "Notice how things are framed. Find a spot designed to be photographed or admired, and observe what sits right outside that frame." },
+      ji:   { label: "FRICTION (忌)", text: "Pause where your attention catches. Stay at one spot—whether it feels heavy, calm, or strangely comforting—and record what holds you there." }
+    };
+
+    // Simple deterministic Si Hua mapping per origin palace (index offsets around the 12-branch ring)
+    // Special exact mapping for Hai (Visiting Artist / Tian Tong) matches the finalized proposal!
+    const RING_ORDER = ["zi","chou","yin","mao","chen","si","wu","wei","shen","you","xu","hai"];
+    function getSiHuaTargets(originId) {
+      if (originId === "hai") {
+        return { lu: "mao", quan: "si", ke: "chen", ji: "chou" };
+      }
+      const idx = RING_ORDER.indexOf(originId);
+      return {
+        lu:   RING_ORDER[(idx + 4) % 12],
+        quan: RING_ORDER[(idx + 6) % 12],
+        ke:   RING_ORDER[(idx + 5) % 12],
+        ji:   RING_ORDER[(idx + 2) % 12]
+      };
+    }
+
+    // 12 Earthly Branch Solar Hours -> Sensory / Temporal Exploration Mode (does NOT move Si Hua directions)
+    const SOLAR_HOURS = [
+      { id: "zi",   label: "子時 Zi (23:00–01:00)",   mode: "In silence, listen for distant hums and stillness." },
+      { id: "chou", label: "丑時 Chou (01:00–03:00)", mode: "Notice unlit surfaces and slow breathing room." },
+      { id: "yin",  label: "寅時 Yin (03:00–05:00)",  mode: "Watch for the faintest transition between dark and pale." },
+      { id: "mao",  label: "卯時 Mao (05:00–07:00)",  mode: "Follow the earliest low-angle morning light." },
+      { id: "chen", label: "辰時 Chen (07:00–09:00)", mode: "Track opening shutters and morning commuter rhythms." },
+      { id: "si",   label: "巳時 Si (09:00–11:00)",   mode: "Observe crisp diagonal shadows along vertical edges." },
+      { id: "wu",   label: "午時 Wu (11:00–13:00)",   mode: "Look downward where overhead light shortens shadows." },
+      { id: "wei",  label: "未時 Wei (13:00–15:00)",  mode: "Notice heat, glare, and where people naturally pause in shade." },
+      { id: "shen", label: "申時 Shen (15:00–17:00)", mode: "Watch afternoon shadows stretch across street boundaries." },
+      { id: "you",  label: "酉時 You (17:00–19:00)",  mode: "Track the shift from fading sky to warm storefront glass." },
+      { id: "xu",   label: "戌時 Xu (19:00–21:00)",   mode: "Follow reflections and artificial light pooling on pavement." },
+      { id: "hai",  label: "亥時 Hai (21:00–23:00)",  mode: "Walk at an unhurried pace, noting closed doors and quiet edges." }
+    ];
+
+    function detectCurrentBranch() {
+      const h = new Date().getHours();
+      if (h === 23 || h === 0) return "zi";
+      return SOLAR_HOURS[Math.floor((h + 1) / 2)].id;
+    }
+
+    // App state
+    let state = {
+      name: "Visiting Artist",
+      status: "moving",
+      scale: "outside",
+      mode: "observe",
+      originId: "hai",
+      hourId: detectCurrentBranch(),
+      rxNumber: 42
+    };
+
+    // Init UI
+    const presetContainer = document.getElementById("presetButtons");
+    PRESETS.forEach(p => {
+      const btn = document.createElement("button");
+      btn.textContent = p.label;
+      btn.addEventListener("click", () => {
+        state.name = p.name;
+        state.status = p.status;
+        state.scale = p.scale;
+        state.mode = p.mode;
+        document.getElementById("customName").value = p.name;
+        syncTagButtons();
+        recalcFromTags();
+      });
+      presetContainer.appendChild(btn);
+    });
+
+    const hourSelect = document.getElementById("hourSelect");
+    SOLAR_HOURS.forEach(sh => {
+      const opt = document.createElement("option");
+      opt.value = sh.id;
+      opt.textContent = sh.label;
+      if (sh.id === state.hourId) opt.selected = true;
+      hourSelect.appendChild(opt);
+    });
+    hourSelect.addEventListener("change", (e) => {
+      state.hourId = e.target.value;
+      render();
+    });
+
+    document.getElementById("customName").value = state.name;
+    document.getElementById("customName").addEventListener("input", (e) => {
+      state.name = e.target.value.trim() || "Anonymous Walker";
+      render();
+    });
+
+    document.querySelectorAll(".tag-group button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const group = btn.parentElement.dataset.group;
+        state[group] = btn.dataset.val;
+        syncTagButtons();
+        recalcFromTags();
+      });
+    });
+
+    function syncTagButtons() {
+      document.querySelectorAll(".tag-group").forEach(grp => {
+        const g = grp.dataset.group;
+        grp.querySelectorAll("button").forEach(b => {
+          b.classList.toggle("active", b.dataset.val === state[g]);
+        });
+      });
+    }
+
+    function recalcFromTags() {
+      const key = `${state.status}-${state.scale}-${state.mode}`;
+      const match = PALACES.find(p => p.tags === key) || PALACES[11];
+      state.originId = match.id;
+      state.rxNumber++;
+      render();
+    }
+
+    function buildQrHtml() {
+      let html = "";
+      for (let i = 0; i < 25; i++) {
+        const on = ((i * 7 + state.rxNumber) % 3 !== 0) || i < 5 || i % 5 === 0;
+        html += `<div class="qr-cell ${on ? "" : "off"}"></div>`;
+      }
+      return html;
+    }
+
+    function render() {
+      const origin = PALACES.find(p => p.id === state.originId);
+      const hourObj = SOLAR_HOURS.find(h => h.id === state.hourId);
+      const targets = getSiHuaTargets(state.originId);
+
+      // Mapping reason text
+      document.getElementById("mappingReason").textContent =
+        `Mapped → ${origin.branch} (${origin.enStar})`;
+
+      // Render 12-Palace Grid
+      const grid = document.getElementById("chartGrid");
+      grid.querySelectorAll(".palace").forEach(el => el.remove());
+
+      const targetLookup = {};
+      Object.entries(targets).forEach(([k, id]) => { targetLookup[id] = k; });
+
+      PALACES.forEach(p => {
+        const cell = document.createElement("div");
+        cell.className = "palace";
+        if (p.id === state.originId) cell.classList.add("is-origin");
+        if (p.id === state.hourId) cell.classList.add("is-hour");
+        cell.style.gridRow = p.row;
+        cell.style.gridColumn = p.col;
+
+        const shKey = targetLookup[p.id];
+        const badgeText = shKey ? SI_HUA_BASE[shKey].label : "";
+
+        cell.innerHTML = `
+          <div>
+            <div class="p-top">
+              <span class="p-branch">${p.branch} ${p.name}</span>
+              <span class="p-meta">${p.dir.split(" ")[0]}</span>
+            </div>
+            <div class="p-star">${p.star} ${p.enStar}</div>
+          </div>
+          <div>
+            ${badgeText ? `<div class="p-badge">${badgeText}</div>` : `<div class="p-role">${p.palace}</div>`}
+          </div>
+        `;
+        cell.addEventListener("click", () => {
+          state.originId = p.id;
+          const [st, sc, md] = p.tags.split("-");
+          state.status = st; state.scale = sc; state.mode = md;
+          syncTagButtons();
+          state.rxNumber++;
+          render();
+        });
+        grid.appendChild(cell);
+      });
+
+      // Draw SVG Si Hua lines
+      const svg = document.getElementById("chartSvg");
+      svg.innerHTML = `
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#111111" />
+          </marker>
+        </defs>
+      `;
+
+      const centerOf = (p) => ({
+        x: (p.col - 0.5) * 25,
+        y: (p.row - 0.5) * 25
+      });
+
+      const oPt = centerOf(origin);
+      const lineStyles = {
+        lu:   { dash: "",    width: 0.7 },
+        quan: { dash: "2,1", width: 0.7 },
+        ke:   { dash: "1,1", width: 0.6 },
+        ji:   { dash: "",    width: 1.0 }
+      };
+
+      Object.entries(targets).forEach(([k, tId]) => {
+        const tPalace = PALACES.find(p => p.id === tId);
+        const tPt = centerOf(tPalace);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", oPt.x);
+        line.setAttribute("y1", oPt.y);
+        line.setAttribute("x2", tPt.x);
+        line.setAttribute("y2", tPt.y);
+        line.setAttribute("stroke", "#111111");
+        line.setAttribute("stroke-width", lineStyles[k].width);
+        if (lineStyles[k].dash) line.setAttribute("stroke-dasharray", lineStyles[k].dash);
+        line.setAttribute("marker-end", "url(#arrow)");
+        svg.appendChild(line);
+      });
+
+      // Render 58mm Receipt Output
+      const promptHtml = Object.entries(targets).map(([k, tId]) => {
+        const tp = PALACES.find(p => p.id === tId);
+        return `
+          <div class="r-prompt">
+            <div class="tag">${SI_HUA_BASE[k].label} → ${tp.dir} [${tp.branch}]</div>
+            <div>${SI_HUA_BASE[k].text}</div>
+          </div>
+        `;
+      }).join("");
+
+      const now = new Date();
+      const dateStr = now.toISOString().slice(0, 10);
+
+      document.getElementById("receiptOutput").innerHTML = `
+        <div class="r-double"></div>
+        <div class="r-center r-title">KYOTO SPATIAL CLINIC — 2027</div>
+        <div class="r-center">SPATIAL PRESCRIPTION (Rx #${String(state.rxNumber).padStart(3, "0")})</div>
+        <div class="r-double"></div>
+
+        <div class="r-kv"><span>DATE</span><span>${dateStr}</span></div>
+        <div class="r-kv"><span>ROLE</span><span>${state.name}</span></div>
+        <div class="r-kv"><span>ORIGIN</span><span>${origin.branch} (${origin.enStar})</span></div>
+        <div class="r-kv"><span>HOUR</span><span>${hourObj.label.split(" ")[0]} (${hourObj.id.toUpperCase()})</span></div>
+
+        <div class="r-sep"></div>
+        <div class="r-sec">[THE LENS / 角色視角]</div>
+        <div>${origin.lens}</div>
+
+        <div class="r-sec">[ACTIVE HOUR FILTER / 當下探索模式]</div>
+        <div>${hourObj.mode}</div>
+
+        <div class="r-sep"></div>
+        <div class="r-sec">[4 WALKING PROMPTS / 四化漫遊指令]</div>
+        ${promptHtml}
+
+        <div class="r-sep"></div>
+        <div class="r-ascii">+-----+-----+-----+-----+
+| 巳  | 午S | 未  | 申  |
++-----+-----+-----+-----+
+| 辰  |  KYOTO 794  | 酉  |
++-----+  GRID AD    +-----+
+| 卯E |  [${origin.branch} -> ${hourObj.label[0]}]   | 戌  |
++-----+-----+-----+-----+
+| 寅  | 丑  | 子N | 亥  |
++-----+-----+-----+-----+</div>
+
+        <div class="qr-placeholder">${buildQrHtml()}</div>
+        <div class="r-center" style="font-size:9.5px; color:#555;">
+          SCAN FOR 2×2 VIDEO SKETCHES<br>PLAYTEST TAIWAN – KYOTO 2027
+        </div>
+        <div class="r-double" style="margin-top:10px;"></div>
+      `;
+    }
+
+    syncTagButtons();
+    render();
+  </script>
+</body>
+</html>
