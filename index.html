@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kyoto Spatial Clinic — 2027 | v5</title>
+  <title>Kyoto Spatial Clinic — 2027 | v6</title>
   <style>
     :root {
       --bg: #f6f5f1;
@@ -294,7 +294,6 @@
       line-height: 1.2;
     }
 
-    /* City Fixed Natal Si Hua Stamp Dots */
     .stamp-dot {
       width: 20px;
       height: 20px;
@@ -433,7 +432,32 @@
       font-size: 10px;
       letter-spacing: 0.03em;
     }
+
+    /* Emphasized Top Lens Box */
+    .r-lens-box {
+      border: 1px solid #181818;
+      background: #faf9f6;
+      padding: 8px 10px;
+      margin-top: 4px;
+    }
+    .r-lens-title {
+      font-weight: bold;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      border-bottom: 0.5px solid #ccc;
+      padding-bottom: 2px;
+    }
     .r-lens-en { margin-top: 3px; color: #333; }
+    .r-lens-eye {
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 0.5px dashed #bbb;
+      font-size: 9.2px;
+      font-weight: 600;
+      color: #181818;
+    }
+
     .r-prompt {
       margin-bottom: 11px;
       padding-left: 8px;
@@ -446,21 +470,19 @@
 
     .r-prompt .tag { font-weight: bold; font-size: 9.8px; }
     .r-prompt .reframe { font-size: 9.2px; color: #444; margin: 1px 0 2px; font-weight: 600; }
-    .r-prompt .star-lens {
-      font-size: 9px;
-      color: #2f2e2b;
-      margin-top: 3px;
-      padding-left: 6px;
-      border-left: 1px solid #bbb;
-    }
-    .r-prompt .resonance {
-      margin-top: 4px;
-      font-size: 8.8px;
-      font-weight: bold;
-      color: #181818;
+
+    .r-collision {
+      margin-top: 5px;
+      padding: 5px 6px;
       background: #f2f1ec;
-      padding: 2px 5px;
-      display: inline-block;
+      border-left: 2px solid #181818;
+      font-size: 8.9px;
+      line-height: 1.4;
+    }
+    .r-collision strong {
+      display: block;
+      margin-bottom: 2px;
+      letter-spacing: 0.03em;
     }
 
     .r-ascii {
@@ -593,7 +615,6 @@
   <script>
     const RING_ORDER = ["zi","chou","yin","mao","chen","si","wu","wei","shen","you","xu","hai"];
 
-    // 12-Palace spatial traits & single clean action prompt
     const TWELVE_PALACES_THEME = [
       { zh: "命宮", en: "Origin",       spatial: "身體所在", action: "Notice where your own body stands and what anchors your immediate presence." },
       { zh: "兄弟", en: "Parallel",     spatial: "平行",     action: "Look at what moves or stands alongside you at the same height without crossing paths." },
@@ -609,59 +630,57 @@
       { zh: "父母", en: "Canopy",       spatial: "覆蓋",     action: "Look upward at the eaves, rules, or structures offering shelter while setting limits." }
     ];
 
-    // Exact 794 AD Kyoto Chart provided by user (with all major & auxiliary stars)
     const PALACES = [
       { id: "si",   branch: "巳", stem: "己", name: "Si",   dir: "SE 南偏東", star: "天梁",     aux: "地劫 地空", row: 1, col: 1, tags: "still-inside-structural",
         lensZh: "著重合宜與庇蔭；希望事物在規矩與可被保護的秩序中運作。",
         lensEn: "Values order, propriety, and shelter; sees the city through protective rules and established boundaries.",
-        starEye: "Read this spot as a shelter that protects through rules and proportion." },
+        starEye: "Carry this stance: read spaces as shelters that protect through rules and proportion." },
       { id: "wu",   branch: "午", stem: "庚", name: "Wu",   dir: "S 正南",    star: "七殺",     aux: "",          row: 1, col: 2, tags: "moving-outside-vivid",
         lensZh: "著重直接與目標；不拐彎抹角，只在意眼前的界線與勝負。",
         lensEn: "Direct and goal-driven; cuts straight to thresholds, heights, and immediate stakes without detour.",
-        starEye: "Read this spot as an edge of territory and a vantage point." },
+        starEye: "Carry this stance: read spaces as edges of territory and vantage points." },
       { id: "wei",  branch: "未", stem: "辛", name: "Wei",  dir: "SW 南偏西", star: "無主星",   aux: "天鉞 火星", row: 1, col: 3, tags: "still-outside-structural",
         lensZh: "沒有固定預設立場，隨當下周邊環境借力、映照出空間的縫隙。",
         lensEn: "Holds no fixed preset stance; borrows posture from surrounding structures and reflects spatial gaps.",
-        starEye: "Read this spot by borrowing the tone of whatever stands right beside it." },
+        starEye: "Carry this stance: borrow the tone of whatever stands right beside you." },
       { id: "shen", branch: "申", stem: "壬", name: "Shen", dir: "WS 西偏南", star: "廉貞",     aux: "天馬",      row: 1, col: 4, tags: "still-inside-vivid",
         lensZh: "著重同理心；敏銳感知邊界內的人事物與共鳴。",
         lensEn: "Attuned to empathy; sharply senses the presence, wear, and resonance held inside a boundary.",
-        starEye: "Read this spot as a membrane holding memory and presence inside." },
+        starEye: "Carry this stance: read spaces as membranes holding memory and presence inside." },
       { id: "chen", branch: "辰", stem: "戊", name: "Chen", dir: "ES 東偏南", star: "紫微天相", aux: "文昌",      row: 2, col: 1, tags: "still-inside-quiet",
         lensZh: "著重尊嚴、位置感與均衡協調；習慣確認主從秩序與得體。",
         lensEn: "Guided by dignity, poise, and balance; reads spaces for hierarchy, proportion, and social framing.",
-        starEye: "Read this spot for its framing, poise, and balance between forces." },
+        starEye: "Carry this stance: read spaces for framing, poise, and balance between forces." },
       { id: "you",  branch: "酉", stem: "癸", name: "You",  dir: "W 正西",    star: "無主星",   aux: "鈴星",      row: 2, col: 4, tags: "moving-inside-quiet",
         lensZh: "處於過渡與留白中，對他者留下的氣味與迴音特別敏感。",
         lensEn: "Inhabits transition and blank space; receptive to echoes, traces, and ambient shifts left by others.",
-        starEye: "Read this spot as a quiet echo chamber of what just passed through." },
+        starEye: "Carry this stance: read spaces as quiet echo chambers of what just passed through." },
       { id: "mao",  branch: "卯", stem: "丁", name: "Mao",  dir: "E 正東",    star: "天機巨門", aux: "擎羊",      row: 3, col: 1, tags: "moving-outside-structural",
         lensZh: "善於陪伴、了解與支持，不越權；同時對沒說清楚的界線敏銳。",
         lensEn: "Supportive without overstepping; acutely observant of unspoken borders, pathways, and fine details.",
-        starEye: "Read this spot for unspoken gaps, routes, and subtle alignments." },
+        starEye: "Carry this stance: read spaces for unspoken gaps, routes, and subtle alignments." },
       { id: "xu",   branch: "戌", stem: "甲", name: "Xu",   dir: "WN 西偏北", star: "貪狼",     aux: "文曲",      row: 3, col: 4, tags: "moving-inside-vivid",
         lensZh: "著重人際關係的爭取、認同與被看見的互動。",
         lensEn: "Driven by connection and recognition; drawn toward lively signals, storefronts, and visible exchanges.",
-        starEye: "Read this spot as a stage competing for attention and contact." },
+        starEye: "Carry this stance: read spaces as stages competing for attention and contact." },
       { id: "yin",  branch: "寅", stem: "丙", name: "Yin",  dir: "EN 東偏北", star: "貪狼",     aux: "祿存",      row: 4, col: 1, tags: "moving-inside-structural",
         lensZh: "著重人際關係的爭取與資源互動；透過被看見建立連結。",
         lensEn: "Values mutual recognition and visible exchange; traces how desire gathers along urban corners.",
-        starEye: "Read this spot as a junction where signals and people intersect." },
+        starEye: "Carry this stance: read spaces as junctions where signals and people intersect." },
       { id: "chou", branch: "丑", stem: "丁", name: "Chou", dir: "NE 北偏東", star: "太陽太陰", aux: "左輔 右弼 天魁 陀羅", row: 4, col: 2, tags: "still-outside-quiet",
         lensZh: "在主動發散與內收積累之間切換；同時看見表象與背光處。",
         lensEn: "Switches between open exposure and quiet retention; notices both the lit face and its shadow.",
-        starEye: "Read this spot through the contrast between what is lit and what retreats." },
+        starEye: "Carry this stance: read the contrast between what is lit and what retreats." },
       { id: "zi",   branch: "子", stem: "丙", name: "Zi",   dir: "N 正北",    star: "武曲天府", aux: "",          row: 4, col: 3, tags: "still-outside-vivid",
         lensZh: "著重實際執行力、承擔力與豐裕高貴的質感。",
         lensEn: "Grounded in practicality and substance; attends to load-bearing craft, weight, and material richness.",
-        starEye: "Read this spot for its material weight, craft, and lasting value." },
+        starEye: "Carry this stance: read spaces for material weight, craft, and lasting value." },
       { id: "hai",  branch: "亥", stem: "乙", name: "Hai",  dir: "NW 北偏西", star: "天同",     aux: "",          row: 4, col: 4, tags: "moving-outside-quiet",
         lensZh: "著重每個人不同的價值觀，認為每個人得到自己的價值就是最快樂的事。",
         lensEn: "Values distinct perspectives; moves quietly at the edge so every element can keep its own value.",
-        starEye: "Read this spot as a quiet compromise allowing different needs to coexist." }
+        starEye: "Carry this stance: read spaces as quiet compromises allowing different needs to coexist." }
     ];
 
-    // Kyoto 794 AD fixed natal Si Hua matching user's exact chart
     const CITY_SI_HUA = [
       { key: "lu",   char: "祿", targetId: "shen", label: "FLOW (祿)",     lead: "Approach smoothly:" },
       { key: "quan", char: "權", targetId: "xu",   label: "ORDER (權)",    lead: "Approach with awareness of structure:" },
@@ -669,7 +688,6 @@
       { key: "ji",   char: "忌", targetId: "chou", label: "FRICTION (忌)", lead: "Pause where attention catches:" }
     ];
 
-    // Complete Zi Wei Dou Shu Stem -> 4 Transformations table
     const STEM_SI_HUA = {
       "甲": { lu: "廉貞", quan: "破軍", ke: "武曲", ji: "太陽" },
       "乙": { lu: "天機", quan: "天梁", ke: "紫微", ji: "太陰" },
@@ -683,7 +701,6 @@
       "癸": { lu: "破軍", quan: "巨門", ke: "太陰", ji: "貪狼" }
     };
 
-    // Complete star -> exact palace ID lookup on this chart (NO missing stars!)
     const STAR_TO_PALACE = {
       "天梁": "si",
       "紫微": "chen", "天相": "chen", "文昌": "chen",
@@ -705,17 +722,38 @@
       ji: "rgba(122, 73, 102, 0.14)"
     };
 
-    function getResonanceNote(cityKey, roleHits) {
+    // Detailed spatial tension matrix for City Si Hua × Role Flying Si Hua collisions
+    const COLLISION_TENSION = {
+      "lu-lu":     "雙祿疊合 (Double Flow) — The city opens up and your role drifts easily here. Too comfortable to rush; notice what slips by unexamined.",
+      "quan-quan": "雙權疊合 (Double Order) — Rigid rules meet rigid stance. Who actually owns this boundary, and who is quietly excluded?",
+      "ke-ke":     "雙科疊合 (Double Frame) — Double exposure, overly curated like a postcard. Step back and look just outside the frame.",
+      "ji-ji":     "雙忌疊合 (Double Friction) — Heavy, magnetic pull. You may feel stuck or strangely attached—stay with what refuses to release you.",
+      "lu-ji":     "城祿 × 役忌 (Flow meets Friction) — A smooth, welcoming street that makes your role hesitate. Notice where ease turns into sudden snag.",
+      "ji-lu":     "城忌 × 役祿 (Friction meets Flow) — What feels knotted or shadowed to the city actually flows naturally for your role.",
+      "lu-quan":   "城祿 × 役權 (Flow meets Order) — An open path where your role tries to hold control. Watch how rules interrupt natural drift.",
+      "quan-lu":   "城權 × 役祿 (Order meets Flow) — Strict urban structure meets your effortless movement. Look for the gap or loophole that lets you slip through.",
+      "lu-ke":     "城祿 × 役科 (Flow meets Frame) — Natural movement gets framed and noticed. Ask whether this corner is lived in or performed.",
+      "ke-lu":     "城科 × 役祿 (Frame meets Flow) — A curated, photographed spot that opens easily to your gaze. Trace where the crowd flows next.",
+      "quan-ji":   "城權 × 役忌 (Order meets Friction) — Hard limits push directly against your blind spot. Feel the weight of the wall or sign here.",
+      "ji-quan":   "城忌 × 役權 (Friction meets Order) — An uneasy corner where your role insists on pushing through or setting its own boundary.",
+      "quan-ke":   "城權 × 役科 (Order meets Frame) — Authority dressed as aesthetics. Notice how rules are softened into clean facades.",
+      "ke-quan":   "城科 × 役權 (Frame meets Order) — A framed view where your role asserts structure. Look at what lines straighten out the scene.",
+      "ke-ji":     "城科 × 役忌 (Frame meets Friction) — A polished surface hiding an unresolved crack. Look closer at the repair marks.",
+      "ji-ke":     "城忌 × 役科 (Friction meets Frame) — A tense spot your role tries to tidy up and read clearly. What remains messy?"
+    };
+
+    function getCollisionHtml(cityKey, roleHits) {
       if (!roleHits || roleHits.length === 0) return "";
       return roleHits.map(h => {
-        const rk = h.huaKey;
-        if (cityKey === "lu" && rk === "lu")   return "⚡ RESONANCE: 雙祿疊合 (Double Flow) — Easy, inviting energy; linger without rushing.";
-        if (cityKey === "ji" && rk === "ji")   return "⚡ RESONANCE: 雙忌疊合 (Double Friction) — Strong pull or heaviness; stay alert to what locks you here.";
-        if (cityKey === "quan" && rk === "quan")return "⚡ RESONANCE: 雙權疊合 (Double Order) — Rigid boundaries; notice who actually holds control.";
-        if (cityKey === "ke" && rk === "ke")   return "⚡ RESONANCE: 雙科疊合 (Double Frame) — Highly curated view; check what sits outside the postcard.";
-        if (cityKey === "ji" || rk === "ji")   return `⚡ RESONANCE: 城${ROLE_HUA_LABEL[cityKey]} × 角色${ROLE_HUA_LABEL[rk]} (${h.starName}) — Friction collides; note the tension.`;
-        return `⚡ RESONANCE: 城${ROLE_HUA_LABEL[cityKey]} × 角色${ROLE_HUA_LABEL[rk]} (${h.starName}) — Layered signal here; observe both sides.`;
-      }).join("<br>");
+        const pairKey = `${cityKey}-${h.huaKey}`;
+        const desc = COLLISION_TENSION[pairKey] || `城${ROLE_HUA_LABEL[cityKey]} × 役${ROLE_HUA_LABEL[h.huaKey]} — Two overlapping pulls meet here.`;
+        return `
+          <div class="r-collision">
+            <strong>⚡ TENSION · 城${ROLE_HUA_LABEL[cityKey]} × 役${ROLE_HUA_LABEL[h.huaKey]} (${h.starName})</strong>
+            ${desc}
+          </div>
+        `;
+      }).join("");
     }
 
     const KEYWORDS = [
@@ -751,7 +789,6 @@
       return TWELVE_PALACES_THEME[offset];
     }
 
-    // Returns { palaceId: [ {huaKey, starName}, ... ] } so overlapping hits on the same palace are NEVER dropped
     function getRoleFlyingMap(originStem) {
       const table = STEM_SI_HUA[originStem] || {};
       const byPalace = {};
@@ -776,7 +813,6 @@
       }
     }
 
-    // Init Presets
     const presetContainer = document.getElementById("presetButtons");
     PRESETS.forEach(p => {
       const btn = document.createElement("button");
@@ -916,15 +952,14 @@
         const tp = PALACES.find(p => p.id === s.targetId);
         const newTheme = getRotatedPalaceTheme(state.originId, tp.id);
         const roleHits = roleFlying[tp.id] || [];
-        const resHtml = getResonanceNote(s.key, roleHits);
+        const collisionHtml = getCollisionHtml(s.key, roleHits);
 
         return `
           <div class="r-prompt p-${s.key}">
             <div class="tag">${s.label} → ${tp.dir} [${tp.stem}${tp.branch}]</div>
             <div class="reframe">${newTheme.zh} (${newTheme.spatial} / ${newTheme.en})</div>
             <div>${s.lead} ${newTheme.action}</div>
-            <div class="star-lens">[LENS / ${origin.star}] ${origin.starEye}</div>
-            ${resHtml ? `<div class="resonance">${resHtml}</div>` : ""}
+            ${collisionHtml}
           </div>
         `;
       }).join("");
@@ -942,13 +977,15 @@
         <div class="r-kv"><span>ROLE</span><span>${state.name}</span></div>
         <div class="r-kv"><span>ORIGIN</span><span>${origin.stem}${origin.branch} (${origin.star})</span></div>
 
-        <div class="r-sep"></div>
-        <div class="r-sec">[THE LENS / 角色核心價值]</div>
-        <div>${origin.lensZh}</div>
-        <div class="r-lens-en">${origin.lensEn}</div>
+        <div class="r-lens-box">
+          <div class="r-lens-title">[THE LENS / 角色眼光] — ${origin.star}</div>
+          <div>${origin.lensZh}</div>
+          <div class="r-lens-en">${origin.lensEn}</div>
+          <div class="r-lens-eye">${origin.starEye}</div>
+        </div>
 
         <div class="r-sep"></div>
-        <div class="r-sec">[4 WALKING PROMPTS / 轉宮與主星視角]</div>
+        <div class="r-sec">[4 WALKING PROMPTS / 轉宮方向與張力]</div>
         ${promptHtml}
 
         <div class="r-sep"></div>
