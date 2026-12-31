@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kyoto Spatial Clinic — 2027 | v6</title>
+  <title>Kyoto Spatial Clinic — 2027 | v6.1</title>
   <style>
     :root {
       --bg: #f6f5f1;
@@ -323,7 +323,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
+      padding: 14px;
       border: 0.5px solid var(--hairline);
       background:
         linear-gradient(to right, rgba(212,210,204,0.2) 1px, transparent 1px) 0 0 / 24px 24px,
@@ -335,24 +335,60 @@
       font-size: 11px;
       letter-spacing: 0.12em;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .center-box .axis {
       font-family: var(--mono);
-      font-size: 9px;
+      font-size: 8.5px;
       color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .center-box .baseline {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 0.5px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 8.2px;
+      color: #4c4b47;
       line-height: 1.45;
+      max-width: 220px;
+    }
+
+    .center-box .baseline strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .center-box .baseline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 8px;
+      margin-top: 4px;
+      text-align: left;
+      font-size: 7.8px;
+    }
+
+    .b-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 3px;
+      vertical-align: middle;
     }
 
     .center-box .dynamic-note {
-      margin-top: 10px;
+      margin-top: 8px;
       font-family: var(--mono);
-      font-size: 9.5px;
+      font-size: 9px;
       color: var(--ink);
-      border-top: 0.5px solid var(--hairline);
-      padding-top: 8px;
-      line-height: 1.45;
+      border-top: 0.5px dashed var(--hairline);
+      padding-top: 6px;
+      line-height: 1.4;
     }
 
     .legend {
@@ -386,7 +422,7 @@
       display: inline-block;
     }
 
-    /* Right Panel: 58mm Thermal Receipt */
+    /* Right Panel: 58mm Thermal Receipt (UNCHANGED) */
     .receipt-container {
       display: flex;
       flex-direction: column;
@@ -433,7 +469,6 @@
       letter-spacing: 0.03em;
     }
 
-    /* Emphasized Top Lens Box */
     .r-lens-box {
       border: 1px solid #181818;
       background: #faf9f6;
@@ -588,7 +623,17 @@
       <div class="chart-wrapper" id="chartGrid">
         <div class="center-box">
           <div class="title">HEIAN-KYŌ<br>794 AD GRID</div>
-          <div class="axis">S (Top) / N (Bottom)<br>E (Right) / W (Left)</div>
+          <div class="axis">S (Top) / N (Bottom) · E (Right) / W (Left)</div>
+          <div class="baseline">
+            <strong>CITY BASELINE · 城之原盤</strong>
+            原命巳・天梁 (Rules & Shelter)
+            <div class="baseline-grid">
+              <span><i class="b-dot" style="background:var(--lu)"></i>申祿 Territory</span>
+              <span><i class="b-dot" style="background:var(--quan)"></i>戌權 Order</span>
+              <span><i class="b-dot" style="background:var(--ke)"></i>子科 Structure</span>
+              <span><i class="b-dot" style="background:var(--ji)"></i>丑忌 Depletion</span>
+            </div>
+          </div>
           <div class="dynamic-note" id="centerNote"></div>
         </div>
       </div>
@@ -722,7 +767,6 @@
       ji: "rgba(122, 73, 102, 0.14)"
     };
 
-    // Detailed spatial tension matrix for City Si Hua × Role Flying Si Hua collisions
     const COLLISION_TENSION = {
       "lu-lu":     "雙祿疊合 (Double Flow) — The city opens up and your role drifts easily here. Too comfortable to rush; notice what slips by unexamined.",
       "quan-quan": "雙權疊合 (Double Order) — Rigid rules meet rigid stance. Who actually owns this boundary, and who is quietly excluded?",
@@ -894,7 +938,7 @@
         `Role Stem: ${origin.stem}干 (${origin.branch}) — 4/4 Complete`;
 
       document.getElementById("centerNote").innerHTML =
-        `<strong>ORIGIN</strong>: ${origin.stem}${origin.branch} · ${origin.star}<br>(${origin.dir})`;
+        `<strong>ACTIVE ORIGIN</strong>: ${origin.stem}${origin.branch} · ${origin.star} (${origin.dir})`;
 
       const grid = document.getElementById("chartGrid");
       grid.querySelectorAll(".palace").forEach(el => el.remove());
