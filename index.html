@@ -886,415 +886,356 @@
 
     // ALL 12 palaces × 4 directions × 6 uneven slots = 288 complete independent entries
     const COMMENTS = {
-      si: { // 巳・天梁 (己干: 武曲祿, 貪狼權, 天梁科, 文曲忌)
-        shen: [ // 田宅 廉貞
-          "Walking past swept southwest doorsteps early, it approves of the quiet neighborhood discipline—checking that alleys stay clear and orderly for everyone.",
-          "Under bright noon sun, it steps cleanly under generous wooden eaves, valuing practical shelter designed to protect neighbors from heat and rain.",
-          "Observing how cleanly residents divide shared path from private flowerpots, it nods quietly at unspoken rules that keep daily life peaceful.",
-          "In warm afternoon light, it slows down to check worn thresholds and repaired shutters—appreciating homes kept neat through steady care.",
-          "Before closing, it walks a steady loop along the residential border, satisfied that every lantern and gate is falling into its evening place.",
-          "Moving calmly past dim corner lamps at night, it trusts familiar order to keep the sleeping neighborhood safe and unbothered."
-        ],
-        xu: [ // 疾厄 貪狼化權
-          "Climbing the western edge early, it paces itself carefully—keeping restless urges in check so it doesn't overextend before noon.",
-          "At the busy western crossing, it chooses clear pedestrian lines over rushing through traffic, protecting its energy from unnecessary friction.",
-          "Feeling the strong pull of the mountain gates, it still pauses to read the shrine rules first—respecting boundaries before stepping higher.",
-          "Watching eager crowds surge toward the red torii, it steadies its breath and takes the reliable stone path rather than a slippery shortcut.",
-          "As dusk cools the ridge, it decides calmly that it has seen enough for today—turning back inside the grid before fatigue sets in.",
-          "Looking toward the darkened hills from a lit corner, it reins in late-night curiosity, knowing proper rest matters more than chasing extra sights."
-        ],
-        zi: [ // 官祿 武曲化祿 天府
-          "Walking the straight northern avenue on schedule, it aligns itself with the city's dignified backbone—trusting solid structure to keep work steady.",
-          "Under noon sun beside imperial stone walls, it checks how well the formal entrance maintains composure without wasting resources.",
-          "Reviewing the sturdy masonry and trimmed hedges, it respects a system built carefully enough to shelter generations rather than chase trends.",
-          "In calmer afternoon light, it slows along the north axis to take stock of practical responsibilities—sorting out what deserves priority next.",
-          "Before closing hour, it finishes its walk along the straight perimeter, ensuring loose ends feel neatly organized before evening arrives.",
-          "Passing evenly spaced streetlamps at night, it appreciates the unambiguous order of the northern spine—reliable, durable, and calm."
-        ],
-        chou: [ // 交友 太陽 太陰
-          "Arriving early at the northeast shrine, it bows respectfully to the guardians—trusting established protection to smooth out uneven terrain.",
-          "Seeking shade under deep shrine eaves at 13:00, it lets the calm, generous presence buffer the glare for both itself and passersby.",
-          "Watching visitors quietly tie prayer plaques at the corner slope, it appreciates how softly the shrine absorbs worries without judgment.",
-          "Pausing near the cedar stairs in warm light, it mentally hands over the burdens it cannot solve alone—leaving them in trustworthy hands.",
-          "As evening chill drops over the northeast gate, it checks that its companions are steady before guiding the way down the mossy steps.",
-          "Glancing back at glowing lanterns tucked into the dark hillside, it feels reassured that someone steady is still keeping watch through the night."
-        ]
-      },
-      wu: { // 午・七殺 (庚干: 太陽祿, 武曲權, 太陰科, 天同忌)
-        shen: [ // 福德 廉貞
-          "Claiming a low southwest roof ridge at dawn, it checks every boundary below—relaxed only once it knows its own corner of the grid is secure.",
-          "Under harsh noon glare, it drops straight to the shaded alley gap, sharply reading who belongs on this block and who is just passing through.",
-          "Perched on the wire line above tiled roofs, it measures distances cleanly—keeping its guard up while enjoying the quiet hum of its favorite territory.",
-          "Watching residents return as light softens, it stays alert to shifting doors, respecting clear neighborhood boundaries as much as its own.",
-          "Scanning the southwest lanes in the last hour of daylight, it locks in the cleanest route back to its roost before darkness blurs the rooftops.",
-          "Settling high above dim alley lamps, it drops into quiet vigilance—letting the neighborhood's tight boundaries double as its own shield."
-        ],
-        xu: [ // 官祿 貪狼
-          "Patrolling the western ridge early, it takes the most visible beam on the outer gate—making sure everyone crossing into the city knows this edge is watched.",
-          "In the loud 13:00 tourist rush, it holds a sharp perch directly above the torii crossing, reading the lively scramble below without joining the noise.",
-          "Sizing up where city asphalt meets wild slope, it tests the air currents sharply—ready to drop down fast whenever an opportunity flashes below.",
-          "Catching bright afternoon glare on the red pillars, it claims the top corner post with unapologetic presence, owning the threshold while crowds pass under.",
-          "As dusk thins the western edge, it sweeps once across the ridge line to verify nothing unexpected is moving in from the hills.",
-          "Pulling back cleanly out of the lit crossing into dark branches, it keeps its sharp silhouette hidden right behind the outer border."
-        ],
-        zi: [ // 遷移 武曲化權 天府
-          "Gliding straight down the empty northern avenue at dawn, it uses the monumental stone walls as clean speed lines—zero hesitation, zero wasted turns.",
-          "Hovering above the bare noon courtyard, it dominates the open sightline decisively, valuing solid stone strength over decorative charm.",
-          "Banking along the rigid imperial roof ridge, it checks every major intersection in a single sweep—clean control over a huge territory.",
-          "In warm side-light, it settles briefly on a sturdy granite ledge, testing the weight and permanence of walls built to command respect.",
-          "Before dusk closes, it holds the northern centerline cleanly as crowds clear out, preferring open space where exits stay obvious.",
-          "Patrolling the lit northern grid at night, it enjoys the stark ruler lines—easy to read, impossible to ambush."
-        ],
-        chou: [ // 疾厄 太陽化祿 太陰化科
-          "Flying straight into the bright morning draft on the northeast ridge, it shakes off stiffness—using the open sun to recharge fast.",
-          "Taking a brief midday break under tall cedars, it lets cool shade steady its pace while keeping sharp eyes on the shrine stairs below.",
-          "Recognizing the heavy, quiet mood of the shaded slope, it avoids wasting energy here—saving sharp focus for open terrain instead.",
-          "Respecting the calm, watchful reputation of the corner shrine, it perches quietly on the perimeter rather than cutting straight through.",
-          "As chill rolls down the northeast edge first, it immediately lifts to higher sunlit branches to avoid losing warmth too fast.",
-          "Resting silently on the lit edge of the dark woods, it stays alert to cold drafts—conserving strength for the first light of morning."
-        ]
-      },
-      wei: { // 未・空宮 (辛干: 巨門祿, 太陽權, 文曲科, 文昌忌)
-        shen: [ // 父母 廉貞
-          "Checking the rules of the southwest neighborhood early, it lets the quiet alley discipline set its pace before starting the day.",
-          "Under 13:00 glare, it slips under wide eaves along residential fronts, following local shade patterns instead of forcing its own route.",
-          "Noticing clear boundaries between private potted plants and public path, it adjusts its stride so it stays comfortably within the unspoken rules.",
-          "As afternoon softens, it looks to the neatly kept machiya fronts for cues on how to stay composed in a crowded city.",
-          "Before closing, it walks home beneath the low roof lines, appreciating steady neighborhood shelter that doesn't ask for attention.",
-          "Passing dim alley lamps at night, it matches the hush of the sleeping houses, trusting the familiar border lines to keep things calm."
-        ],
-        xu: [ // 田宅 貪狼
-          "Spotting open trails at the western edge early, it borrows the momentum of local hikers to explore past its usual corner.",
-          "In the loud 13:00 crossing, it picks up energy from lively shopfronts and red torii gates, treating the busy border as a temporary home base.",
-          "Drawn by the curious crowd near the hillside shrines, it lingers on the outer steps to soak in the lively exchange of visitors.",
-          "Feeling the pull of the mountain edge in warm light, it takes a spontaneous detour up a side lane just to see what else is tucked away.",
-          "As dusk cools the ridge, it stays slightly longer near the warm shop windows at the threshold before heading back inside the grid.",
-          "Looking out from a lit street corner toward the dark hills, it keeps an eye on the outer border, intrigued by what wakes up after dark."
-        ],
-        zi: [ // 疾厄 武曲 天府
-          "Tracing the straight northern stone walls early, it borrows the solid calm of the axis to steady its own scattered morning thoughts.",
-          "Under bare noon sun, it walks steadily beside heavy granite foundations, conserving strength by avoiding crowded side detours.",
-          "Feeling afternoon weight settle in its legs, it stops along a shaded stone bench to rest against something built to endure.",
-          "Checking the sturdy imperial walls in softer light, it drops unnecessary tension and lets the rigid grid carry the day's structure.",
-          "Before dusk, it paces slowly along the straight northern spine, using clear geometry to reset before evening.",
-          "Walking quietly under even northern streetlamps, it feels physically grounded by the unshakeable mass of the stone walls beside it."
-        ],
-        chou: [ // 遷移 太陽化權 太陰
-          "Climbing into the bright northeast slope early, it follows the morning sun up the shrine steps to shake off sluggishness.",
-          "At 13:00, it alternates quickly between sunlit courtyards and deep cedar shade—shifting effortlessly as the environment changes.",
-          "Meeting strangers at the famous corner shrine, it steps out of its shell to trade brief smiles before pulling quietly back.",
-          "In amber light, it climbs to the higher lookout to take in the wide city view, letting the open slope recharge its perspective.",
-          "As cool shadows take over the northeast stairs first, it takes the cue immediately to head back down toward warmer streets.",
-          "Pausing near glowing shrine lanterns on the dark slope, it appreciates both the bright landmark and the quiet cover of the trees."
-        ]
-      },
-      shen: { // 申・廉貞 (壬干: 天梁祿, 紫微權, 左輔科, 武曲忌)
-        shen: [ // 命宮 廉貞
-          "Rushing out to start the day, it scans the southwest grid to calculate the fastest backstreet shortcut across the neighborhood.",
-          "Under bright midday heat, it slips into shaded lanes to run quick errands while keeping conversations brief and purposeful.",
-          "Checking the afternoon pace of the alleys, it quietly notes which doors stay open for neighbors and which mark strict private space.",
-          "As the workday winds down, it slows its steps to test the mood of the street—deciding where to stop and where to keep moving.",
-          "Heading back as light drops, it reads the subtle shift from busy daytime traffic to quiet evening territory.",
-          "Knowing its home needs quiet at night, it calmly observes the boundaries between neighboring houses and the warm light leaking from their windows."
-        ],
-        xu: [ // 福德 貪狼
-          "Driven by a restless itch for more, it eyes the western hills early—wondering what new path lies past the usual city routine.",
-          "Under stark noon sun at the western edge, it steps out of everyday duty to check what opportunities wait beyond the main gate.",
-          "Feeling its inner hunger to grow and stand out, it wanders up toward the hillside shrines to quietly make a wish for what comes next.",
-          "Drawn to the red torii in warm afternoon light, it lingers at the border hoping to stumble onto something vivid, rare, or unexpected.",
-          "As dusk nears the mountain edge, it takes one last detour past the outer gates—reluctant to turn back inside the grid just yet.",
-          "Standing at the darkened city border, it lets its ambitious, curious side imagine bigger worlds just beyond the streetlights."
-        ],
-        zi: [ // 官祿 武曲化忌 天府
-          "Walking the straight northern avenue on its morning route, it sizes up the formal order of the city and plans how to navigate it smoothly.",
-          "Under bare noon light along the imperial walls, it checks the rules of the space—knowing exactly what is expected and how not to waste effort.",
-          "Observing the solid stone walls and dignified facades of the north axis, it checks how much polish and substance it takes to earn lasting respect.",
-          "In the calmer afternoon light, it walks the long grid at a steady pace, sorting out priorities before the day runs out.",
-          "As closing hour approaches, it double-checks its bearings along the straight northern spine so nothing is left unfinished.",
-          "Alone along the lit stone axis at night, it drops its daytime guard slightly—reviewing the day's negotiations in the silence."
-        ],
-        chou: [ // 交友 太陽 太陰
-          "Arriving at the northeast shrine early, it asks for steady protection before crowds gather—trusting a widely respected guardian to look after the day.",
-          "Choosing the shaded shrine path at 13:00, it lets the calm, generous presence of the sanctuary buffer the midday glare.",
-          "Climbing up to the famous northeast shrine in the afternoon, it asks for peace—feeling sheltered by a well-known guardian while its unspoken worries are gently heard.",
-          "Watching visitors quietly tie prayer plaques at the corner slope, it appreciates how warmly the shrine holds everyone's private wishes.",
-          "As shadow overtakes the northeast slope first, it says one quiet thank-you near the stone lantern before heading back to lit ground.",
-          "Beside glowing shrine lanterns in the dark, it finally feels completely listened to—leaving heavy thoughts outside the gate."
-        ]
-      },
-      chen: { // 辰・紫微天相 (戊干: 貪狼祿, 太陰權, 右弼科, 天機忌)
-        shen: [ // 官祿 廉貞
-          "Checking the neatness of the southwest lanes on its morning route, it keeps its appearance composed—respecting how small details reflect overall standards.",
-          "Under 13:00 sun, it moves cleanly through the residential grid, making quick, polite decisions without wasting time on friction.",
-          "Observing how cleanly shops and homes present their wooden screens, it evaluates which corners hold genuine poise versus rushed display.",
-          "In warmer afternoon light, it slows down to check how well neighborhood order holds up as residents return and alleys get busier.",
-          "Wrapping up its daytime circuit before closing, it chooses the most balanced, dignified lane back toward the main avenue.",
-          "Passing evenly lit paper screens at night, it notes the quiet self-control of the street—poised even without an audience."
-        ],
-        xu: [ // 遷移 貪狼化祿
-          "Heading toward the western ridge early, it looks forward to fresh scenery beyond the grid—ready to make the most of every chance encounter.",
-          "In the lively 13:00 crossing, it walks straight toward the most prominent red torii gates, comfortable being seen at the center of the flow.",
-          "Exploring the outer mountain edge in afternoon light, it greets the bustling shrine entrance with ease, enjoying the mix of locals and travelers.",
-          "Finding a vibrant side path in warm sun, it happily accepts the detour—trusting good timing to bring rewarding views.",
-          "As dusk cools the ridge, it takes one composed look back over the town grid before stepping down from the threshold.",
-          "Standing beside the lit outer gates at night, it holds a calm, curious presence right where city elegance meets wild hillside."
-        ],
-        zi: [ // 財帛 武曲 天府
-          "Walking the straight northern avenue early, it maps out its day's priorities—weighing effort against what truly delivers lasting value.",
-          "Under noon sun beside the imperial walls, it respects solid stone craftsmanship, preferring proven substance over flashy shortcuts.",
-          "Taking a measured afternoon walk along the north axis, it quietly reviews where its time and energy are best invested next.",
-          "In amber side-light, it pauses along a well-kept granite edge, satisfied by how cleanly durable materials age with grace.",
-          "Before closing hour, it finishes its errands along the straight spine, keeping everything balanced and well accounted for.",
-          "Passing evenly spaced streetlamps at night, it feels reassured by the quiet wealth of order supporting the entire northern district."
-        ],
-        chou: [ // 子女 太陽 太陰化權
-          "Arriving early at the northeast shrine, it offers a dignified bow—hoping its careful intentions carry steadily outward into the day.",
-          "Under deep shrine eaves at 13:00, it steps out of harsh glare to tend to quiet creative thoughts without rushing them.",
-          "Watching visitors tie prayer plaques on the slope, it leaves one thoughtful mark of its own—poised, sincere, and unhurried.",
-          "As amber sun touches the upper shrine roof, it takes a calm step back to see how its actions fit into the larger landscape.",
-          "With shadows gathering early on the northeast stairs, it wraps up its quiet reflections cleanly before heading back to bright ground.",
-          "Glancing back at glowing lanterns tucked into the dark woods, it feels quietly confident that what it planted here will stay protected."
-        ]
-      },
-      you: { // 酉・空宮 (癸干: 破軍祿, 巨門權, 太陰科, 貪狼忌)
-        shen: [ // 兄弟 廉貞
-          "Drifting into the southwest lanes early, it moves quietly alongside morning sweepers—matching their rhythm without drawing attention.",
-          "Under 13:00 glare, it shares narrow wooden eave shade with passing cyclists, noticing how effortlessly strangers leave space for one another.",
-          "Listening to muffled conversations behind closed screens, it walks parallel to daily neighborhood life without stepping across any border.",
-          "In amber light, it matches the slower pace of returning residents, picking up small ambient cues left behind on the street.",
-          "Before closing, it trails quietly behind homeward foot traffic, letting the lane's familiar pulse guide where it turns.",
-          "Passing glowing windows at night, it keeps soft distance—comforted by hearing other lives humming gently right beside its own."
-        ],
-        xu: [ // 父母 貪狼化忌
-          "Standing at the western gates early, it watches how official mountain borders shape the morning flow of hikers and commuters.",
-          "At the busy 13:00 crossing, it follows the clear signage and bright red pillars, letting the outer edge frame its direction.",
-          "Paused near the hillside shrine entrance, it listens to guides and travelers exchanging stories—absorbing rules from the voices around it.",
-          "In warm afternoon light, it lingers just beneath the tall torii frame, feeling small but sheltered under the threshold.",
-          "As dusk cools the ridge, it notices how quickly everyone obeys the fading light and turns back toward town.",
-          "Beneath lit outer lamps at night, it lets the dark hillside boundary quiet its mind before heading home."
-        ],
-        zi: [ // 田宅 武曲 天府
-          "Walking beside the straight northern stone walls early, it treats the wide empty axis as a calm room to clear its head before the day starts.",
-          "Under noon sun, it keeps close to the formal hedge line—finding quiet belonging in the clean, unchanging gravel path.",
-          "Passing weathered northern stone bases, it slows down to appreciate how securely heavy walls hold off street noise.",
-          "In softer amber light, it rests on a quiet bench along the perimeter, feeling settled without needing to own anything inside.",
-          "Before dusk, it traces the straight northern edge one last time, letting the familiar layout act like a quiet anchor.",
-          "Returning beneath steady northern streetlamps, it feels unexpectedly at home in the echoing stillness of the wide avenue."
-        ],
-        chou: [ // 官祿 太陽 太陰化科
-          "Climbing the northeast shrine steps early, it quietly prepares for the day's work—hoping gentle care shapes how others receive it.",
-          "At 13:00, it chooses the cool shaded approach to catch its breath, staying clear of bright self-promotion in favor of calm presence.",
-          "Watching visitors linger softly near the well-kept corner shrine, it realizes quiet reliability leaves a deeper mark than loud displays.",
-          "In warm afternoon light, it pauses to review its ongoing tasks honestly—keeping what feels sincere and letting go of unnecessary noise.",
-          "As shadow falls first on the northeast slope, it finishes up gently and steps down before the light vanishes.",
-          "Beside glowing shrine lanterns in the dark, it feels calmly recognized in the quiet—knowing gentle effort always shows over time."
-        ]
-      },
-      mao: { // 卯・天機巨門 (丁干: 太陰祿, 天同權, 天機科, 巨門忌)
-        shen: [ // 疾厄 廉貞
-          "Navigating the southwest alleys early, it checks for slick stones and tight turns—protecting its pace by spotting small hazards first.",
-          "Under 13:00 glare, it picks the coolest shaded lane intentionally, conserving mental sharpness instead of pushing through heat.",
-          "Noticing fine drainage seams and patched plaster walls, it adjusts its footing carefully around subtle cracks in the residential path.",
-          "As afternoon slows, it takes a brief pause in a quiet corner—checking in on its own tension before moving on.",
-          "Before closing, it chooses the simplest flat lane home so tired legs don't have to negotiate awkward detours.",
-          "Walking carefully past dim corner lamps, it watches the ground closely—respecting unspoken borders and keeping out of trouble."
-        ],
-        xu: [ // 交友 貪狼
-          "Watching early walkers cross the western threshold, it notes which locals know the fastest trail up the hillside.",
-          "At the busy 13:00 crossing, it listens to travelers comparing routes—quietly picking up useful tips without jumping into the crowd.",
-          "Standing near the shrine entrance, it observes how signs and volunteers guide curious newcomers through the western gate.",
-          "In amber light, it asks one quick question about a side footpath, appreciative of friendly pointers that open up a smarter route.",
-          "Before dusk, it follows departing walkers calmly back inside the grid—grateful for the unspoken companionship along the edge.",
-          "Glancing toward the lit western junction, it notes how clearly the outer signs still guide late strangers through the dark."
-        ],
-        zi: [ // 福德 武曲 天府
-          "Walking the straight northern avenue early, it uses the crisp, logical stone grid to organize its scattered thoughts for the day.",
-          "Under bare noon light along the imperial perimeter, it appreciates reliable, unadorned order—no guesswork, no hidden agenda.",
-          "Studying the precise stone joints in afternoon sun, it relaxes knowing solid craftsmanship can be trusted to hold its weight.",
-          "In warm side-light, it settles onto a shaded bench to sort through a nagging problem quietly until the cleanest answer clicks.",
-          "Before dusk, it traces the straight northern horizon, letting clean structure quiet its overthinking mind.",
-          "Walking alone beneath even northern streetlamps, it finally lets analysis rest—content with simple silence and straight stone walls."
-        ],
-        chou: [ // 父母 太陽 太陰化祿
-          "Climbing the cool northeast shrine steps early, it looks up at the wide eaves and feels genuinely cared for before the day gets busy.",
-          "Seeking shade at 13:00 under tall cedars, it lets the shelter of old rules and protective trees buffer the midday strain.",
-          "Noticing faded wooden plaques explaining the slope's history, it appreciates the patient guidance handed down over generations.",
-          "In amber light, it pauses respectfully near the shrine gate—grateful for gentle shelter that doesn't demand loud proof.",
-          "As evening chill drops over the northeast stairs first, it heeds the natural cue to head down safely before dark.",
-          "Looking back at glowing lanterns marking the mossy trail, it feels reassured by steady, quiet protection overhead."
-        ]
-      },
-      xu: { // 戌・貪狼 (甲干: 廉貞祿, 破軍權, 武曲科, 太陽忌)
-        shen: [ // 夫妻 廉貞化祿
-          "Checking the southwest lanes early, it notices which small cafes and open shutters invite real warmth—drawn to places that answer back.",
-          "Under 13:00 sun, it slips into a shaded residential corner to chat briefly with a familiar face instead of drifting past strangers.",
-          "Noticing how carefully neighbors tend their doorways, it treats every polite nod on the narrow lane like a small, genuine exchange.",
-          "In amber afternoon light, it lingers outside an inviting wooden storefront, enjoying the effortless spark between itself and the street.",
-          "Before closing, it walks slowly through the glowing residential grid, hoping to catch one more warm conversation before heading in.",
-          "Passing softly lit windows at night, it feels deeply curious about the lives sharing the same block—never quite ready to shut the world out."
-        ],
-        xu: [ // 命宮 貪狼
-          "Standing right at the western threshold early, it stretches toward the open hills—eager for whatever vivid scene unfolds first.",
-          "In the loud 13:00 crossing, it walks straight through the brightest red torii gates, energized by crowds and new faces.",
-          "Exploring the outer mountain edge in afternoon sun, it follows curiosity off the main paving onto lively side trails.",
-          "As amber light warms the ridge, it slows down only to soak in attention, color, and unexpected views before dusk hits.",
-          "In the final hour before closing, it stays right on the bustling western border, squeezing every drop of life out of the day.",
-          "Beneath glowing outer shop windows at night, it keeps roaming the edge—drawn to neon, laughter, and late-night possibility."
-        ],
-        zi: [ // 福德 武曲化科 天府
-          "Walking the straight northern avenue early, it uses the dignified stone walls to ground its restless appetite for novelty.",
-          "Under noon sun along the imperial perimeter, it respects the lasting value of solid craft—admiring things that earn prestige without shouting.",
-          "In slanted afternoon light, it pauses on a shaded granite step to sort out which desires actually deserve real effort next.",
-          "Slowing along the north axis in amber warmth, it enjoys feeling calm, selective, and quietly proud of how far it has come.",
-          "Before dusk, it traces the straight northern spine, letting simple, durable beauty settle its busy mind.",
-          "Walking home beneath steady northern streetlamps, it feels unexpectedly satisfied—no crowd needed to confirm its own worth."
-        ],
-        chou: [ // 田宅 太陽化忌 太陰
-          "Arriving early at the northeast shrine, it feels the steep slope drain a bit of its usual spark—climbing quietly to stay centered.",
-          "Even at 13:00, it ducks into cool cedar shade rather than pushing uphill in glare, giving itself permission to lay low.",
-          "Watching other visitors gather warmly near the corner shrine, it steps back into a quieter alcove to recharge its private energy.",
-          "In amber light, it rests on a lower stone step, noticing how peaceful it feels not to perform for anyone right now.",
-          "As shadows claim the northeast slope first, it packs up early and walks down toward warmer, more comforting streets.",
-          "Glancing at soft lanterns flickering against dark woods, it finally settles into quiet stillness—letting go of the day's unmet expectations."
-        ]
-      },
-      yin: { // 寅・貪狼 (丙干: 天同祿, 天機權, 文昌科, 廉貞忌)
-        shen: [ // 遷移 廉貞化忌
-          "Stepping briskly into the southwest alleys early, it stays alert to tight corners—knowing careless steps spark friction in narrow lanes.",
-          "Under 13:00 glare, it moves quickly through unfamiliar residential turns, checking signage carefully so it doesn't cross private thresholds.",
-          "Sensing unspoken neighborhood rules in the afternoon hush, it keeps its curiosity respectful instead of pushing past closed screens.",
-          "As amber light warms the street, it slows down to read the local mood properly before deciding which side lane to try next.",
-          "Before closing, it turns back toward wider streets, preferring clean exits once alley shadows start blurring doorways.",
-          "Passing dim corner lamps at night, it avoids cutting blindly through dark shortcuts—keeping clear of needless tension on the way home."
-        ],
-        xu: [ // 財帛 貪狼
-          "Heading toward the western threshold early, it scouts bustling shopfronts and trailheads—always spotting where energy and value gather.",
-          "At the busy 13:00 crossing, it navigates lively crowds effortlessly, sizing up which cafes, views, and stalls are genuinely worth the stop.",
-          "Exploring the outer mountain edge in afternoon sun, it follows the liveliest footpath up toward the shrine—trusting movement to pay off.",
-          "In warm amber light, it lingers near vibrant corners by the red torii, trading energy smoothly with passing travelers and locals.",
-          "Before dusk, it wraps up its stops along the western edge with a clear sense of what felt rewarding and what wasn't worth chasing.",
-          "Looking down the lit outer avenue at night, it notes which glowing windows still draw crowds—already sketching tomorrow's route."
-        ],
-        zi: [ // 夫妻 武曲 天府
-          "Walking the straight northern avenue early, it appreciates having a solid, dependable counterpart alongside its fast-moving pace.",
-          "Under bare noon light along imperial walls, it respects blunt honesty and sturdy craft—refreshing compared to slippery small talk.",
-          "In slanted afternoon sun, it paces steadily beside heavy stone foundations, letting calm weight balance its lively energy.",
-          "Warm side-light brings out tactile richness in the north grid; it pauses comfortably, enjoying quiet companionship without needing drama.",
-          "Before dusk, it walks the straight spine cleanly, grateful for structure that holds steady while everything else shifts.",
-          "Passing evenly spaced northern streetlamps, it feels anchored by calm reliability echoing back from every stone wall."
-        ],
-        chou: [ // 兄弟 太陽 太陰
-          "Joining early hikers up the northeast shrine steps, it trades easy smiles while climbing toward the sunlit ridge.",
-          "Under deep cedar shade at 13:00, it shares a quiet water break beside fellow travelers—cooling down without rushing ahead.",
-          "Pausing near wooden prayer plaques on the slope, it appreciates seeing strangers quietly carrying hopes just like its own.",
-          "In amber light, it walks alongside the steady uphill flow, comfortable alternating between bright chatter and easy silence.",
-          "As shadows cool the northeast corner first, it steps down together with departing visitors before the path turns dim.",
-          "Beside glowing shrine lanterns at night, it feels quiet camaraderie with the few shadows still lingering along the hillside."
-        ]
-      },
-      chou: { // 丑・太陽太陰 (丁干: 太陰祿, 天同權, 天機科, 巨門忌)
-        shen: [ // 疾厄 廉貞
-          "Starting the morning in the southwest lanes, it switches smoothly between sunlit paving and shaded eaves to keep its energy steady.",
-          "Under 13:00 glare, it chooses the cooler side of the alley instinctively, protecting itself from overheating in midday heat.",
-          "Watching afternoon shadows move across wooden screens, it checks in on its own pace—slowing down whenever alleys feel cramped.",
-          "In amber warmth, it rests briefly inside a quiet lane gap, letting bright surface tension dissolve into calm.",
-          "Before closing, it chooses the softest, least crowded lane home so body and mind can unwind together.",
-          "Passing dim corner lamps at night, it listens calmly to the quiet—letting clear residential borders protect its evening rest."
-        ],
-        xu: [ // 子女 貪狼
-          "Heading up toward the western threshold early, it looks forward to stretching out past the grid into fresh air and open hillside.",
-          "At the bright 13:00 crossing, it enjoys the vibrant bustle beneath the red torii, letting lively energy spark new ideas.",
-          "Exploring the mountain edge in afternoon sun, it follows a quiet side trail out of pure curiosity—happy to see what reveals itself.",
-          "In warm amber light, it pauses at the border to take in both town glow and dark trees, letting that contrast feed its imagination.",
-          "Before dusk, it leaves one small lingering impression behind at the gate—relaxed about what grows out of today's walk.",
-          "Beneath lit outer lamps at night, it watches stray figures slip into dark trails, fascinated by how easily daylight shifts into mystery."
-        ],
-        zi: [ // 兄弟 武曲 天府
-          "Walking the straight northern avenue early, it keeps pace comfortably alongside steady morning walkers sharing the open spine.",
-          "Under noon sun along the imperial walls, it feels reassured by solid stone foundations keeping everything balanced side by side.",
-          "In slanted afternoon light, it slows along the broad gravel path, appreciating reliable companions who don't need constant chatter.",
-          "Amber side-light warms the formal stone facades; it enjoys sharing the calm dignity of the grid with everyone passing through.",
-          "Before dusk, it walks steadily down the clear northern edge as crowds disperse into quiet parallel directions.",
-          "Passing even northern streetlamps at night, it feels calmly accompanied by the sturdy, unchanging rhythm of the walls."
-        ],
-        chou: [ // 命宮 太陽 太陰化祿
-          "Arriving early at the northeast shrine, it feels bright morning sun wake its front while cool shade steadies its back—completely in its element.",
-          "At 13:00, it moves effortlessly between exposed gravel courtyard and deep cedar shade, never forcing a single mood on the day.",
-          "Pausing at the famous corner slope in afternoon light, it quietly absorbs everyone's unspoken feelings—warm on the outside, deeply tender within.",
-          "In amber light, it climbs to the upper shrine ridge where glowing rooftops meet darkening pines, savoring both sides at once.",
-          "As cool shadows overtake the stairs first, it welcomes the gentle hush—turning inward calmly as evening arrives.",
-          "Beside flickering shrine lanterns at night, it feels completely at home in the balance of soft glow and deep, protective darkness."
-        ]
-      },
-      zi: { // 子・武曲天府 (丙干: 天同祿, 天機權, 文昌科, 廉貞忌)
-        shen: [ // 財帛 廉貞化忌
-          "Scanning the southwest alleys on its morning route, it takes the most practical shortcut—careful not to waste time or get tangled in dead ends.",
-          "Under 13:00 glare, it runs errands swiftly along shaded walls, watching spending and energy closely so nothing leaks away unnecessarily.",
-          "Observing small neighborhood shops and worn frontages, it weighs real value carefully instead of getting pulled in by clever packaging.",
-          "In amber light, it pauses to check what actually feels worth carrying home—cutting out clutter before the afternoon runs dry.",
-          "Before closing, it finishes its remaining tasks briskly along the grid, making sure nothing is left hanging or overcommitted.",
-          "Passing quiet residential windows at night, it reviews the day's trade-offs calmly—letting go of small friction before resting."
-        ],
-        xu: [ // 夫妻 貪狼
-          "Standing at the western edge early, it watches lively hikers cross the threshold—appreciating how their spark balances its own steady routine.",
-          "At the bright 13:00 crossing, it slows down near the red torii to take in the vibrant energy, letting curiosity bend its strict schedule slightly.",
-          "Exploring the mountain border in afternoon sun, it follows an unfamiliar side path just to share in the playful momentum of the crowd.",
-          "In warm amber light, it pauses at an inviting corner storefront, enjoying a brief unexpected delight before returning to the main avenue.",
-          "Before dusk, it takes one last look up the western ridge, grateful for a lively contrast that kept the day from feeling too rigid.",
-          "Beneath glowing outer lamps at night, it smiles at the restless energy still humming at the gate—content with both freedom and solid ground."
-        ],
-        zi: [ // 命宮 武曲 天府
-          "Starting the morning along the straight northern spine, it tests its own steady footing beside stone walls built to last centuries.",
-          "Under stark noon sun, it walks unhurriedly through the open imperial perimeter—focused, grounded, and completely unbothered by glare.",
-          "Studying solid masonry and clean roof lines in afternoon light, it takes quiet pride in practical endurance over passing spectacle.",
-          "In amber side-light, it pauses along a heavy granite ledge, absorbing the calm weight and dignified substance of the whole district.",
-          "Before dusk, it finishes its steady loop down the straight axis, satisfied that the day stands cleanly on solid ground.",
-          "Walking alone beneath evenly spaced northern streetlamps, it feels completely anchored—strong, quiet, and self-contained."
-        ],
-        chou: [ // 父母 太陽 太陰
-          "Climbing the northeast shrine steps early, it respects the deep tradition bracing the slope—solid shelter protecting the city below.",
-          "At 13:00, it steps under broad cedar eaves to take a practical pause, trusting shade and old structure to hold back the heat.",
-          "Watching visitors quietly tie prayer plaques along the wall, it nods at how reliably custom gives heavy worries somewhere safe to rest.",
-          "In warm afternoon light, it checks the hefty retaining stones supporting the hill—admiring the quiet labor keeping the ridge steady.",
-          "As evening chill drops over the northeast gate first, it heeds the practical warning and walks calmly back to flat ground.",
-          "Glancing back at lanterns glowing against dark timber, it feels reassured by sturdy, quiet stewardship holding through the night."
-        ]
-      },
-      hai: { // 亥・天同 (乙干: 天機祿, 天梁權, 紫微科, 太陰忌)
-        shen: [ // 子女 廉貞
-          "Walking the southwest lanes early, it notices which quiet textures, corners, and open shutters feel worth extending into today's sketches.",
-          "Under 13:00 glare, it slips under a wooden eave to rest—quietly collecting impressions from the neighborhood without intruding on anyone.",
-          "Observing how carefully potted plants and curtains mark each doorway, it wonders gently how these small boundaries could shape a piece of work.",
-          "In warm amber light, it lingers outside a quiet machiya corner, soaking up the lived-in warmth that naturally feeds its creative instincts.",
-          "Before closing, warm low sun hits the southwest alleys—just stop thinking about concepts and notice which doorways already look like home.",
-          "Passing softly beside glowing paper screens at night, it holds onto the quiet resonance in memory without disturbing the neighborhood's peace."
-        ],
-        xu: [ // 兄弟 貪狼
-          "Seeing early hikers and locals move side by side toward the western hills, it happily joins the flow—curious what draws everyone toward the edge.",
-          "At the busy 13:00 western crossing, it watches lively travelers trade directions and snacks, enjoying the energy from a relaxed step back.",
-          "Drawn toward a small shrine crowd near the border, it drifts alongside strangers for a moment, sharing the quiet curiosity of stepping past the grid.",
-          "In late afternoon sun, it follows a side path beside the red torii gates, letting someone else's detour become its own happy discovery.",
-          "As dusk cools the ridge, it stands quietly beside departing walkers, enjoying the shared pause before everyone splits back into the city.",
-          "Watching a few late figures slip past the lit outer gate, it smiles at how different everyone's reasons are for leaving the center behind."
-        ],
-        zi: [ // 父母 武曲 天府
-          "Walking along the northern stone walls early, it appreciates the sturdy, dependable craft overhead—feeling quietly sheltered by rules that don't demand applause.",
-          "Under noon sun beside the imperial perimeter, it keeps close to the formal hedge line, letting solid structure carry the day's weight for a while.",
-          "Looking closely at weathered joints in the northern granite, it admires the quiet patience of things built to last far longer than one hurried visit.",
-          "In softer amber light, it rests on a shaded bench along the axis, feeling calm beneath the city's dignified, well-kept canopy.",
-          "Before dusk, it traces the clean northern horizon line, letting the orderly grid settle its scattered thoughts from the afternoon.",
-          "Walking home beneath evenly spaced streetlamps, it feels unexpectedly comforted by the straight, quiet backbone holding the dark city together."
-        ],
-        chou: [ // 福德 太陽 太陰化忌
-          "Climbing the cool northeast shrine steps early, it carries a quiet emotional weight—letting morning light warm its shoulders while keeping worries private.",
-          "Even at 13:00, it chooses the shaded cedar path to hide from overstimulation, giving its sensitive mind room to cool down.",
-          "Pausing at the slope where shadows fall early, it stops pretending to be bright and quietly accepts that it feels a little tired today.",
-          "Watching amber light touch only the upper shrine roof, it lingers in the lower shade—letting unspoken sadness settle softly without rushing to fix it.",
-          "As darkness arrives first on the northeast edge, it says a silent wish near the stone lantern, leaving heavy feelings under the trees before heading back.",
-          "Beside glowing shrine lanterns at night, it finally feels understood in the quiet—knowing deep sensitivity doesn't need to be explained to anyone."
-        ]
-      }
-    };
+  si: { // 巳・天梁
+    shen: [
+      "Begin with the boundary between shared passage and private frontage. Notice how small acts of maintenance make the residential lane usable, and consider which rules are visible only through their effects.",
+      "Move through the southwest residential fabric without choosing the most direct route. Observe how eaves, entrances, and changes in paving negotiate the passage between public movement and domestic life.",
+      "Follow one continuous edge: a wall, a row of thresholds, or the boundary between buildings and the lane. Notice where it remains consistent and where everyday use quietly modifies it.",
+      "Pause where your attention catches on a repair, an alteration, or an irregular threshold. Consider how care is distributed across the street, without assuming that order must look uniform.",
+      "As the visit approaches its end, retrace part of your route. Notice which boundaries have become familiar and which remain difficult to read from the outside.",
+      "Walk along the residential edge at night. Attend to the relationship between visible entrances, closed frontages, and the portions of domestic life that remain beyond public view."
+    ],
+    xu: [
+      "Approach the western edge by observing how the city gives way to the hillside. Notice where access is directed, restricted, or left open, and how these arrangements shape your movement.",
+      "At the threshold, compare the routes offered to visitors with the paths that appear to serve other purposes. Let the difference between invitation and regulation guide what you inspect.",
+      "Move toward the mountain boundary without treating the gate as a destination. Follow the sequence of transitions and notice how each one changes the conditions of entry.",
+      "Choose a route that allows you to examine the relation between constructed paths and the terrain. Observe where movement is guided by design and where it requires your own adjustment.",
+      "Before turning back, identify the point at which the outer edge begins to feel distinct from the city grid. Notice whether that distinction comes from form, access, activity, or your own position.",
+      "From the western boundary, look back toward the city rather than continuing outward. Consider how a controlled edge can make the larger territory legible without revealing everything beyond it."
+    ],
+    zi: [
+      "Use the northern axis as a reference for orientation. Observe how repeated alignments, open intervals, and substantial structures establish a sense of continuity across the city.",
+      "Follow the line of the northern grid and compare its formal order with the actual conditions of passage. Notice where the plan remains readable and where use introduces variation.",
+      "Select one built element along the northern axis and examine how its material, scale, and position contribute to the larger structure. Avoid treating monumentality as proof of permanence.",
+      "Pause at a point where several spatial lines become visible together. Consider how the city's framework distributes attention, movement, and access across different distances.",
+      "As the available time narrows, return to the main alignment. Identify what can be understood through the overall structure and what still requires closer inspection.",
+      "Observe the northern axis after the main daytime activity has receded. Notice which parts of its order remain legible through structure alone, without relying on movement or public use."
+    ],
+    chou: [
+      "Approach the northeast slope by noticing how the route is supported, marked, or protected. Pay attention to the relationship between the terrain and the structures that make it accessible.",
+      "Find a position where exposure and shelter can be compared. Observe how the same place offers different conditions depending on where you stand and what covers you.",
+      "Examine how the shrine or its surrounding structures hold different forms of attention: public ritual, individual requests, and ordinary passage. Do not assume these activities share one meaning.",
+      "Move between the more exposed and more sheltered parts of the slope. Notice how the route changes your sense of distance, effort, and orientation.",
+      "Before leaving the northeast area, look back at the route you have taken. Identify which elements have guided you and which have remained uncertain or difficult to interpret.",
+      "At night, observe how the boundary of the shrine is made perceptible through whatever remains visible. Consider the difference between being protected by a place and being able to see how that protection works."
+    ]
+  },
+
+  wu: { // 午・七殺
+    shen: [
+      "Take a direct route through the southwest lanes, but do not assume the shortest passage is the most usable. Notice where a narrow turn, obstruction, or change of level forces you to revise your movement.",
+      "Move decisively through the residential fabric while remaining attentive to other users of the lane. Observe how limited space produces immediate negotiations between independent movements.",
+      "Choose a point where two routes meet or diverge. Read the spatial conditions quickly: what allows passage, what interrupts it, and what requires a decision?",
+      "Test the difference between moving through a neighbourhood and moving along its edge. Notice when your pace is determined by the layout and when it is determined by your own urgency.",
+      "As the day moves toward closing, identify a route that remains clear without requiring constant adjustment. Consider what makes an exit legible and dependable.",
+      "Move through the residential area only where the route is clearly accessible. Notice how reduced visibility changes the amount of information needed before taking the next step."
+    ],
+    xu: [
+      "Approach the western threshold with a clear direction, then observe what interrupts or redirects your progress. Let the boundary reveal its conditions through the act of crossing.",
+      "At the western edge, compare the movement of people entering, leaving, and remaining nearby. Notice how the same threshold supports different speeds and intentions.",
+      "Choose one transition between the city and the hillside. Examine how its physical arrangement directs movement, and where a visitor must make an independent decision.",
+      "Move along the outer boundary with attention to changes in ground, slope, and access. Avoid assuming that the most visible route is necessarily the most direct.",
+      "Before leaving the western edge, locate the point from which returning to the city becomes straightforward. Notice how the boundary organizes both departure and return.",
+      "Observe the outer threshold after dark from a position that remains accessible. Consider how the loss of visual information changes the way you judge distance and passage."
+    ],
+    zi: [
+      "Use the northern axis to establish a direction and maintain it. Notice how the scale and repetition of the grid affect your sense of speed, distance, and control.",
+      "Cross an open northern space without immediately seeking shelter or decoration. Observe how exposure makes the dimensions and limits of the space more apparent.",
+      "Find a point where the northern framework can be read as a sequence rather than a single view. Track how one alignment leads to another and where the sequence breaks.",
+      "Compare the apparent strength of a structure with the actual conditions around it. Look for joints, edges, changes of material, or interruptions that complicate the impression of solidity.",
+      "Use the remaining time to make one clear passage along the northern line. Notice which decisions become easier when the route is spatially explicit.",
+      "Follow the most legible part of the northern grid after dark. Observe how fixed edges and repeated intervals can support orientation when other visual cues become less available."
+    ],
+    chou: [
+      "Approach the northeast slope by choosing a route that allows you to assess its conditions before committing to the climb. Notice where the terrain demands a change of pace.",
+      "Compare exposed and sheltered positions along the slope. Observe how each changes your capacity to move, pause, and maintain a clear sense of direction.",
+      "Do not force a passage through the most demanding part of the northeast area. Find the point where the route becomes difficult to sustain and examine what produces that resistance.",
+      "Move between the shrine structures and the surrounding terrain. Notice how boundaries, steps, and changes of level establish a sequence of decisions rather than one continuous path.",
+      "As the visit nears its end, prioritize a clear return route. Observe how the slope and its edges affect the amount of effort required to leave.",
+      "Keep to a familiar and accessible route after dark. Notice how you rely on remembered structure when the details of the terrain are no longer fully available."
+    ]
+  },
+
+  wei: { // 未・空宮
+    shen: [
+      "Enter the southwest residential fabric without assigning a destination in advance. Let the relation between entrances, passages, and everyday objects determine where you pause.",
+      "Move between areas of exposure and shelter. Notice how the available route changes with your position, rather than treating the street as a fixed sequence.",
+      "Observe the boundary between public passage and private use. Look for places where the distinction is clear, negotiated, or temporarily unsettled.",
+      "Choose one detail that has no obvious role in directing movement. Stay with it long enough to see whether it connects to a wider pattern of use or maintenance.",
+      "Return to a point you passed earlier and compare your reading of it. Notice how a small change in position can make a familiar boundary appear different.",
+      "Walk without trying to complete the neighbourhood as a whole. Attend to the fragments of domestic space that remain visible from the public lane."
+    ],
+    xu: [
+      "Approach the western edge with no fixed route beyond the first threshold. Allow the available paths and the movement of others to suggest where to continue.",
+      "At the boundary, observe the different ways people approach, cross, or remain near the entrance. Notice how the threshold gathers activities without necessarily unifying them.",
+      "Follow a path only as far as its conditions remain clear. When the route becomes uncertain, pause and examine what information is missing.",
+      "Let a minor change in terrain or direction lead you away from the expected route. Observe what becomes visible when the main passage is no longer your reference.",
+      "Before turning back, compare the route you actually took with the route you initially expected. Notice how the edge has revised your sense of the city's extent.",
+      "From a stable position near the outer boundary, observe the relation between the lit or occupied areas and the less legible terrain beyond them."
+    ],
+    zi: [
+      "Use the northern grid as a temporary reference, then look for places where its apparent regularity becomes less certain. Notice how the structure is experienced from ground level.",
+      "Move along the northern axis without trying to cover it completely. Let changes in scale, material, and access determine the length of each pause.",
+      "Examine a junction between a formal structure and its surrounding ground. Notice whether the transition feels continuous, abrupt, or dependent on your position.",
+      "Find a place where the larger framework can be understood through a small detail. Consider how a joint, edge, or surface carries information about the whole.",
+      "Return to the northern line and observe what has changed in your reading of it. Allow the route to remain incomplete if a more interesting question has emerged.",
+      "Observe the northern framework in reduced activity. Notice which spatial relationships remain apparent without the presence of a moving crowd."
+    ],
+    chou: [
+      "Approach the northeast area without assuming that the shrine or the slope is the main subject. Notice how the route, surrounding structures, and terrain jointly shape the experience.",
+      "Find a position between exposure and shelter. Observe how the relationship changes as you shift your viewpoint, rather than deciding which condition is dominant.",
+      "Stay at one point where your attention catches. Examine what is visible, what is concealed, and what can only be inferred from the arrangement of the surroundings.",
+      "Move between two different levels or edges of the northeast area. Notice how the same place changes when viewed from above, below, or across a boundary.",
+      "Before leaving, identify one spatial relation that remains unresolved. Keep it as an observation rather than forcing it into an explanation.",
+      "At night, attend to the parts of the northeast area that remain perceptible and those that recede. Let the limits of visibility become part of the observation."
+    ]
+  },
+
+  shen: { // 申・廉貞
+    shen: [
+      "Trace the southwest residential lanes as a network of thresholds. Notice how access, privacy, and daily circulation are arranged, and where their boundaries require interpretation.",
+      "Choose a route through the neighbourhood and observe how its efficiency depends on small spatial agreements: clear passage, maintained edges, and respect for private frontage.",
+      "Examine one point where public and domestic space meet. Notice how objects, openings, and changes in level communicate limits without necessarily using signs.",
+      "Pause where the arrangement of the lane becomes difficult to read. Identify whether the uncertainty comes from conflicting uses, an altered boundary, or incomplete information.",
+      "Retrace a short section of the route and check whether your first reading still holds. Notice which boundaries become clearer through repetition and which remain ambiguous.",
+      "Observe the residential edge after dark. Pay attention to how doors, windows, and remaining public passage establish a boundary between shared space and private life."
+    ],
+    xu: [
+      "Approach the western threshold by examining how access is organized. Notice which routes invite movement, which regulate it, and where the boundary is less clearly defined.",
+      "At the outer edge, compare the formal route with the paths people actually use. Observe how movement responds to signs, gates, terrain, and local knowledge.",
+      "Follow the transition from the city grid toward the hillside. Notice where a change in spatial order requires you to adjust your pace or direction.",
+      "Choose one boundary element and examine how it works in practice. Consider whether it separates, guides, protects, or brings different kinds of movement together.",
+      "Before returning, locate the point where the outer route reconnects with the city. Notice how clearly the transition can be understood from each side.",
+      "Observe the western edge from a position that does not obstruct passage. Consider how the threshold remains active, or becomes less legible, when daytime movement subsides."
+    ],
+    zi: [
+      "Read the northern axis as an organized system rather than a single monumental view. Observe how alignment, access, and hierarchy are communicated through the arrangement of space.",
+      "Follow the formal line and note where its order is reinforced by physical elements. Distinguish between the intended structure and the conditions that make it work on the ground.",
+      "Inspect a junction between built form and open space. Ask how its dimensions and position establish a relationship between the larger framework and the person moving through it.",
+      "Compare two points along the northern axis. Notice whether the same spatial rule operates consistently, or changes according to scale, use, and surrounding structures.",
+      "Use the final part of the visit to check your route against the larger grid. Identify where your movement followed the structure and where it depended on local adjustment.",
+      "Observe the northern axis after the daytime pattern has changed. Notice which parts of its formal order remain visible and which depend on active use to become meaningful."
+    ],
+    chou: [
+      "Approach the northeast slope by observing how its route is marked and maintained. Notice where protection is provided by structure and where it depends on careful movement.",
+      "Compare the exposed and sheltered parts of the approach. Examine how their arrangement affects access, visibility, and the ability to pause without interrupting others.",
+      "Look closely at the points where the shrine boundary meets the slope. Notice how the transition is communicated through steps, walls, gates, or changes in ground.",
+      "Follow the route while checking how each turn changes your view of the surrounding area. Observe whether the spatial sequence supports orientation or leaves gaps in understanding.",
+      "Before descending, review the route as a series of thresholds. Identify which transitions were clear and where you had to rely on inference.",
+      "At night, observe how the shrine boundary is maintained through the visible elements that remain. Notice what can still be read without assuming that the whole structure is accessible."
+    ]
+  },
+
+  mao: { // 卯・天機巨門
+    shen: [
+      "Move through the southwest lanes by following small changes in the route: a shift in paving, a narrow passage, or an opening between buildings. Notice how each detail affects the next decision.",
+      "Choose between two possible passages and compare the information each one provides. Observe how signs, visibility, and the position of entrances influence your choice.",
+      "Pause at a point where the boundary between public and private space is not immediately clear. Examine the clues that help you interpret it without assuming a single correct reading.",
+      "Follow a sequence of edges or openings through the residential area. Notice where the sequence is interrupted and whether the interruption changes your understanding of the neighbourhood.",
+      "Return to a junction you passed earlier. Compare what you can now infer about its routes, uses, and boundaries with what was apparent on your first approach.",
+      "Move carefully through the residential lanes after dark. Notice how reduced information changes the way you interpret a turn, an entrance, or a passage."
+    ],
+    xu: [
+      "At the western threshold, observe how different routes are communicated. Compare what signs and spatial arrangements tell you with what people appear to understand through experience.",
+      "Watch how visitors approach the outer boundary and decide where to go. Notice which decisions are supported by visible information and which depend on asking, following, or observing others.",
+      "Examine the relation between a marked route and the terrain around it. Look for places where the physical path confirms, complicates, or contradicts the information provided.",
+      "Ask a simple question about a route or boundary if an opportunity arises. Compare the answer with what you can verify through your own observation.",
+      "Before leaving the western edge, trace the sequence of decisions that brought you there. Notice which information was useful and which remained incomplete.",
+      "Observe the outer junction after dark. Consider how signs, lights, and remembered routes work together when fewer details can be read directly."
+    ],
+    zi: [
+      "Use the northern grid to organize your observations. Begin with the larger alignment, then examine the smaller details that confirm or complicate its apparent logic.",
+      "Follow a straight section of the northern axis and notice how its order is communicated through repetition. Look for the points where the pattern changes or becomes difficult to verify.",
+      "Examine a material joint, boundary, or change of level along the northern framework. Consider what it reveals about the relationship between design intention and actual construction.",
+      "Choose one spatial problem and stay with it rather than immediately seeking an explanation. Compare the evidence available from different positions before deciding what it suggests.",
+      "As the visit nears its end, organize what you have observed into a route rather than a conclusion. Notice which parts of the northern framework remain open to more than one interpretation.",
+      "Walk beneath the northern axis at night and let analysis become less dependent on detail. Observe how the larger arrangement can still be understood through a limited set of spatial cues."
+    ],
+    chou: [
+      "Approach the northeast slope by reading the route in stages. Notice how steps, turns, and changes in level provide information about the terrain before you move through it.",
+      "Compare the view from an exposed position with one from a sheltered position. Observe how each reveals different parts of the shrine and conceals others.",
+      "Examine the signs, objects, and spatial arrangements around the shrine. Distinguish between information that explains a place and elements that invite interpretation without explanation.",
+      "Follow one route through the northeast area and note where its direction becomes uncertain. Pause before choosing a continuation, and identify what evidence informs that choice.",
+      "Before descending, look back from a different position. Consider how the same route appears when its sequence is viewed in reverse.",
+      "At night, observe how the available light changes the information carried by the slope. Notice which edges remain readable and which must be understood through memory."
+    ]
+  },
+
+  xu: { // 戌・貪狼
+    shen: [
+      "Enter the southwest neighbourhood by following whatever catches your attention, then notice how each encounter changes your sense of where to go next. Keep the route open to interruption.",
+      "Look for a place where everyday activity and passing movement overlap. Observe how a brief exchange, an open frontage, or a shared passage can redirect your attention.",
+      "Move through the residential lanes without treating every encounter as an invitation to participate. Notice how proximity, visibility, and distance shape the possibility of connection.",
+      "Choose a detail that attracts you and follow its relation to the surrounding street. Consider whether its appeal comes from appearance, use, memory, or the activity gathered around it.",
+      "Before leaving the neighbourhood, return to the place that held your attention longest. Notice whether its meaning has changed through the route and encounters that followed.",
+      "Observe the residential street after dark without seeking a particular event. Attend to the small signs of activity that make private lives perceptible from the public edge."
+    ],
+    xu: [
+      "Approach the western boundary with curiosity, but allow the route to determine how far you go. Notice how the threshold gathers movement, attention, and different reasons for being there.",
+      "Explore the area around the outer entrance. Compare the places that attract people with the routes that simply allow them to pass through.",
+      "Follow a visible point of interest toward the hillside, then look for another direction that was not obvious at first. Let the boundary expand through discovery rather than coverage.",
+      "Spend time where the city and the mountain edge meet. Observe how different activities occupy the same threshold without necessarily sharing the same purpose.",
+      "As the afternoon draws toward its end, choose one final direction rather than trying to see everything. Notice what becomes more significant when time limits your options.",
+      "Observe the western edge after dark from a place where you can remain without obstructing others. Notice what continues to draw attention and what becomes difficult to access."
+    ],
+    zi: [
+      "Use the northern axis as a point of contrast to the places that have attracted you elsewhere. Notice how repetition and formal order affect your desire to explore.",
+      "Move along the northern framework and look for details that reward a closer approach. Consider how material, craft, and proportion create interest without relying on novelty.",
+      "Choose one feature of the northern structure and examine it from more than one distance. Notice how its apparent value changes between the overall composition and the smaller detail.",
+      "Pause where the formal order of the axis meets a less predictable element. Observe whether the contrast produces tension, accommodation, or a new way of reading the space.",
+      "Before leaving the northern area, identify what has held your attention beyond its initial appearance. Consider which qualities remain interesting after the first impression has passed.",
+      "Walk along the northern framework after dark. Notice whether its repeated structure still attracts attention when public activity and visual detail become less prominent."
+    ],
+    chou: [
+      "Approach the northeast area without assuming that its symbolic reputation explains what you will encounter. Observe the actual relationship between terrain, structures, and movement.",
+      "Find a position where you can see both the route and the areas beside it. Notice what attracts your attention and what remains outside the main field of view.",
+      "Allow yourself to pause without turning the pause into a task. Observe how the shrine, slope, and surrounding activity occupy your attention at the same time.",
+      "Explore a less obvious part of the accessible route. Notice whether stepping away from the main view changes your understanding of the place or simply changes your position.",
+      "As the available time narrows, decide what you want to carry forward from the visit. It may be an encounter, a spatial detail, or an unresolved impression.",
+      "Remain near the accessible edge after dark and observe what still draws your attention. Let the limits of visibility define the extent of the encounter."
+    ]
+  },
+
+  yin: { // 寅・貪狼
+    shen: [
+      "Enter the southwest lanes with the intention of exploring, but notice how the neighbourhood sets conditions for that exploration. Identify where curiosity can continue and where it needs to respect a boundary.",
+      "Choose a route that passes through more than one kind of residential frontage. Observe how changes in access and visibility affect your willingness to continue.",
+      "When a detail draws you toward a private edge, pause before approaching further. Consider how interest can be maintained without crossing the limits established by others.",
+      "Follow an unexpected turn if the passage remains accessible. Notice how a small deviation changes the sequence of spaces and the information available to you.",
+      "As the day approaches its end, distinguish between a route you have explored and one you have only glimpsed. Decide whether returning or moving on offers the more useful observation.",
+      "After dark, remain attentive to the boundary between curiosity and intrusion. Observe the residential street from the public route and allow what is not visible to remain unknown."
+    ],
+    xu: [
+      "Begin at the western edge by noticing where movement and exchange gather. Follow one point of interest, then remain open to a different route emerging from the first.",
+      "Explore the outer threshold through its different activities and approaches. Notice how the same place can function as a passage, meeting point, or pause depending on who uses it.",
+      "Move beyond the most obvious route when an accessible alternative appears. Compare what each path offers in terms of contact, distance, and the possibility of discovery.",
+      "Choose a place where the city and hillside can be experienced together. Observe how the transition produces new opportunities for movement without assuming that every opportunity must be taken.",
+      "Before dusk, select one encounter or spatial detail to revisit. Notice whether it still holds your attention after the surrounding activity has changed.",
+      "Look toward the western boundary after dark and observe how the available points of access shape what remains possible. Let the edge be a limit as well as an invitation."
+    ],
+    zi: [
+      "Use the northern axis to balance exploration with a stable reference. Notice how a clear framework can support movement without determining every direction you take.",
+      "Walk beside the northern structures and look for details that connect material quality with practical use. Consider what makes a place dependable without making it visually uniform.",
+      "Compare the formal order of the axis with the changing activity around it. Notice how the structure accommodates movement that does not follow a single rhythm.",
+      "Pause where the northern grid offers a clear view across several spatial layers. Observe how your attention moves between the whole arrangement and its individual parts.",
+      "As time becomes limited, use the northern axis to decide what can be left unexplored. Notice how a reliable reference makes it possible to choose without needing to complete the route.",
+      "Follow the northern line after dark. Observe how its continuity can provide orientation while leaving room for the city to appear different from its daytime condition."
+    ],
+    chou: [
+      "Approach the northeast slope alongside the movement of others, but keep your own pace. Notice how shared routes allow different intentions to coexist.",
+      "Find a place where people pause, pass, or change direction. Observe how the arrangement of the slope supports these different uses without assuming they form one community.",
+      "Notice the objects or traces left by visitors. Consider how individual intentions become visible in a shared place, while remaining distinct from one another.",
+      "Move along the accessible route and observe how conversation, silence, and physical effort affect the experience of moving together.",
+      "As visitors begin to leave, notice how the shared space changes when movement becomes less dense. Observe what remains after the temporary gathering disperses.",
+      "At night, attend to the relationship between the few remaining users and the larger quiet of the slope. Notice how companionship can exist without requiring interaction."
+    ]
+  },
+
+  chou: { // 丑・太陽太陰
+    shen: [
+      "Move through the southwest lanes by alternating between open and sheltered positions. Notice how the same route offers different conditions without requiring you to choose one as the correct experience.",
+      "At the residential edge, observe how sunlight, shade, and the arrangement of buildings affect your pace. Let your movement respond to the conditions rather than follow a fixed schedule.",
+      "Pause where the street reveals both its public surface and signs of domestic life. Notice what is offered to view and what remains protected from it.",
+      "Find a place where the boundary between exposure and enclosure becomes particularly clear. Observe how your position changes what you can see and how long you choose to stay.",
+      "Before leaving, return to a point where the street offered contrasting conditions. Consider whether the difference came from the architecture, the time, or your changing position.",
+      "Walk through the residential area after dark and observe the relation between illuminated openings and the surrounding street. Notice how visibility and privacy coexist."
+    ],
+    xu: [
+      "Approach the western edge by following the transition between the city and the hillside. Notice how the route opens or narrows as the terrain and built structures change.",
+      "At the outer threshold, compare the exposed areas with the places that offer cover. Observe how each condition affects your willingness to pause or continue.",
+      "Explore a route that allows both the larger landscape and its smaller details to remain in view. Notice how your attention moves between distance and proximity.",
+      "As the light changes, observe which parts of the western boundary become more prominent and which recede. Consider how the same threshold can hold several spatial readings.",
+      "Before dusk, choose a position from which the city and the outer terrain can be considered together. Notice how the boundary connects them as much as it separates them.",
+      "After dark, observe the relation between the visible city edge and the less visible hillside. Allow the contrast to remain unresolved rather than turning it into a simple opposition."
+    ],
+    zi: [
+      "Walk along the northern axis and compare the exposed spaces with the structures that provide shelter. Notice how the formal grid contains both conditions.",
+      "Choose a position where the northern framework can be read through both its overall alignment and its material details. Move between these scales without privileging either one.",
+      "Observe how the northern structures relate to the open ground around them. Notice where the framework provides a clear boundary and where space continues beyond its apparent limits.",
+      "Find a place where light reveals the depth or texture of a built element. Consider how material presence contributes to the larger spatial order.",
+      "As the day nears its end, review the northern axis from a position that includes both its structure and its surroundings. Notice what becomes visible only when the two are considered together.",
+      "Observe the northern grid after dark. Attend to the relationship between the stable geometry of the city and the changing visibility of its parts."
+    ],
+    chou: [
+      "Approach the northeast slope by noticing how open and sheltered conditions alternate along the route. Let the difference guide your pace without treating either condition as preferable.",
+      "Find a position where the shrine and its surrounding terrain can be seen together. Observe how the built structure and the natural slope shape one another.",
+      "Notice the different kinds of attention present around the shrine: outward-facing activity, private reflection, and ordinary movement. Allow them to remain distinct.",
+      "Move between the lower and higher parts of the accessible route. Observe how the view, exposure, and sense of distance change with each shift in position.",
+      "Before descending, pause at a point where the route and the surrounding landscape can be held in view together. Notice what you can understand from this position that was less apparent while moving.",
+      "At night, observe how the shrine's visible elements sit within the darker slope. Consider how a place can remain present even when much of its structure is no longer visible."
+    ]
+  },
+
+  zi: { // 子・武曲天府
+    shen: [
+      "Follow the southwest residential lanes with attention to how everyday resources are organized: usable passage, maintained surfaces, storage, and the practical demands of shared space.",
+      "Choose a route that allows you to compare different forms of residential frontage. Notice how material choices and spatial arrangements support daily use rather than simply produce an appearance.",
+      "Examine one detail that carries evidence of repeated use: a worn surface, a repaired edge, or an adapted entrance. Consider how durability is produced through ongoing work.",
+      "Pause where the residential lane becomes difficult to maintain or navigate. Identify the practical conditions behind the difficulty instead of treating it as a visual irregularity alone.",
+      "Before leaving, review the route in terms of what it makes possible. Notice which arrangements support continuity and which depend on constant adjustment.",
+      "Observe the residential fabric after dark. Attend to the practical boundary between public passage and domestic enclosure, and to the small structures that continue to support it."
+    ],
+    xu: [
+      "Approach the western threshold by examining the practical organization of access. Notice how routes, steps, and changes in terrain affect the effort required to enter or leave.",
+      "At the outer boundary, compare the routes available to different users. Consider how the same threshold distributes time, effort, and access unevenly.",
+      "Follow the most clearly established path toward the hillside. Observe how its construction responds to the terrain and where the ground requires additional adjustment.",
+      "Examine a point where the built route meets the natural slope. Notice how materials and structural decisions manage the transition between different ground conditions.",
+      "As the visit approaches its end, identify the most dependable route back. Consider what makes it reliable: continuity, clear direction, manageable effort, or visible landmarks.",
+      "Observe the western edge after dark from an accessible position. Notice how the loss of visual information affects your ability to judge the route and its practical limits."
+    ],
+    zi: [
+      "Begin with the northern axis as a structure of alignment and material support. Notice how its dimensions and repeated elements establish a stable framework for movement.",
+      "Walk along the northern grid and examine how its construction manages scale, distance, and access. Look for evidence of the practical decisions that sustain the larger order.",
+      "Choose one substantial built element and inspect its material and construction at close range. Consider how weight, proportion, and workmanship contribute to its lasting presence.",
+      "Compare the apparent permanence of the northern framework with details that reveal maintenance, alteration, or repair. Notice how durability depends on continued work.",
+      "Use the remaining time to review the northern axis as a working spatial system. Identify which parts are supported by clear structure and which rely on surrounding conditions.",
+      "Walk along the northern framework after dark. Notice how its repeated alignments and substantial edges continue to provide orientation when activity and detail become less visible."
+    ],
+    chou: [
+      "Approach the northeast slope by observing how its retaining structures, steps, and paths manage the terrain. Notice the practical work required to make the route accessible.",
+      "Find a position where the built structures and the slope can be considered together. Examine how the route distributes effort and where it offers support or protection.",
+      "Observe the materials used around the shrine and their relation to the ground. Look for signs of maintenance, weathering, and adaptation rather than assuming that age alone guarantees stability.",
+      "Follow the accessible route and notice where the terrain changes the demands of movement. Consider how the built environment responds to conditions that cannot be fully controlled.",
+      "Before leaving, review the sequence of structures that supported your passage. Identify which elements made the route dependable and where your movement still required care.",
+      "At night, observe the visible structures along the northeast slope. Notice how their physical presence continues to define the route even when their details are difficult to inspect."
+    ]
+  },
+
+  hai: { // 亥・天同
+    shen: [
+      "Enter the southwest residential lanes without setting a task for yourself. Notice which details invite you to stay, and how the surrounding space allows or limits that pause.",
+      "Find a place where the street offers a little shelter from its main flow. Remain there briefly and observe how ordinary movement continues around a moment of stillness.",
+      "Look at the small ways residents make a frontage their own. Notice how plants, objects, openings, and changes of surface give each threshold a distinct presence.",
+      "Follow the residential lane at a pace that leaves room for incidental discoveries. Observe which details become noticeable only when you are not trying to reach a particular destination.",
+      "Before leaving, return to one place that felt worth staying with. Notice whether its significance comes from its form, its use, or the time you allowed yourself to spend there.",
+      "Walk quietly through the residential area after dark. Attend to the traces of domestic life that can be perceived from the public lane without trying to see beyond its boundaries."
+    ],
+    xu: [
+      "Approach the western edge without deciding how far you should go. Notice what draws you toward the boundary and whether the route allows you to follow that interest.",
+      "At the threshold, observe people moving at different speeds and for different reasons. Let their separate trajectories remain visible without turning them into a single story.",
+      "Choose a position where you can watch the relation between the city and the hillside. Notice how the boundary accommodates both movement toward the outside and return to the city.",
+      "Follow a side route if it remains accessible and holds your attention. Allow the discovery to be modest; it does not need to lead to a larger destination.",
+      "As the afternoon comes to an end, pause before returning. Notice what you have encountered through the route itself, including moments that did not become part of a clear plan.",
+      "Observe the western boundary after dark from a comfortable and accessible position. Notice how different people may continue to use the edge without sharing the same purpose."
+    ],
+    zi: [
+      "Walk beside the northern framework and notice how its stable structure can offer a place to pause without demanding a particular response. Observe what becomes apparent when you slow down.",
+      "Find a position where the northern axis is visible but does not require you to follow it. Notice how the larger arrangement supports your sense of orientation from a distance.",
+      "Look closely at a weathered or repeated material detail. Consider how time becomes visible through use and maintenance, rather than through the monumentality of the whole.",
+      "Choose a quiet point along the northern axis and allow your attention to move between the structure and its surroundings. Notice how the two remain connected without becoming identical.",
+      "Before leaving, take one final look at the northern framework. Identify what has become familiar and what still resists a complete reading.",
+      "Walk along the northern axis after dark without trying to cover its full length. Notice how the structure remains present through a few stable relationships between edge, distance, and direction."
+    ],
+    chou: [
+      "Approach the northeast slope at your own pace. Notice how the route allows different forms of movement, and where a pause can take place without interrupting others.",
+      "Find a position where the shrine and the surrounding terrain can be experienced together. Observe what changes when you look beyond the main structure.",
+      "Stay at one spot where your attention catches. It may be a spatial detail, an ordinary activity, or something difficult to identify; allow the observation to remain open.",
+      "Move only as far as your interest and the conditions of the route allow. Notice how the relationship between the shrine, the slope, and the city changes with your position.",
+      "Before descending, consider what you want to leave unresolved. A place does not need to provide a complete explanation for the visit to remain meaningful.",
+      "At night, observe the northeast area from a position that feels appropriate for remaining there. Notice what the available light reveals and what it leaves outside your view."
+    ]
+  }
+};
 
     const ROLE_HUA_LABEL = { lu: "祿", quan: "權", ke: "科", ji: "忌" };
     const BG_VARS = {
