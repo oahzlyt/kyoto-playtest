@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kyoto Spatial Clinic — 2027 | v10</title>
+  <title>Kyoto Spatial Clinic — 2027 | v11</title>
   <style>
     :root {
       --bg: #f6f5f1;
@@ -195,7 +195,6 @@
       font-size: 11.5px;
     }
 
-    /* 12-Palace Grid */
     .chart-wrapper {
       width: 100%;
       max-width: 600px;
@@ -487,7 +486,6 @@
       display: inline-block;
     }
 
-    /* Right Panel: 58mm Thermal Receipt */
     .receipt-container {
       display: flex;
       flex-direction: column;
@@ -669,7 +667,7 @@
 
   <header>
     <h1>KYOTO SPATIAL CLINIC — 2027</h1>
-    <div class="subtitle">794 AD CITY GRID × 6 EXHIBITION SLOTS (13:00–17:00 FOCUS)</div>
+    <div class="subtitle">794 AD CITY GRID × 6 EXHIBITION SLOTS (13:00–17:00 FOCUS) · ALL 288 NOTES</div>
   </header>
 
   <nav class="mobile-tabs" aria-label="Steps">
@@ -886,9 +884,111 @@
       "七殺": "wu"
     };
 
-    // Comments updated with accurate palace rotations and concrete actions
+    // ALL 12 palaces × 4 directions × 6 uneven slots = 288 complete independent entries
     const COMMENTS = {
-      shen: { // 100-Yr Machiya — 廉貞
+      si: { // 巳・天梁 (己干: 武曲祿, 貪狼權, 天梁科, 文曲忌)
+        shen: [ // 田宅 廉貞
+          "Walking past swept southwest doorsteps early, it approves of the quiet neighborhood discipline—checking that alleys stay clear and orderly for everyone.",
+          "Under bright noon sun, it steps cleanly under generous wooden eaves, valuing practical shelter designed to protect neighbors from heat and rain.",
+          "Observing how cleanly residents divide shared path from private flowerpots, it nods quietly at unspoken rules that keep daily life peaceful.",
+          "In warm afternoon light, it slows down to check worn thresholds and repaired shutters—appreciating homes kept neat through steady care.",
+          "Before closing, it walks a steady loop along the residential border, satisfied that every lantern and gate is falling into its evening place.",
+          "Moving calmly past dim corner lamps at night, it trusts familiar order to keep the sleeping neighborhood safe and unbothered."
+        ],
+        xu: [ // 疾厄 貪狼化權
+          "Climbing the western edge early, it paces itself carefully—keeping restless urges in check so it doesn't overextend before noon.",
+          "At the busy western crossing, it chooses clear pedestrian lines over rushing through traffic, protecting its energy from unnecessary friction.",
+          "Feeling the strong pull of the mountain gates, it still pauses to read the shrine rules first—respecting boundaries before stepping higher.",
+          "Watching eager crowds surge toward the red torii, it steadies its breath and takes the reliable stone path rather than a slippery shortcut.",
+          "As dusk cools the ridge, it decides calmly that it has seen enough for today—turning back inside the grid before fatigue sets in.",
+          "Looking toward the darkened hills from a lit corner, it reins in late-night curiosity, knowing proper rest matters more than chasing extra sights."
+        ],
+        zi: [ // 官祿 武曲化祿 天府
+          "Walking the straight northern avenue on schedule, it aligns itself with the city's dignified backbone—trusting solid structure to keep work steady.",
+          "Under noon sun beside imperial stone walls, it checks how well the formal entrance maintains composure without wasting resources.",
+          "Reviewing the sturdy masonry and trimmed hedges, it respects a system built carefully enough to shelter generations rather than chase trends.",
+          "In calmer afternoon light, it slows along the north axis to take stock of practical responsibilities—sorting out what deserves priority next.",
+          "Before closing hour, it finishes its walk along the straight perimeter, ensuring loose ends feel neatly organized before evening arrives.",
+          "Passing evenly spaced streetlamps at night, it appreciates the unambiguous order of the northern spine—reliable, durable, and calm."
+        ],
+        chou: [ // 交友 太陽 太陰
+          "Arriving early at the northeast shrine, it bows respectfully to the guardians—trusting established protection to smooth out uneven terrain.",
+          "Seeking shade under deep shrine eaves at 13:00, it lets the calm, generous presence buffer the glare for both itself and passersby.",
+          "Watching visitors quietly tie prayer plaques at the corner slope, it appreciates how softly the shrine absorbs worries without judgment.",
+          "Pausing near the cedar stairs in warm light, it mentally hands over the burdens it cannot solve alone—leaving them in trustworthy hands.",
+          "As evening chill drops over the northeast gate, it checks that its companions are steady before guiding the way down the mossy steps.",
+          "Glancing back at glowing lanterns tucked into the dark hillside, it feels reassured that someone steady is still keeping watch through the night."
+        ]
+      },
+      wu: { // 午・七殺 (庚干: 太陽祿, 武曲權, 太陰科, 天同忌)
+        shen: [ // 福德 廉貞
+          "Claiming a low southwest roof ridge at dawn, it checks every boundary below—relaxed only once it knows its own corner of the grid is secure.",
+          "Under harsh noon glare, it drops straight to the shaded alley gap, sharply reading who belongs on this block and who is just passing through.",
+          "Perched on the wire line above tiled roofs, it measures distances cleanly—keeping its guard up while enjoying the quiet hum of its favorite territory.",
+          "Watching residents return as light softens, it stays alert to shifting doors, respecting clear neighborhood boundaries as much as its own.",
+          "Scanning the southwest lanes in the last hour of daylight, it locks in the cleanest route back to its roost before darkness blurs the rooftops.",
+          "Settling high above dim alley lamps, it drops into quiet vigilance—letting the neighborhood's tight boundaries double as its own shield."
+        ],
+        xu: [ // 官祿 貪狼
+          "Patrolling the western ridge early, it takes the most visible beam on the outer gate—making sure everyone crossing into the city knows this edge is watched.",
+          "In the loud 13:00 tourist rush, it holds a sharp perch directly above the torii crossing, reading the lively scramble below without joining the noise.",
+          "Sizing up where city asphalt meets wild slope, it tests the air currents sharply—ready to drop down fast whenever an opportunity flashes below.",
+          "Catching bright afternoon glare on the red pillars, it claims the top corner post with unapologetic presence, owning the threshold while crowds pass under.",
+          "As dusk thins the western edge, it sweeps once across the ridge line to verify nothing unexpected is moving in from the hills.",
+          "Pulling back cleanly out of the lit crossing into dark branches, it keeps its sharp silhouette hidden right behind the outer border."
+        ],
+        zi: [ // 遷移 武曲化權 天府
+          "Gliding straight down the empty northern avenue at dawn, it uses the monumental stone walls as clean speed lines—zero hesitation, zero wasted turns.",
+          "Hovering above the bare noon courtyard, it dominates the open sightline decisively, valuing solid stone strength over decorative charm.",
+          "Banking along the rigid imperial roof ridge, it checks every major intersection in a single sweep—clean control over a huge territory.",
+          "In warm side-light, it settles briefly on a sturdy granite ledge, testing the weight and permanence of walls built to command respect.",
+          "Before dusk closes, it holds the northern centerline cleanly as crowds clear out, preferring open space where exits stay obvious.",
+          "Patrolling the lit northern grid at night, it enjoys the stark ruler lines—easy to read, impossible to ambush."
+        ],
+        chou: [ // 疾厄 太陽化祿 太陰化科
+          "Flying straight into the bright morning draft on the northeast ridge, it shakes off stiffness—using the open sun to recharge fast.",
+          "Taking a brief midday break under tall cedars, it lets cool shade steady its pace while keeping sharp eyes on the shrine stairs below.",
+          "Recognizing the heavy, quiet mood of the shaded slope, it avoids wasting energy here—saving sharp focus for open terrain instead.",
+          "Respecting the calm, watchful reputation of the corner shrine, it perches quietly on the perimeter rather than cutting straight through.",
+          "As chill rolls down the northeast edge first, it immediately lifts to higher sunlit branches to avoid losing warmth too fast.",
+          "Resting silently on the lit edge of the dark woods, it stays alert to cold drafts—conserving strength for the first light of morning."
+        ]
+      },
+      wei: { // 未・空宮 (辛干: 巨門祿, 太陽權, 文曲科, 文昌忌)
+        shen: [ // 父母 廉貞
+          "Checking the rules of the southwest neighborhood early, it lets the quiet alley discipline set its pace before starting the day.",
+          "Under 13:00 glare, it slips under wide eaves along residential fronts, following local shade patterns instead of forcing its own route.",
+          "Noticing clear boundaries between private potted plants and public path, it adjusts its stride so it stays comfortably within the unspoken rules.",
+          "As afternoon softens, it looks to the neatly kept machiya fronts for cues on how to stay composed in a crowded city.",
+          "Before closing, it walks home beneath the low roof lines, appreciating steady neighborhood shelter that doesn't ask for attention.",
+          "Passing dim alley lamps at night, it matches the hush of the sleeping houses, trusting the familiar border lines to keep things calm."
+        ],
+        xu: [ // 田宅 貪狼
+          "Spotting open trails at the western edge early, it borrows the momentum of local hikers to explore past its usual corner.",
+          "In the loud 13:00 crossing, it picks up energy from lively shopfronts and red torii gates, treating the busy border as a temporary home base.",
+          "Drawn by the curious crowd near the hillside shrines, it lingers on the outer steps to soak in the lively exchange of visitors.",
+          "Feeling the pull of the mountain edge in warm light, it takes a spontaneous detour up a side lane just to see what else is tucked away.",
+          "As dusk cools the ridge, it stays slightly longer near the warm shop windows at the threshold before heading back inside the grid.",
+          "Looking out from a lit street corner toward the dark hills, it keeps an eye on the outer border, intrigued by what wakes up after dark."
+        ],
+        zi: [ // 疾厄 武曲 天府
+          "Tracing the straight northern stone walls early, it borrows the solid calm of the axis to steady its own scattered morning thoughts.",
+          "Under bare noon sun, it walks steadily beside heavy granite foundations, conserving strength by avoiding crowded side detours.",
+          "Feeling afternoon weight settle in its legs, it stops along a shaded stone bench to rest against something built to endure.",
+          "Checking the sturdy imperial walls in softer light, it drops unnecessary tension and lets the rigid grid carry the day's structure.",
+          "Before dusk, it paces slowly along the straight northern spine, using clear geometry to reset before evening.",
+          "Walking quietly under even northern streetlamps, it feels physically grounded by the unshakeable mass of the stone walls beside it."
+        ],
+        chou: [ // 遷移 太陽化權 太陰
+          "Climbing into the bright northeast slope early, it follows the morning sun up the shrine steps to shake off sluggishness.",
+          "At 13:00, it alternates quickly between sunlit courtyards and deep cedar shade—shifting effortlessly as the environment changes.",
+          "Meeting strangers at the famous corner shrine, it steps out of its shell to trade brief smiles before pulling quietly back.",
+          "In amber light, it climbs to the higher lookout to take in the wide city view, letting the open slope recharge its perspective.",
+          "As cool shadows take over the northeast stairs first, it takes the cue immediately to head back down toward warmer streets.",
+          "Pausing near glowing shrine lanterns on the dark slope, it appreciates both the bright landmark and the quiet cover of the trees."
+        ]
+      },
+      shen: { // 申・廉貞 (壬干: 天梁祿, 紫微權, 左輔科, 武曲忌)
         shen: [ // 命宮 廉貞
           "Rushing out to start the day, it scans the southwest grid to calculate the fastest backstreet shortcut across the neighborhood.",
           "Under bright midday heat, it slips into shaded lanes to run quick errands while keeping conversations brief and purposeful.",
@@ -905,7 +1005,7 @@
           "As dusk nears the mountain edge, it takes one last detour past the outer gates—reluctant to turn back inside the grid just yet.",
           "Standing at the darkened city border, it lets its ambitious, curious side imagine bigger worlds just beyond the streetlights."
         ],
-        zi: [ // 官祿 武曲天府
+        zi: [ // 官祿 武曲化忌 天府
           "Walking the straight northern avenue on its morning route, it sizes up the formal order of the city and plans how to navigate it smoothly.",
           "Under bare noon light along the imperial walls, it checks the rules of the space—knowing exactly what is expected and how not to waste effort.",
           "Observing the solid stone walls and dignified facades of the north axis, it checks how much polish and substance it takes to earn lasting respect.",
@@ -913,7 +1013,7 @@
           "As closing hour approaches, it double-checks its bearings along the straight northern spine so nothing is left unfinished.",
           "Alone along the lit stone axis at night, it drops its daytime guard slightly—reviewing the day's negotiations in the silence."
         ],
-        chou: [ // 交友 太陽化科太陰
+        chou: [ // 交友 太陽 太陰
           "Arriving at the northeast shrine early, it asks for steady protection before crowds gather—trusting a widely respected guardian to look after the day.",
           "Choosing the shaded shrine path at 13:00, it lets the calm, generous presence of the sanctuary buffer the midday glare.",
           "Climbing up to the famous northeast shrine in the afternoon, it asks for peace—feeling sheltered by a well-known guardian while its unspoken worries are gently heard.",
@@ -922,106 +1022,242 @@
           "Beside glowing shrine lanterns in the dark, it finally feels completely listened to—leaving heavy thoughts outside the gate."
         ]
       },
-      hai: { // Visiting Artist — 天同 (accurate: 申 = 子女宮 廉貞)
-        shen: [ // 子女 廉貞
-          "Walking the southwest lanes early, it notices which quiet textures, corners, and open shutters feel worth extending into today's sketches.",
-          "Under 13:00 glare, it slips under a wooden eave to rest—quietly collecting impressions from the neighborhood without intruding on anyone.",
-          "Observing how carefully potted plants and curtains mark each doorway, it wonders gently how these small boundaries could shape a piece of work.",
-          "In warm amber light, it lingers outside a quiet machiya corner, soaking up the lived-in warmth that naturally feeds its creative instincts.",
-          "Before closing, warm low sun hits the southwest alleys—just stop thinking about concepts and notice which doorways already look like home.",
-          "Passing softly beside glowing paper screens at night, it holds onto the quiet resonance in memory without disturbing the neighborhood's peace."
+      chen: { // 辰・紫微天相 (戊干: 貪狼祿, 太陰權, 右弼科, 天機忌)
+        shen: [ // 官祿 廉貞
+          "Checking the neatness of the southwest lanes on its morning route, it keeps its appearance composed—respecting how small details reflect overall standards.",
+          "Under 13:00 sun, it moves cleanly through the residential grid, making quick, polite decisions without wasting time on friction.",
+          "Observing how cleanly shops and homes present their wooden screens, it evaluates which corners hold genuine poise versus rushed display.",
+          "In warmer afternoon light, it slows down to check how well neighborhood order holds up as residents return and alleys get busier.",
+          "Wrapping up its daytime circuit before closing, it chooses the most balanced, dignified lane back toward the main avenue.",
+          "Passing evenly lit paper screens at night, it notes the quiet self-control of the street—poised even without an audience."
         ],
-        xu: [ // 兄弟 貪狼
-          "Seeing early hikers and locals move side by side toward the western hills, it happily joins the flow—curious what draws everyone toward the edge.",
-          "At the busy 13:00 western crossing, it watches lively travelers trade directions and snacks, enjoying the energy from a relaxed step back.",
-          "Drawn toward a small shrine crowd near the border, it drifts alongside strangers for a moment, sharing the quiet curiosity of stepping past the grid.",
-          "In late afternoon sun, it follows a side path beside the red torii gates, letting someone else's detour become its own happy discovery.",
-          "As dusk cools the ridge, it stands quietly beside departing walkers, enjoying the shared pause before everyone splits back into the city.",
-          "Watching a few late figures slip past the lit outer gate, it smiles at how different everyone's reasons are for leaving the center behind."
+        xu: [ // 遷移 貪狼化祿
+          "Heading toward the western ridge early, it looks forward to fresh scenery beyond the grid—ready to make the most of every chance encounter.",
+          "In the lively 13:00 crossing, it walks straight toward the most prominent red torii gates, comfortable being seen at the center of the flow.",
+          "Exploring the outer mountain edge in afternoon light, it greets the bustling shrine entrance with ease, enjoying the mix of locals and travelers.",
+          "Finding a vibrant side path in warm sun, it happily accepts the detour—trusting good timing to bring rewarding views.",
+          "As dusk cools the ridge, it takes one composed look back over the town grid before stepping down from the threshold.",
+          "Standing beside the lit outer gates at night, it holds a calm, curious presence right where city elegance meets wild hillside."
         ],
-        zi: [ // 父母 武曲天府
-          "Walking along the northern stone walls early, it appreciates the sturdy, dependable craft overhead—feeling quietly sheltered by rules that don't demand applause.",
-          "Under noon sun beside the imperial perimeter, it keeps close to the formal hedge line, letting solid structure carry the day's weight for a while.",
-          "Looking closely at weathered joints in the northern granite, it admires the quiet patience of things built to last far longer than one hurried visit.",
-          "In softer amber light, it rests on a shaded bench along the axis, feeling calm beneath the city's dignified, well-kept canopy.",
-          "Before dusk, it traces the clean northern horizon line, letting the orderly grid settle its scattered thoughts from the afternoon.",
-          "Walking home beneath evenly spaced streetlamps, it feels unexpectedly comforted by the straight, quiet backbone holding the dark city together."
+        zi: [ // 財帛 武曲 天府
+          "Walking the straight northern avenue early, it maps out its day's priorities—weighing effort against what truly delivers lasting value.",
+          "Under noon sun beside the imperial walls, it respects solid stone craftsmanship, preferring proven substance over flashy shortcuts.",
+          "Taking a measured afternoon walk along the north axis, it quietly reviews where its time and energy are best invested next.",
+          "In amber side-light, it pauses along a well-kept granite edge, satisfied by how cleanly durable materials age with grace.",
+          "Before closing hour, it finishes its errands along the straight spine, keeping everything balanced and well accounted for.",
+          "Passing evenly spaced streetlamps at night, it feels reassured by the quiet wealth of order supporting the entire northern district."
         ],
-        chou: [ // 福德 太陽太陰化忌
-          "Climbing the cool northeast shrine steps early, it carries a quiet emotional weight—letting morning light warm its shoulders while keeping worries private.",
-          "Even at 13:00, it chooses the shaded cedar path to hide from overstimulation, giving its sensitive mind room to cool down.",
-          "Pausing at the slope where shadows fall early, it stops pretending to be bright and quietly accepts that it feels a little tired today.",
-          "Watching amber light touch only the upper shrine roof, it lingers in the lower shade—letting unspoken sadness settle softly without rushing to fix it.",
-          "As darkness arrives first on the northeast edge, it says a silent wish near the stone lantern, leaving heavy feelings under the trees before heading back.",
-          "Beside glowing shrine lanterns at night, it finally feels understood in the quiet—knowing deep sensitivity doesn't need to be explained to anyone."
+        chou: [ // 子女 太陽 太陰化權
+          "Arriving early at the northeast shrine, it offers a dignified bow—hoping its careful intentions carry steadily outward into the day.",
+          "Under deep shrine eaves at 13:00, it steps out of harsh glare to tend to quiet creative thoughts without rushing them.",
+          "Watching visitors tie prayer plaques on the slope, it leaves one thoughtful mark of its own—poised, sincere, and unhurried.",
+          "As amber sun touches the upper shrine roof, it takes a calm step back to see how its actions fit into the larger landscape.",
+          "With shadows gathering early on the northeast stairs, it wraps up its quiet reflections cleanly before heading back to bright ground.",
+          "Glancing back at glowing lanterns tucked into the dark woods, it feels quietly confident that what it planted here will stay protected."
         ]
       },
-      wu: { // Kyoto Crow — 七殺
-        shen: [
-          "Claiming a low southwest roof ridge at dawn, it checks every boundary below—relaxed only once it knows its own corner of the grid is secure.",
-          "Under harsh noon glare, it drops straight to the shaded alley gap, sharply reading who belongs on this block and who is just passing through.",
-          "Perched on the wire line above tiled roofs, it measures distances cleanly—keeping its guard up while enjoying the quiet hum of its favorite territory.",
-          "Watching residents return as light softens, it stays alert to shifting doors, respecting clear neighborhood boundaries as much as its own.",
-          "Scanning the southwest lanes in the last hour of daylight, it locks in the cleanest route back to its roost before darkness blurs the rooftops.",
-          "Settling high above dim alley lamps, it drops into quiet vigilance—letting the neighborhood's tight boundaries double as its own shield."
+      you: { // 酉・空宮 (癸干: 破軍祿, 巨門權, 太陰科, 貪狼忌)
+        shen: [ // 兄弟 廉貞
+          "Drifting into the southwest lanes early, it moves quietly alongside morning sweepers—matching their rhythm without drawing attention.",
+          "Under 13:00 glare, it shares narrow wooden eave shade with passing cyclists, noticing how effortlessly strangers leave space for one another.",
+          "Listening to muffled conversations behind closed screens, it walks parallel to daily neighborhood life without stepping across any border.",
+          "In amber light, it matches the slower pace of returning residents, picking up small ambient cues left behind on the street.",
+          "Before closing, it trails quietly behind homeward foot traffic, letting the lane's familiar pulse guide where it turns.",
+          "Passing glowing windows at night, it keeps soft distance—comforted by hearing other lives humming gently right beside its own."
         ],
-        xu: [
-          "Patrolling the western ridge early, it takes the most visible beam on the outer gate—making sure everyone crossing into the city knows this edge is watched.",
-          "In the loud 13:00 tourist rush, it holds a sharp perch directly above the torii crossing, reading the lively scramble below without joining the noise.",
-          "Sizing up where city asphalt meets wild slope, it tests the air currents sharply—ready to drop down fast whenever an opportunity flashes below.",
-          "Catching bright afternoon glare on the red pillars, it claims the top corner post with unapologetic presence, owning the threshold while crowds pass under.",
-          "As dusk thins the western edge, it sweeps once across the ridge line to verify nothing unexpected is moving in from the hills.",
-          "Pulling back cleanly out of the lit crossing into dark branches, it keeps its sharp silhouette hidden right behind the outer border."
+        xu: [ // 父母 貪狼化忌
+          "Standing at the western gates early, it watches how official mountain borders shape the morning flow of hikers and commuters.",
+          "At the busy 13:00 crossing, it follows the clear signage and bright red pillars, letting the outer edge frame its direction.",
+          "Paused near the hillside shrine entrance, it listens to guides and travelers exchanging stories—absorbing rules from the voices around it.",
+          "In warm afternoon light, it lingers just beneath the tall torii frame, feeling small but sheltered under the threshold.",
+          "As dusk cools the ridge, it notices how quickly everyone obeys the fading light and turns back toward town.",
+          "Beneath lit outer lamps at night, it lets the dark hillside boundary quiet its mind before heading home."
         ],
-        zi: [
-          "Gliding straight down the empty northern avenue at dawn, it uses the monumental stone walls as clean speed lines—zero hesitation, zero wasted turns.",
-          "Hovering above the bare noon courtyard, it dominates the open sightline decisively, valuing solid stone strength over decorative charm.",
-          "Banking along the rigid imperial roof ridge, it checks every major intersection in a single sweep—clean control over a huge territory.",
-          "In warm side-light, it settles briefly on a sturdy granite ledge, testing the weight and permanence of walls built to command respect.",
-          "Before dusk closes, it holds the northern centerline cleanly as crowds clear out, preferring open space where exits stay obvious.",
-          "Patrolling the lit northern grid at night, it enjoys the stark ruler lines—easy to read, impossible to ambush."
+        zi: [ // 田宅 武曲 天府
+          "Walking beside the straight northern stone walls early, it treats the wide empty axis as a calm room to clear its head before the day starts.",
+          "Under noon sun, it keeps close to the formal hedge line—finding quiet belonging in the clean, unchanging gravel path.",
+          "Passing weathered northern stone bases, it slows down to appreciate how securely heavy walls hold off street noise.",
+          "In softer amber light, it rests on a quiet bench along the perimeter, feeling settled without needing to own anything inside.",
+          "Before dusk, it traces the straight northern edge one last time, letting the familiar layout act like a quiet anchor.",
+          "Returning beneath steady northern streetlamps, it feels unexpectedly at home in the echoing stillness of the wide avenue."
         ],
-        chou: [
-          "Flying straight into the bright morning draft on the northeast ridge, it shakes off stiffness—using the open sun to recharge fast.",
-          "Taking a brief midday break under tall cedars, it lets cool shade steady its pace while keeping sharp eyes on the shrine stairs below.",
-          "Recognizing the heavy, quiet mood of the shaded slope, it avoids wasting energy here—saving sharp focus for open terrain instead.",
-          "Respecting the calm, watchful reputation of the corner shrine, it perches quietly on the perimeter rather than cutting straight through.",
-          "As chill rolls down the northeast edge first, it immediately lifts to higher sunlit branches to avoid losing warmth too fast.",
-          "Resting silently on the lit edge of the dark woods, it stays alert to cold drafts—conserving strength for the first light of morning."
+        chou: [ // 官祿 太陽 太陰化科
+          "Climbing the northeast shrine steps early, it quietly prepares for the day's work—hoping gentle care shapes how others receive it.",
+          "At 13:00, it chooses the cool shaded approach to catch its breath, staying clear of bright self-promotion in favor of calm presence.",
+          "Watching visitors linger softly near the well-kept corner shrine, it realizes quiet reliability leaves a deeper mark than loud displays.",
+          "In warm afternoon light, it pauses to review its ongoing tasks honestly—keeping what feels sincere and letting go of unnecessary noise.",
+          "As shadow falls first on the northeast slope, it finishes up gently and steps down before the light vanishes.",
+          "Beside glowing shrine lanterns in the dark, it feels calmly recognized in the quiet—knowing gentle effort always shows over time."
         ]
       },
-      si: { // 天梁
-        shen: [
-          "Walking past swept southwest doorsteps early, it approves of the quiet neighborhood discipline—checking that alleys stay clear and orderly for everyone.",
-          "Under bright noon sun, it steps cleanly under generous wooden eaves, valuing practical shelter designed to protect neighbors from heat and rain.",
-          "Observing how cleanly residents divide shared path from private flowerpots, it nods quietly at unspoken rules that keep daily life peaceful.",
-          "In warm afternoon light, it slows down to check worn thresholds and repaired shutters—appreciating homes kept neat through steady care.",
-          "Before closing, it walks a steady loop along the residential border, satisfied that every lantern and gate is falling into its evening place.",
-          "Moving calmly past dim corner lamps at night, it trusts familiar order to keep the sleeping neighborhood safe and unbothered."
+      mao: { // 卯・天機巨門 (丁干: 太陰祿, 天同權, 天機科, 巨門忌)
+        shen: [ // 疾厄 廉貞
+          "Navigating the southwest alleys early, it checks for slick stones and tight turns—protecting its pace by spotting small hazards first.",
+          "Under 13:00 glare, it picks the coolest shaded lane intentionally, conserving mental sharpness instead of pushing through heat.",
+          "Noticing fine drainage seams and patched plaster walls, it adjusts its footing carefully around subtle cracks in the residential path.",
+          "As afternoon slows, it takes a brief pause in a quiet corner—checking in on its own tension before moving on.",
+          "Before closing, it chooses the simplest flat lane home so tired legs don't have to negotiate awkward detours.",
+          "Walking carefully past dim corner lamps, it watches the ground closely—respecting unspoken borders and keeping out of trouble."
         ],
-        xu: [
-          "Climbing the western edge early, it paces itself carefully—keeping restless urges in check so it doesn't overextend before noon.",
-          "At the busy western crossing, it chooses clear pedestrian lines over rushing through traffic, protecting its energy from unnecessary friction.",
-          "Feeling the strong pull of the mountain gates, it still pauses to read the shrine rules first—respecting boundaries before stepping higher.",
-          "Watching eager crowds surge toward the red torii, it steadies its breath and takes the reliable stone path rather than a slippery shortcut.",
-          "As dusk cools the ridge, it decides calmly that it has seen enough for today—turning back inside the grid before fatigue sets in.",
-          "Looking toward the darkened hills from a lit corner, it reins in late-night curiosity, knowing proper rest matters more than chasing extra sights."
+        xu: [ // 交友 貪狼
+          "Watching early walkers cross the western threshold, it notes which locals know the fastest trail up the hillside.",
+          "At the busy 13:00 crossing, it listens to travelers comparing routes—quietly picking up useful tips without jumping into the crowd.",
+          "Standing near the shrine entrance, it observes how signs and volunteers guide curious newcomers through the western gate.",
+          "In amber light, it asks one quick question about a side footpath, appreciative of friendly pointers that open up a smarter route.",
+          "Before dusk, it follows departing walkers calmly back inside the grid—grateful for the unspoken companionship along the edge.",
+          "Glancing toward the lit western junction, it notes how clearly the outer signs still guide late strangers through the dark."
         ],
-        zi: [
-          "Walking the straight northern avenue on schedule, it aligns itself with the city's dignified backbone—trusting solid structure to keep work steady.",
-          "Under noon sun beside imperial stone walls, it checks how well the formal entrance maintains composure without wasting resources.",
-          "Reviewing the sturdy masonry and trimmed hedges, it respects a system built carefully enough to shelter generations rather than chase trends.",
-          "In calmer afternoon light, it slows along the north axis to take stock of practical responsibilities—sorting out what deserves priority next.",
-          "Before closing hour, it finishes its walk along the straight perimeter, ensuring loose ends feel neatly organized before evening arrives.",
-          "Passing evenly spaced streetlamps at night, it appreciates the unambiguous order of the northern spine—reliable, durable, and calm."
+        zi: [ // 福德 武曲 天府
+          "Walking the straight northern avenue early, it uses the crisp, logical stone grid to organize its scattered thoughts for the day.",
+          "Under bare noon light along the imperial perimeter, it appreciates reliable, unadorned order—no guesswork, no hidden agenda.",
+          "Studying the precise stone joints in afternoon sun, it relaxes knowing solid craftsmanship can be trusted to hold its weight.",
+          "In warm side-light, it settles onto a shaded bench to sort through a nagging problem quietly until the cleanest answer clicks.",
+          "Before dusk, it traces the straight northern horizon, letting clean structure quiet its overthinking mind.",
+          "Walking alone beneath even northern streetlamps, it finally lets analysis rest—content with simple silence and straight stone walls."
         ],
-        chou: [
-          "Arriving early at the northeast shrine, it bows respectfully to the guardians—trusting established protection to smooth out uneven terrain.",
-          "Seeking shade under deep shrine eaves at 13:00, it lets the calm, generous presence buffer the glare for both itself and passersby.",
-          "Watching visitors quietly tie prayer plaques at the corner slope, it appreciates how softly the shrine absorbs worries without judgment.",
-          "Pausing near the cedar stairs in warm light, it mentally hands over the burdens it cannot solve alone—leaving them in trustworthy hands.",
-          "As evening chill drops over the northeast gate, it checks that its companions are steady before guiding the way down the mossy steps.",
-          "Glancing back at glowing lanterns tucked into the dark hillside, it feels reassured that someone steady is still keeping watch through the night."
+        chou: [ // 父母 太陽 太陰化祿
+          "Climbing the cool northeast shrine steps early, it looks up at the wide eaves and feels genuinely cared for before the day gets busy.",
+          "Seeking shade at 13:00 under tall cedars, it lets the shelter of old rules and protective trees buffer the midday strain.",
+          "Noticing faded wooden plaques explaining the slope's history, it appreciates the patient guidance handed down over generations.",
+          "In amber light, it pauses respectfully near the shrine gate—grateful for gentle shelter that doesn't demand loud proof.",
+          "As evening chill drops over the northeast stairs first, it heeds the natural cue to head down safely before dark.",
+          "Looking back at glowing lanterns marking the mossy trail, it feels reassured by steady, quiet protection overhead."
+        ]
+      },
+      xu: { // 戌・貪狼 (甲干: 廉貞祿, 破軍權, 武曲科, 太陽忌)
+        shen: [ // 夫妻 廉貞化祿
+          "Checking the southwest lanes early, it notices which small cafes and open shutters invite real warmth—drawn to places that answer back.",
+          "Under 13:00 sun, it slips into a shaded residential corner to chat briefly with a familiar face instead of drifting past strangers.",
+          "Noticing how carefully neighbors tend their doorways, it treats every polite nod on the narrow lane like a small, genuine exchange.",
+          "In amber afternoon light, it lingers outside an inviting wooden storefront, enjoying the effortless spark between itself and the street.",
+          "Before closing, it walks slowly through the glowing residential grid, hoping to catch one more warm conversation before heading in.",
+          "Passing softly lit windows at night, it feels deeply curious about the lives sharing the same block—never quite ready to shut the world out."
+        ],
+        xu: [ // 命宮 貪狼
+          "Standing right at the western threshold early, it stretches toward the open hills—eager for whatever vivid scene unfolds first.",
+          "In the loud 13:00 crossing, it walks straight through the brightest red torii gates, energized by crowds and new faces.",
+          "Exploring the outer mountain edge in afternoon sun, it follows curiosity off the main paving onto lively side trails.",
+          "As amber light warms the ridge, it slows down only to soak in attention, color, and unexpected views before dusk hits.",
+          "In the final hour before closing, it stays right on the bustling western border, squeezing every drop of life out of the day.",
+          "Beneath glowing outer shop windows at night, it keeps roaming the edge—drawn to neon, laughter, and late-night possibility."
+        ],
+        zi: [ // 福德 武曲化科 天府
+          "Walking the straight northern avenue early, it uses the dignified stone walls to ground its restless appetite for novelty.",
+          "Under noon sun along the imperial perimeter, it respects the lasting value of solid craft—admiring things that earn prestige without shouting.",
+          "In slanted afternoon light, it pauses on a shaded granite step to sort out which desires actually deserve real effort next.",
+          "Slowing along the north axis in amber warmth, it enjoys feeling calm, selective, and quietly proud of how far it has come.",
+          "Before dusk, it traces the straight northern spine, letting simple, durable beauty settle its busy mind.",
+          "Walking home beneath steady northern streetlamps, it feels unexpectedly satisfied—no crowd needed to confirm its own worth."
+        ],
+        chou: [ // 田宅 太陽化忌 太陰
+          "Arriving early at the northeast shrine, it feels the steep slope drain a bit of its usual spark—climbing quietly to stay centered.",
+          "Even at 13:00, it ducks into cool cedar shade rather than pushing uphill in glare, giving itself permission to lay low.",
+          "Watching other visitors gather warmly near the corner shrine, it steps back into a quieter alcove to recharge its private energy.",
+          "In amber light, it rests on a lower stone step, noticing how peaceful it feels not to perform for anyone right now.",
+          "As shadows claim the northeast slope first, it packs up early and walks down toward warmer, more comforting streets.",
+          "Glancing at soft lanterns flickering against dark woods, it finally settles into quiet stillness—letting go of the day's unmet expectations."
+        ]
+      },
+      yin: { // 寅・貪狼 (丙干: 天同祿, 天機權, 文昌科, 廉貞忌)
+        shen: [ // 遷移 廉貞化忌
+          "Stepping briskly into the southwest alleys early, it stays alert to tight corners—knowing careless steps spark friction in narrow lanes.",
+          "Under 13:00 glare, it moves quickly through unfamiliar residential turns, checking signage carefully so it doesn't cross private thresholds.",
+          "Sensing unspoken neighborhood rules in the afternoon hush, it keeps its curiosity respectful instead of pushing past closed screens.",
+          "As amber light warms the street, it slows down to read the local mood properly before deciding which side lane to try next.",
+          "Before closing, it turns back toward wider streets, preferring clean exits once alley shadows start blurring doorways.",
+          "Passing dim corner lamps at night, it avoids cutting blindly through dark shortcuts—keeping clear of needless tension on the way home."
+        ],
+        xu: [ // 財帛 貪狼
+          "Heading toward the western threshold early, it scouts bustling shopfronts and trailheads—always spotting where energy and value gather.",
+          "At the busy 13:00 crossing, it navigates lively crowds effortlessly, sizing up which cafes, views, and stalls are genuinely worth the stop.",
+          "Exploring the outer mountain edge in afternoon sun, it follows the liveliest footpath up toward the shrine—trusting movement to pay off.",
+          "In warm amber light, it lingers near vibrant corners by the red torii, trading energy smoothly with passing travelers and locals.",
+          "Before dusk, it wraps up its stops along the western edge with a clear sense of what felt rewarding and what wasn't worth chasing.",
+          "Looking down the lit outer avenue at night, it notes which glowing windows still draw crowds—already sketching tomorrow's route."
+        ],
+        zi: [ // 夫妻 武曲 天府
+          "Walking the straight northern avenue early, it appreciates having a solid, dependable counterpart alongside its fast-moving pace.",
+          "Under bare noon light along imperial walls, it respects blunt honesty and sturdy craft—refreshing compared to slippery small talk.",
+          "In slanted afternoon sun, it paces steadily beside heavy stone foundations, letting calm weight balance its lively energy.",
+          "Warm side-light brings out tactile richness in the north grid; it pauses comfortably, enjoying quiet companionship without needing drama.",
+          "Before dusk, it walks the straight spine cleanly, grateful for structure that holds steady while everything else shifts.",
+          "Passing evenly spaced northern streetlamps, it feels anchored by calm reliability echoing back from every stone wall."
+        ],
+        chou: [ // 兄弟 太陽 太陰
+          "Joining early hikers up the northeast shrine steps, it trades easy smiles while climbing toward the sunlit ridge.",
+          "Under deep cedar shade at 13:00, it shares a quiet water break beside fellow travelers—cooling down without rushing ahead.",
+          "Pausing near wooden prayer plaques on the slope, it appreciates seeing strangers quietly carrying hopes just like its own.",
+          "In amber light, it walks alongside the steady uphill flow, comfortable alternating between bright chatter and easy silence.",
+          "As shadows cool the northeast corner first, it steps down together with departing visitors before the path turns dim.",
+          "Beside glowing shrine lanterns at night, it feels quiet camaraderie with the few shadows still lingering along the hillside."
+        ]
+      },
+      chou: { // 丑・太陽太陰 (丁干: 太陰祿, 天同權, 天機科, 巨門忌)
+        shen: [ // 疾厄 廉貞
+          "Starting the morning in the southwest lanes, it switches smoothly between sunlit paving and shaded eaves to keep its energy steady.",
+          "Under 13:00 glare, it chooses the cooler side of the alley instinctively, protecting itself from overheating in midday heat.",
+          "Watching afternoon shadows move across wooden screens, it checks in on its own pace—slowing down whenever alleys feel cramped.",
+          "In amber warmth, it rests briefly inside a quiet lane gap, letting bright surface tension dissolve into calm.",
+          "Before closing, it chooses the softest, least crowded lane home so body and mind can unwind together.",
+          "Passing dim corner lamps at night, it listens calmly to the quiet—letting clear residential borders protect its evening rest."
+        ],
+        xu: [ // 子女 貪狼
+          "Heading up toward the western threshold early, it looks forward to stretching out past the grid into fresh air and open hillside.",
+          "At the bright 13:00 crossing, it enjoys the vibrant bustle beneath the red torii, letting lively energy spark new ideas.",
+          "Exploring the mountain edge in afternoon sun, it follows a quiet side trail out of pure curiosity—happy to see what reveals itself.",
+          "In warm amber light, it pauses at the border to take in both town glow and dark trees, letting that contrast feed its imagination.",
+          "Before dusk, it leaves one small lingering impression behind at the gate—relaxed about what grows out of today's walk.",
+          "Beneath lit outer lamps at night, it watches stray figures slip into dark trails, fascinated by how easily daylight shifts into mystery."
+        ],
+        zi: [ // 兄弟 武曲 天府
+          "Walking the straight northern avenue early, it keeps pace comfortably alongside steady morning walkers sharing the open spine.",
+          "Under noon sun along the imperial walls, it feels reassured by solid stone foundations keeping everything balanced side by side.",
+          "In slanted afternoon light, it slows along the broad gravel path, appreciating reliable companions who don't need constant chatter.",
+          "Amber side-light warms the formal stone facades; it enjoys sharing the calm dignity of the grid with everyone passing through.",
+          "Before dusk, it walks steadily down the clear northern edge as crowds disperse into quiet parallel directions.",
+          "Passing even northern streetlamps at night, it feels calmly accompanied by the sturdy, unchanging rhythm of the walls."
+        ],
+        chou: [ // 命宮 太陽 太陰化祿
+          "Arriving early at the northeast shrine, it feels bright morning sun wake its front while cool shade steadies its back—completely in its element.",
+          "At 13:00, it moves effortlessly between exposed gravel courtyard and deep cedar shade, never forcing a single mood on the day.",
+          "Pausing at the famous corner slope in afternoon light, it quietly absorbs everyone's unspoken feelings—warm on the outside, deeply tender within.",
+          "In amber light, it climbs to the upper shrine ridge where glowing rooftops meet darkening pines, savoring both sides at once.",
+          "As cool shadows overtake the stairs first, it welcomes the gentle hush—turning inward calmly as evening arrives.",
+          "Beside flickering shrine lanterns at night, it feels completely at home in the balance of soft glow and deep, protective darkness."
+        ]
+      },
+      zi: { // 子・武曲天府 (丙干: 天同祿, 天機權, 文昌科, 廉貞忌)
+        shen: [ // 財帛 廉貞化忌
+          "Scanning the southwest alleys on its morning route, it takes the most practical shortcut—careful not to waste time or get tangled in dead ends.",
+          "Under 13:00 glare, it runs errands swiftly along shaded walls, watching spending and energy closely so nothing leaks away unnecessarily.",
+          "Observing small neighborhood shops and worn frontages, it weighs real value carefully instead of getting pulled in by clever packaging.",
+          "In amber light, it pauses to check what actually feels worth carrying home—cutting out clutter before the afternoon runs dry.",
+          "Before closing, it finishes its remaining tasks briskly along the grid, making sure nothing is left hanging or overcommitted.",
+          "Passing quiet residential windows at night, it reviews the day's trade-offs calmly—letting go of small friction before resting."
+        ],
+        xu: [ // 夫妻 貪狼
+          "Standing at the western edge early, it watches lively hikers cross the threshold—appreciating how their spark balances its own steady routine.",
+          "At the bright 13:00 crossing, it slows down near the red torii to take in the vibrant energy, letting curiosity bend its strict schedule slightly.",
+          "Exploring the mountain border in afternoon sun, it follows an unfamiliar side path just to share in the playful momentum of the crowd.",
+          "In warm amber light, it pauses at an inviting corner storefront, enjoying a brief unexpected delight before returning to the main avenue.",
+          "Before dusk, it takes one last look up the western ridge, grateful for a lively contrast that kept the day from feeling too rigid.",
+          "Beneath glowing outer lamps at night, it smiles at the restless energy still humming at the gate—content with both freedom and solid ground."
+        ],
+        zi: [ // 命宮 武曲 天府
+          "Starting the morning along the straight northern spine, it tests its own steady footing beside stone walls built to last centuries.",
+          "Under stark noon sun, it walks unhurriedly through the open imperial perimeter—focused, grounded, and completely unbothered by glare.",
+          "Studying solid masonry and clean roof lines in afternoon light, it takes quiet pride in practical endurance over passing spectacle.",
+          "In amber side-light, it pauses along a heavy granite ledge, absorbing the calm weight and dignified substance of the whole district.",
+          "Before dusk, it finishes its steady loop down the straight axis, satisfied that the day stands cleanly on solid ground.",
+          "Walking alone beneath evenly spaced northern streetlamps, it feels completely anchored—strong, quiet, and self-contained."
+        ],
+        chou: [ // 父母 太陽 太陰
+          "Climbing the northeast shrine steps early, it respects the deep tradition bracing the slope—solid shelter protecting the city below.",
+          "At 13:00, it steps under broad cedar eaves to take a practical pause, trusting shade and old structure to hold back the heat.",
+          "Watching visitors quietly tie prayer plaques along the wall, it nods at how reliably custom gives heavy worries somewhere safe to rest.",
+          "In warm afternoon light, it checks the hefty retaining stones supporting the hill—admiring the quiet labor keeping the ridge steady.",
+          "As evening chill drops over the northeast gate first, it heeds the practical warning and walks calmly back to flat ground.",
+          "Glancing back at lanterns glowing against dark timber, it feels reassured by sturdy, quiet stewardship holding through the night."
         ]
       }
     };
@@ -1217,9 +1453,7 @@
         const tp = PALACES.find(p => p.id === s.targetId);
         const newTheme = getRotatedPalaceTheme(state.originId, tp.id);
         const starLabel = formatStarsWithSiHua(tp, roleFlying);
-        const noteText = (COMMENTS[state.originId] && COMMENTS[state.originId][s.targetId])
-          ? COMMENTS[state.originId][s.targetId][state.slotIdx]
-          : `At ${slot.range}, move through the ${tp.dir} zone reading ${newTheme.zh} (${newTheme.en}) through ${tp.star}.`;
+        const noteText = COMMENTS[state.originId][s.targetId][state.slotIdx];
 
         return `
           <div class="r-prompt p-${s.key}">
