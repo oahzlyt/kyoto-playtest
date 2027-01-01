@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kyoto Spatial Clinic — 2027 | v7</title>
+  <title>Kyoto Spatial Clinic — 2027 | v7.1</title>
   <style>
     :root {
       --bg: #f6f5f1;
@@ -174,12 +174,6 @@
       outline: none;
       border-color: var(--ink);
       background: #fff;
-    }
-
-    .hint-badge {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--lu);
     }
 
     .auto-note {
@@ -542,11 +536,21 @@
       letter-spacing: 0.03em;
     }
 
+    .r-time-cue {
+      font-size: 9.1px;
+      color: #444;
+      margin-top: 4px;
+      padding: 5px 7px;
+      background: #f5f4ef;
+      border-left: 2px solid #888;
+      line-height: 1.4;
+    }
+
     .r-lens-box {
       border: 1px solid #181818;
       background: #faf9f6;
       padding: 8px 10px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
     .r-lens-title {
       font-weight: bold;
@@ -571,7 +575,7 @@
     .r-prompt .tag { font-weight: bold; font-size: 9.8px; }
     .r-prompt .geo { font-size: 8.8px; color: #666; margin-top: 1px; }
     .r-prompt .reframe { font-size: 9.2px; color: #222; margin: 2px 0 3px; font-weight: 600; }
-    .r-prompt .oracle { font-size: 9.5px; color: #181818; line-height: 1.48; }
+    .r-prompt .oracle { font-size: 9.4px; color: #181818; line-height: 1.48; }
 
     .r-ascii {
       white-space: pre;
@@ -698,15 +702,14 @@
 
         <div class="custom-box">
           <div class="section-label">
-            <span>02 / CUSTOM PERSONA (自由輸入，系統自動配宮)</span>
-            <span class="hint-badge" id="detectStatus">Auto-routed</span>
+            <span>02 / CUSTOM PERSONA (自由輸入・名稱種子投射)</span>
           </div>
           <div class="input-row">
-            <input type="text" id="customName" placeholder="Who or what are you in Kyoto? (e.g., stray cat, umbrella, rain)" />
+            <input type="text" id="customName" placeholder="Who or what are you in Kyoto? (e.g., stray cat, My Umbrella, 雨傘)" />
             <button id="assignBtn" type="button">ASSIGN</button>
           </div>
           <div class="auto-note">
-            Every input is automatically mapped to one of the 12 palaces via keyword matching or deterministic hash—the same name always returns the same origin.
+            Every character—including casing and spaces—acts as a coordinate seed mapped onto the 12 palaces of Heian-kyō.
           </div>
         </div>
 
@@ -775,40 +778,63 @@
 
     const RING_ORDER = ["zi","chou","yin","mao","chen","si","wu","wei","shen","you","xu","hai"];
 
-    // 12 Traditional Double-Hours (流時) woven directly into Kyoto's real atmosphere
+    // 12 Traditional Double-Hours (流時): cue shown ONCE at top; action woven into each rotated prompt
     const DOUBLE_HOURS = [
-      { branch: "子", name: "Zi Hour",   range: "23:00–01:00", cue: "At midnight, storefronts shut down and only vending machines, stone shadows, and distant trains remain awake." },
-      { branch: "丑", name: "Chou Hour", range: "01:00–03:00", cue: "In the deepest quiet before dawn, the city's defensive geometry stands bare without foot traffic to soften it." },
-      { branch: "寅", name: "Yin Hour",  range: "03:00–05:00", cue: "Cold blue light touches the temple roofs first while the wooden alleys stay sealed in sleep." },
-      { branch: "卯", name: "Mao Hour",  range: "05:00–07:00", cue: "Early walkers, street sweepers, and temple bells quietly redraw the boundary between private rest and public space." },
-      { branch: "辰", name: "Chen Hour", range: "07:00–09:00", cue: "Water splashes over thresholds and commuters claim the grid as the city switches into daily order." },
-      { branch: "巳", name: "Si Hour",   range: "09:00–11:00", cue: "Morning sun climbs over the eaves, sharpening every sign, fence, and facade meant to be read from afar." },
-      { branch: "午", name: "Wu Hour",   range: "11:00–13:00", cue: "Direct noon light flattens shadows and exposes every open courtyard, crowd line, and sunlit edge." },
-      { branch: "未", name: "Wei Hour",  range: "13:00–15:00", cue: "Slanted afternoon sun lengthens the eaves' shadows, dividing streets cleanly into bright and shaded halves." },
-      { branch: "申", name: "Shen Hour", range: "15:00–17:00", cue: "Amber light slides across tiled roofs and plaster walls while the afternoon pace slowly loosens." },
-      { branch: "酉", name: "You Hour",  range: "17:00–19:00", cue: "At dusk, lanterns flick on and the threshold between warm interiors and cooling alleys begins to blur." },
-      { branch: "戌", name: "Xu Hour",   range: "19:00–21:00", cue: "Evening crowds gather along lit avenues while neighboring residential lanes fall abruptly silent." },
-      { branch: "亥", name: "Hai Hour",  range: "21:00–23:00", cue: "Wooden shutters close and late footsteps echo clearly along the narrow edges of the old grid." }
+      { branch: "子", name: "Zi Hour",   range: "23:00–01:00",
+        cue: "At midnight, storefronts shut down and only vending machines, stone shadows, and distant trains remain awake.",
+        action: "Under midnight stillness," },
+      { branch: "丑", name: "Chou Hour", range: "01:00–03:00",
+        cue: "In the deepest quiet before dawn, the city's defensive geometry stands bare without foot traffic to soften it.",
+        action: "In the bare quiet before dawn," },
+      { branch: "寅", name: "Yin Hour",  range: "03:00–05:00",
+        cue: "Cold blue light touches the temple roofs first while the wooden alleys stay sealed in sleep.",
+        action: "As first cold light grazes the eaves," },
+      { branch: "卯", name: "Mao Hour",  range: "05:00–07:00",
+        cue: "Early walkers, street sweepers, and temple bells quietly redraw the boundary between private rest and public space.",
+        action: "While morning bells redraw the streets," },
+      { branch: "辰", name: "Chen Hour", range: "07:00–09:00",
+        cue: "Water splashes over thresholds and commuters claim the grid as the city switches into daily order.",
+        action: "As daily commuters fill the grid," },
+      { branch: "巳", name: "Si Hour",   range: "09:00–11:00",
+        cue: "Morning sun climbs over the eaves, sharpening every sign, fence, and facade meant to be read from afar.",
+        action: "In crisp morning sunlight," },
+      { branch: "午", name: "Wu Hour",   range: "11:00–13:00",
+        cue: "Direct noon light flattens shadows and exposes every open courtyard, crowd line, and sunlit edge.",
+        action: "Under direct, flattening noon light," },
+      { branch: "未", name: "Wei Hour",  range: "13:00–15:00",
+        cue: "Slanted afternoon sun lengthens the eaves' shadows, dividing streets cleanly into bright and shaded halves.",
+        action: "As slanted shadows split the pavement," },
+      { branch: "申", name: "Shen Hour", range: "15:00–17:00",
+        cue: "Amber light slides across tiled roofs and plaster walls while the afternoon pace slowly loosens.",
+        action: "In loosening amber afternoon light," },
+      { branch: "酉", name: "You Hour",  range: "17:00–19:00",
+        cue: "At dusk, lanterns flick on and the threshold between warm interiors and cooling alleys begins to blur.",
+        action: "As lanterns glow against cooling alleys," },
+      { branch: "戌", name: "Xu Hour",   range: "19:00–21:00",
+        cue: "Evening crowds gather along lit avenues while neighboring residential lanes fall abruptly silent.",
+        action: "As evening crowds split from silent lanes," },
+      { branch: "亥", name: "Hai Hour",  range: "21:00–23:00",
+        cue: "Wooden shutters close and late footsteps echo clearly along the narrow edges of the old grid.",
+        action: "While shutters close and footsteps echo," }
     ];
 
     function getDoubleHourIndex(hour24) {
       return Math.floor(((hour24 + 1) % 24) / 2);
     }
 
-    // 12-Palace theme labels kept exactly as v6.2
     const TWELVE_PALACES_THEME = [
-      { zh: "命宮", en: "Origin",       spatial: "身體所在", oracle: "Anchor yourself here first—notice what holds your stance steady right now." },
-      { zh: "兄弟", en: "Parallel",     spatial: "平行",     oracle: "Pay attention to whoever or whatever moves alongside you at the same level without colliding." },
-      { zh: "夫妻", en: "Counterpart",  spatial: "對照",     oracle: "Notice what stands directly across from you, mirroring your pace or challenging your comfort." },
-      { zh: "子女", en: "Extension",    spatial: "延伸",     oracle: "Trace the small marks, shadows, or lingering interactions that ripple outward from your presence." },
-      { zh: "財帛", en: "Exchange",     spatial: "調度",     oracle: "Observe what can be traded, claimed, or quietly kept here—and what drains your energy." },
-      { zh: "疾厄", en: "Load-Bearing", spatial: "承重",     oracle: "Notice the hidden support, walls, or quiet fatigue carrying weight beneath the clean surface." },
-      { zh: "遷移", en: "Threshold",    spatial: "出界",     oracle: "Watch how people cross between private shelter and public street—who hesitates at the edge." },
-      { zh: "交友", en: "Instrument",   spatial: "委託",     oracle: "Look at the signs, tools, or bystanders performing quiet duties on behalf of a larger order." },
-      { zh: "官祿", en: "Facade",       spatial: "招牌",     oracle: "Read the public face staged to be seen from afar, and sense what stays hidden behind it." },
-      { zh: "田宅", en: "Enclosure",    spatial: "領域",     oracle: "Feel the perimeter that marks belonging, local memory, and the comfort of staying inside." },
-      { zh: "福德", en: "Undercurrent", spatial: "底層",     oracle: "Stay with the quiet mood underneath the scenery—the subtle pull that refuses to release your focus." },
-      { zh: "父母", en: "Canopy",       spatial: "覆蓋",     oracle: "Look up at the eaves, rules, or institutions offering protection while setting firm limits." }
+      { zh: "命宮", en: "Origin",       spatial: "身體所在", oracle: "anchor yourself here first and notice what holds your stance steady" },
+      { zh: "兄弟", en: "Parallel",     spatial: "平行",     oracle: "notice what moves alongside you at the same level without colliding" },
+      { zh: "夫妻", en: "Counterpart",  spatial: "對照",     oracle: "watch what stands directly across from you, mirroring your pace" },
+      { zh: "子女", en: "Extension",    spatial: "延伸",     oracle: "trace the marks, shadows, or interactions rippling outward from you" },
+      { zh: "財帛", en: "Exchange",     spatial: "調度",     oracle: "observe what can be traded, claimed, or quietly drained here" },
+      { zh: "疾厄", en: "Load-Bearing", spatial: "承重",     oracle: "scan the hidden joints, walls, or quiet fatigue carrying weight beneath the surface" },
+      { zh: "遷移", en: "Threshold",    spatial: "出界",     oracle: "watch how people hesitate at the edge between private shelter and public street" },
+      { zh: "交友", en: "Instrument",   spatial: "委託",     oracle: "notice the signs, tools, or bystanders performing quiet duties for a larger order" },
+      { zh: "官祿", en: "Facade",       spatial: "招牌",     oracle: "read the public face staged to be seen from afar—and what hides behind it" },
+      { zh: "田宅", en: "Enclosure",    spatial: "領域",     oracle: "feel the perimeter marking belonging, local memory, and the comfort of staying inside" },
+      { zh: "福德", en: "Undercurrent", spatial: "底層",     oracle: "stay with the quiet pull beneath the scenery that refuses to release your focus" },
+      { zh: "父母", en: "Canopy",       spatial: "覆蓋",     oracle: "look up at the eaves, rules, or institutions offering shelter while setting firm limits" }
     ];
 
     const PALACES = [
@@ -850,16 +876,19 @@
         lensEn: "Values distinct perspectives; moves quietly at the edge so every element can keep its own value." }
     ];
 
-    // Kyoto 794 AD fixed markers anchored in real geography, Feng Shui & urban texture
     const CITY_SI_HUA = [
       { key: "lu",   char: "祿", targetId: "shen", label: "FLOW (祿)",
-        geo: "Southwest Living Fabric · Residential alleys, machiya & neighborhood shelter" },
+        geo: "Southwest Living Fabric · Residential alleys, machiya & neighborhood shelter",
+        siteTail: "within these low-slung residential alleys." },
       { key: "quan", char: "權", targetId: "xu",   label: "ORDER (權)",
-        geo: "West-Northwest Threshold · Mountain edge, torii gates & outer boundaries" },
+        geo: "West-Northwest Threshold · Mountain edge, torii gates & outer boundaries",
+        siteTail: "along this outer mountain-edge threshold." },
       { key: "ke",   char: "科", targetId: "zi",   label: "FRAME (科)",
-        geo: "North Central Axis · Imperial backing, straight grids & stone foundations" },
+        geo: "North Central Axis · Imperial backing, straight grids & stone foundations",
+        siteTail: "along the straight northern axis and stone walls." },
       { key: "ji",   char: "忌", targetId: "chou", label: "FRICTION (忌)",
-        geo: "Northeast Demon Gate (Kimon) · Protective shrines, slope & exposed depletion" }
+        geo: "Northeast Demon Gate (Kimon) · Protective shrines, slope & exposed depletion",
+        siteTail: "near the shaded northeastern shrines and slopes." }
     ];
 
     const STEM_SI_HUA = {
@@ -896,39 +925,20 @@
       ji: "rgba(122, 73, 102, 0.14)"
     };
 
-    // Backend keyword dictionary -> maps free text straight to one of the 12 palaces
-    const KEYWORDS = [
-      { words: ["artist","tourist","traveler","visitor","foreigner","outsider","cloud","wind"], palaceId: "hai" },
-      { words: ["crow","bird","hawk","pigeon","drone","roof","police","guard"],                palaceId: "wu" },
-      { words: ["machiya","house","home","wall","door","room","building","wood"],               palaceId: "shen" },
-      { words: ["temple","shrine","eave","gate","rule","fence","border"],                       palaceId: "si" },
-      { words: ["cat","dog","bike","bicycle","river","water","rain","umbrella","shadow"],       palaceId: "mao" },
-      { words: ["bridge","bench","stone","pillar","lamp","vending"],                            palaceId: "zi" },
-      { words: ["ghost","echo","alley","mist","dust","fog"],                                    palaceId: "you" },
-      { words: ["shop","market","sign","neon","cafe","bar","crowd","salaryman"],                palaceId: "xu" }
-    ];
-
     const PRESETS = [
       { label: "Visiting Artist (亥)", name: "Visiting Artist", originId: "hai" },
       { label: "Kyoto Crow (午)",      name: "Kyoto Crow",      originId: "wu" },
       { label: "100-Yr Machiya (申)",  name: "100-Yr Machiya",  originId: "shen" }
     ];
 
-    // Deterministic hash fallback so any custom string maps consistently to a palace
-    function hashToPalaceId(str) {
-      let sum = 0;
-      for (let i = 0; i < str.length; i++) {
-        sum = (sum * 31 + str.charCodeAt(i)) % 997;
+    // Pure Deterministic Hash preserving casing and spaces as personal nuance
+    function hashToPalaceId(rawStr) {
+      if (!rawStr) return "hai";
+      let hash = 0;
+      for (let i = 0; i < rawStr.length; i++) {
+        hash = (hash * 31 + rawStr.charCodeAt(i)) % 997;
       }
-      return RING_ORDER[sum % 12];
-    }
-
-    function autoAssignOrigin(rawText) {
-      const lower = rawText.trim().toLowerCase();
-      if (!lower) return { originId: "hai", mode: "Default" };
-      const hit = KEYWORDS.find(k => k.words.some(w => lower.includes(w)));
-      if (hit) return { originId: hit.palaceId, mode: "✓ Matched" };
-      return { originId: hashToPalaceId(lower), mode: "✓ Hash-routed" };
+      return RING_ORDER[hash % 12];
     }
 
     let state = {
@@ -985,7 +995,6 @@
         state.originId = p.originId;
         state.rxNumber++;
         document.getElementById("customName").value = p.name;
-        document.getElementById("detectStatus").textContent = "Preset loaded";
         render();
       });
       presetContainer.appendChild(btn);
@@ -996,11 +1005,9 @@
 
     function handleCustomAssign() {
       const raw = nameInput.value;
-      state.name = raw.trim() || "Anonymous Walker";
-      const result = autoAssignOrigin(raw);
-      state.originId = result.originId;
+      state.name = raw.length > 0 ? raw : "Anonymous Walker";
+      state.originId = hashToPalaceId(raw);
       state.rxNumber++;
-      document.getElementById("detectStatus").textContent = result.mode;
       render();
     }
 
@@ -1078,7 +1085,6 @@
         cell.addEventListener("click", () => {
           state.originId = p.id;
           state.rxNumber++;
-          document.getElementById("detectStatus").textContent = "Grid click";
           render();
         });
         grid.appendChild(cell);
@@ -1093,7 +1099,7 @@
             <div class="tag">${s.label} → ${tp.dir} [${tp.stem}${tp.branch}]</div>
             <div class="geo">${s.geo}</div>
             <div class="reframe">${newTheme.zh} (${newTheme.spatial} / ${newTheme.en})</div>
-            <div class="oracle">${timeSlot.cue} ${newTheme.oracle}</div>
+            <div class="oracle">${timeSlot.action} ${newTheme.oracle} ${s.siteTail}</div>
           </div>
         `;
       }).join("");
@@ -1111,6 +1117,8 @@
         <div class="r-kv"><span>TIME</span><span>${timeSlot.branch}時 (${timeSlot.name} · ${timeSlot.range})</span></div>
         <div class="r-kv"><span>ROLE</span><span>${state.name}</span></div>
         <div class="r-kv"><span>ORIGIN</span><span>${origin.stem}${origin.branch} (${origin.star})</span></div>
+
+        <div class="r-time-cue">${timeSlot.cue}</div>
 
         <div class="r-lens-box">
           <div class="r-lens-title">[THE LENS / 角色人格] — ${origin.star}</div>
