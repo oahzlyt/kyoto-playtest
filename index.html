@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kyoto Spatial Clinic — 2027 | v11</title>
+  <title>Kyoto Spatial Clinic — 2027 | v11.1</title>
   <style>
     :root {
       --bg: #f6f5f1;
@@ -1259,6 +1259,40 @@
           "As evening chill drops over the northeast gate first, it heeds the practical warning and walks calmly back to flat ground.",
           "Glancing back at lanterns glowing against dark timber, it feels reassured by sturdy, quiet stewardship holding through the night."
         ]
+      },
+      hai: { // 亥・天同 (乙干: 天機祿, 天梁權, 紫微科, 太陰忌)
+        shen: [ // 子女 廉貞
+          "Walking the southwest lanes early, it notices which quiet textures, corners, and open shutters feel worth extending into today's sketches.",
+          "Under 13:00 glare, it slips under a wooden eave to rest—quietly collecting impressions from the neighborhood without intruding on anyone.",
+          "Observing how carefully potted plants and curtains mark each doorway, it wonders gently how these small boundaries could shape a piece of work.",
+          "In warm amber light, it lingers outside a quiet machiya corner, soaking up the lived-in warmth that naturally feeds its creative instincts.",
+          "Before closing, warm low sun hits the southwest alleys—just stop thinking about concepts and notice which doorways already look like home.",
+          "Passing softly beside glowing paper screens at night, it holds onto the quiet resonance in memory without disturbing the neighborhood's peace."
+        ],
+        xu: [ // 兄弟 貪狼
+          "Seeing early hikers and locals move side by side toward the western hills, it happily joins the flow—curious what draws everyone toward the edge.",
+          "At the busy 13:00 western crossing, it watches lively travelers trade directions and snacks, enjoying the energy from a relaxed step back.",
+          "Drawn toward a small shrine crowd near the border, it drifts alongside strangers for a moment, sharing the quiet curiosity of stepping past the grid.",
+          "In late afternoon sun, it follows a side path beside the red torii gates, letting someone else's detour become its own happy discovery.",
+          "As dusk cools the ridge, it stands quietly beside departing walkers, enjoying the shared pause before everyone splits back into the city.",
+          "Watching a few late figures slip past the lit outer gate, it smiles at how different everyone's reasons are for leaving the center behind."
+        ],
+        zi: [ // 父母 武曲 天府
+          "Walking along the northern stone walls early, it appreciates the sturdy, dependable craft overhead—feeling quietly sheltered by rules that don't demand applause.",
+          "Under noon sun beside the imperial perimeter, it keeps close to the formal hedge line, letting solid structure carry the day's weight for a while.",
+          "Looking closely at weathered joints in the northern granite, it admires the quiet patience of things built to last far longer than one hurried visit.",
+          "In softer amber light, it rests on a shaded bench along the axis, feeling calm beneath the city's dignified, well-kept canopy.",
+          "Before dusk, it traces the clean northern horizon line, letting the orderly grid settle its scattered thoughts from the afternoon.",
+          "Walking home beneath evenly spaced streetlamps, it feels unexpectedly comforted by the straight, quiet backbone holding the dark city together."
+        ],
+        chou: [ // 福德 太陽 太陰化忌
+          "Climbing the cool northeast shrine steps early, it carries a quiet emotional weight—letting morning light warm its shoulders while keeping worries private.",
+          "Even at 13:00, it chooses the shaded cedar path to hide from overstimulation, giving its sensitive mind room to cool down.",
+          "Pausing at the slope where shadows fall early, it stops pretending to be bright and quietly accepts that it feels a little tired today.",
+          "Watching amber light touch only the upper shrine roof, it lingers in the lower shade—letting unspoken sadness settle softly without rushing to fix it.",
+          "As darkness arrives first on the northeast edge, it says a silent wish near the stone lantern, leaving heavy feelings under the trees before heading back.",
+          "Beside glowing shrine lanterns at night, it finally feels understood in the quiet—knowing deep sensitivity doesn't need to be explained to anyone."
+        ]
       }
     };
 
@@ -1453,7 +1487,7 @@
         const tp = PALACES.find(p => p.id === s.targetId);
         const newTheme = getRotatedPalaceTheme(state.originId, tp.id);
         const starLabel = formatStarsWithSiHua(tp, roleFlying);
-        const noteText = COMMENTS[state.originId][s.targetId][state.slotIdx];
+        const noteText = COMMENTS[state.originId]?.[s.targetId]?.[state.slotIdx] ?? "";
 
         return `
           <div class="r-prompt p-${s.key}">
