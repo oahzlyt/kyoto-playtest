@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kyoto Spatial Clinic — 2027 | v6.2</title>
+  <title>Kyoto Spatial Clinic — 2027 | v7</title>
   <style>
     :root {
       --bg: #f6f5f1;
@@ -64,7 +64,7 @@
       color: var(--muted);
     }
 
-    /* Mobile Step Tabs (Hidden on Desktop) */
+    /* Mobile Step Tabs */
     .mobile-tabs {
       display: none;
       width: 100%;
@@ -111,12 +111,8 @@
       padding: 20px;
     }
 
-    .section-block {
-      margin-bottom: 18px;
-    }
-    .section-block:last-child {
-      margin-bottom: 0;
-    }
+    .section-block { margin-bottom: 18px; }
+    .section-block:last-child { margin-bottom: 0; }
 
     .section-label {
       font-family: var(--mono);
@@ -158,15 +154,20 @@
       padding-top: 14px;
     }
 
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
     input[type="text"] {
-      width: 100%;
+      flex: 1;
       font-family: var(--mono);
       font-size: 13px;
       padding: 10px 12px;
       border: 1px solid var(--hairline);
       background: #faf9f6;
       color: var(--ink);
-      margin-bottom: 14px;
     }
 
     input[type="text"]:focus {
@@ -175,43 +176,20 @@
       background: #fff;
     }
 
-    .tag-row {
-      display: grid;
-      grid-template-columns: 88px 1fr;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 9px;
-    }
-
-    .tag-title {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-
-    .tag-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag-group button {
-      font-size: 10.5px;
-      padding: 6px 9px;
-      border-color: var(--hairline);
-    }
-
-    .tag-group button.active {
-      border-color: var(--ink);
-    }
-
     .hint-badge {
       font-family: var(--mono);
       font-size: 10px;
       color: var(--lu);
     }
 
-    /* Mobile Next-Step CTA (Hidden on Desktop) */
+    .auto-note {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
     .mobile-next-btn {
       display: none;
       width: 100%;
@@ -568,7 +546,7 @@
       border: 1px solid #181818;
       background: #faf9f6;
       padding: 8px 10px;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .r-lens-title {
       font-weight: bold;
@@ -579,17 +557,9 @@
       padding-bottom: 2px;
     }
     .r-lens-en { margin-top: 3px; color: #333; }
-    .r-lens-eye {
-      margin-top: 5px;
-      padding-top: 4px;
-      border-top: 0.5px dashed #bbb;
-      font-size: 9.2px;
-      font-weight: 600;
-      color: #181818;
-    }
 
     .r-prompt {
-      margin-bottom: 11px;
+      margin-bottom: 12px;
       padding-left: 8px;
       border-left: 2.5px solid #181818;
     }
@@ -599,21 +569,9 @@
     .r-prompt.p-ji   { border-left-color: var(--ji); }
 
     .r-prompt .tag { font-weight: bold; font-size: 9.8px; }
-    .r-prompt .reframe { font-size: 9.2px; color: #444; margin: 1px 0 2px; font-weight: 600; }
-
-    .r-collision {
-      margin-top: 5px;
-      padding: 5px 6px;
-      background: #f2f1ec;
-      border-left: 2px solid #181818;
-      font-size: 8.9px;
-      line-height: 1.4;
-    }
-    .r-collision strong {
-      display: block;
-      margin-bottom: 2px;
-      letter-spacing: 0.03em;
-    }
+    .r-prompt .geo { font-size: 8.8px; color: #666; margin-top: 1px; }
+    .r-prompt .reframe { font-size: 9.2px; color: #222; margin: 2px 0 3px; font-weight: 600; }
+    .r-prompt .oracle { font-size: 9.5px; color: #181818; line-height: 1.48; }
 
     .r-ascii {
       white-space: pre;
@@ -637,21 +595,24 @@
     .qr-cell { background: #181818; }
     .qr-cell.off { background: transparent; }
 
-    .print-btn {
+    .btn-row {
       width: 100%;
       max-width: 340px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .print-btn {
       background: var(--ink);
       color: var(--paper);
-      padding: 12px;
+      padding: 11px;
       font-weight: 600;
       letter-spacing: 0.06em;
     }
     .print-btn:hover { background: #333; }
 
-    /* =========================================
-       MOBILE RESPONSIVE REDESIGN (≤ 880px)
-       Clean 3-Step Flow: 01.ROLE -> 02.CHART -> 03.Rx
-       ========================================= */
+    /* MOBILE 3-STEP LAYOUT (≤ 880px) */
     @media (max-width: 880px) {
       body { padding: 12px 12px 28px; }
       header { margin-bottom: 12px; padding-bottom: 8px; }
@@ -661,68 +622,34 @@
       .mobile-tabs { display: grid; }
       .mobile-next-btn { display: block; }
 
-      .layout {
-        display: block;
-        max-width: 520px;
-      }
+      .layout { display: block; max-width: 520px; }
+      .panel { padding: 0; border: none; background: transparent; }
 
-      .panel {
-        padding: 14px;
-        border: none;
-        background: transparent;
-      }
-
-      /* Toggle visibility based on active tab */
       body[data-tab="role"] #chartSection,
       body[data-tab="role"] #receiptSection { display: none; }
-
       body[data-tab="chart"] #roleSection,
       body[data-tab="chart"] #receiptSection { display: none; }
-
       body[data-tab="rx"] #roleSection,
       body[data-tab="rx"] #chartSection { display: none; }
 
-      #roleSection {
+      #roleSection, #chartSection {
         background: var(--paper);
         border: 1px solid var(--grid-border);
-        padding: 16px;
+        padding: 14px;
       }
 
-      #chartSection {
-        background: var(--paper);
-        border: 1px solid var(--grid-border);
-        padding: 12px 10px 14px;
-      }
-
-      /* Cleaner compact tags for touch screens */
-      .tag-row {
-        grid-template-columns: 1fr;
-        gap: 5px;
-        margin-bottom: 12px;
-      }
-      .tag-group button {
-        flex: 1;
-        min-height: 38px;
-        font-size: 10.5px;
-        padding: 6px 6px;
-      }
       .presets button {
         flex: 1 1 calc(50% - 4px);
         min-height: 38px;
         font-size: 10.5px;
       }
 
-      /* Crisp, balanced mobile 4x4 Chart cells */
-      .palace {
-        padding: 5px 4px;
-      }
+      .palace { padding: 5px 4px; }
       .p-branch { font-size: 10px; }
-      .p-meta { display: none; } /* hide redundant direction text on mobile cells */
+      .p-meta, .p-aux, .p-spatial { display: none; }
       .p-star { font-size: 10px; margin-top: 1px; }
-      .p-aux { display: none; }  /* hide auxiliary stars on tiny mobile screen */
       .p-role-tag { font-size: 7.5px; padding: 0 2px; }
       .p-new-palace { font-size: 8.5px; }
-      .p-spatial { display: none; }
       .stamp-dot { width: 16px; height: 16px; font-size: 8.5px; }
 
       .center-box { padding: 8px; }
@@ -734,7 +661,7 @@
 
     @media print {
       body { background: #fff; padding: 0; }
-      header, .mobile-tabs, #roleSection, #chartSection, .print-btn, .mobile-next-btn { display: none !important; }
+      header, .mobile-tabs, #roleSection, #chartSection, .btn-row, .mobile-next-btn { display: none !important; }
       .layout { display: block; }
       #receiptSection { display: flex !important; }
       .receipt {
@@ -751,10 +678,9 @@
 
   <header>
     <h1>KYOTO SPATIAL CLINIC — 2027</h1>
-    <div class="subtitle">794 AD CITY SI HUA × PERSONA FLYING SI HUA</div>
+    <div class="subtitle">794 AD CITY GRID × 12-HOUR FLOW (流時) × PALACE ROTATION</div>
   </header>
 
-  <!-- Mobile 3-Step Tab Bar -->
   <nav class="mobile-tabs" aria-label="Steps">
     <button class="mobile-tab-btn active" data-target="role">01. ROLE</button>
     <button class="mobile-tab-btn" data-target="chart">02. CHART</button>
@@ -762,9 +688,7 @@
   </nav>
 
   <div class="layout">
-    <!-- Left Panel (Desktop) / Step 1 & 2 (Mobile) -->
     <section class="panel" id="leftPanel">
-      <!-- Step 01: Role Selection -->
       <div class="section-block" id="roleSection">
         <div class="section-label">
           <span>01 / QUICK PERSONAS (預設角色)</span>
@@ -774,41 +698,21 @@
 
         <div class="custom-box">
           <div class="section-label">
-            <span>02 / CUSTOM PERSONA (自由輸入)</span>
-            <span class="hint-badge" id="detectStatus"></span>
+            <span>02 / CUSTOM PERSONA (自由輸入，系統自動配宮)</span>
+            <span class="hint-badge" id="detectStatus">Auto-routed</span>
           </div>
-          <input type="text" id="customName" placeholder="Who are you in Kyoto? (e.g., stray cat, crow, machiya)" />
-
-          <div class="tag-row">
-            <div class="tag-title">MOBILITY 狀態</div>
-            <div class="tag-group" data-group="mobility">
-              <button data-val="still">Still 固定</button>
-              <button data-val="moving" class="active">Moving 移動</button>
-            </div>
+          <div class="input-row">
+            <input type="text" id="customName" placeholder="Who or what are you in Kyoto? (e.g., stray cat, umbrella, rain)" />
+            <button id="assignBtn" type="button">ASSIGN</button>
           </div>
-
-          <div class="tag-row">
-            <div class="tag-title">POSITION 位置</div>
-            <div class="tag-group" data-group="position">
-              <button data-val="inside">Inside 內部</button>
-              <button data-val="outside" class="active">Outside 邊緣</button>
-            </div>
-          </div>
-
-          <div class="tag-row">
-            <div class="tag-title">PRESENCE 存在感</div>
-            <div class="tag-group" data-group="presence">
-              <button data-val="quiet" class="active">Quiet 低調</button>
-              <button data-val="structural">Structural 結構</button>
-              <button data-val="vivid">Vivid 顯眼</button>
-            </div>
+          <div class="auto-note">
+            Every input is automatically mapped to one of the 12 palaces via keyword matching or deterministic hash—the same name always returns the same origin.
           </div>
         </div>
 
         <button class="mobile-next-btn" onclick="switchTab('chart')">NEXT: VIEW 794 AD CHART →</button>
       </div>
 
-      <!-- Step 02: 12-Palace Chart -->
       <div class="section-block" id="chartSection">
         <div class="section-label">
           <span>03 / HEIAN-KYŌ 794 AD (點宮位轉宮)</span>
@@ -827,7 +731,7 @@
                 <span>原盤解讀</span>
               </div>
               <p>
-                On its original chart, Heian-kyō sits in the southeast palace of <em>Tian Liang</em> (天梁)—a city built on rules, hierarchy, and protective shelter. Its four fixed markers reveal the Emperor’s priorities: safeguarding inner territory (<em>Lu</em> in the west-southwest), imposing order on external forces (<em>Quan</em> in the west-northwest), maintaining a resilient, dignified structure (<em>Ke</em> in the north), and managing a persistent, exposed point of depletion near the northeast (<em>Ji</em>). Rotating the chart means testing how other bodies navigate this defensive architecture.
+                On its original chart, Heian-kyō sits in the southeast palace of <em>Tian Liang</em> (天梁)—a city built on rules, hierarchy, and protective shelter. Its four fixed markers reveal the Emperor’s priorities: safeguarding inner territory (<em>Lu</em> in the west-southwest), imposing order on external forces (<em>Quan</em> in the west-northwest), maintaining a resilient, dignified structure (<em>Ke</em> in the north), and managing a persistent, exposed point of depletion near the northeast (<em>Ji</em>).
               </p>
             </div>
           </div>
@@ -848,15 +752,16 @@
       </div>
     </section>
 
-    <!-- Right Panel (Desktop) / Step 3 (Mobile): 58mm Receipt -->
     <aside class="receipt-container" id="receiptSection">
       <div class="receipt" id="receiptOutput"></div>
-      <button class="print-btn" onclick="window.print()">[ PRINT Rx ]</button>
+      <div class="btn-row">
+        <button id="switchHourBtn" type="button">[ SWITCH HOUR ]</button>
+        <button class="print-btn" type="button" onclick="window.print()">[ PRINT Rx ]</button>
+      </div>
     </aside>
   </div>
 
   <script>
-    // Mobile Tab Switcher
     function switchTab(tabName) {
       document.body.dataset.tab = tabName;
       document.querySelectorAll(".mobile-tab-btn").forEach(btn => {
@@ -870,77 +775,91 @@
 
     const RING_ORDER = ["zi","chou","yin","mao","chen","si","wu","wei","shen","you","xu","hai"];
 
+    // 12 Traditional Double-Hours (流時) woven directly into Kyoto's real atmosphere
+    const DOUBLE_HOURS = [
+      { branch: "子", name: "Zi Hour",   range: "23:00–01:00", cue: "At midnight, storefronts shut down and only vending machines, stone shadows, and distant trains remain awake." },
+      { branch: "丑", name: "Chou Hour", range: "01:00–03:00", cue: "In the deepest quiet before dawn, the city's defensive geometry stands bare without foot traffic to soften it." },
+      { branch: "寅", name: "Yin Hour",  range: "03:00–05:00", cue: "Cold blue light touches the temple roofs first while the wooden alleys stay sealed in sleep." },
+      { branch: "卯", name: "Mao Hour",  range: "05:00–07:00", cue: "Early walkers, street sweepers, and temple bells quietly redraw the boundary between private rest and public space." },
+      { branch: "辰", name: "Chen Hour", range: "07:00–09:00", cue: "Water splashes over thresholds and commuters claim the grid as the city switches into daily order." },
+      { branch: "巳", name: "Si Hour",   range: "09:00–11:00", cue: "Morning sun climbs over the eaves, sharpening every sign, fence, and facade meant to be read from afar." },
+      { branch: "午", name: "Wu Hour",   range: "11:00–13:00", cue: "Direct noon light flattens shadows and exposes every open courtyard, crowd line, and sunlit edge." },
+      { branch: "未", name: "Wei Hour",  range: "13:00–15:00", cue: "Slanted afternoon sun lengthens the eaves' shadows, dividing streets cleanly into bright and shaded halves." },
+      { branch: "申", name: "Shen Hour", range: "15:00–17:00", cue: "Amber light slides across tiled roofs and plaster walls while the afternoon pace slowly loosens." },
+      { branch: "酉", name: "You Hour",  range: "17:00–19:00", cue: "At dusk, lanterns flick on and the threshold between warm interiors and cooling alleys begins to blur." },
+      { branch: "戌", name: "Xu Hour",   range: "19:00–21:00", cue: "Evening crowds gather along lit avenues while neighboring residential lanes fall abruptly silent." },
+      { branch: "亥", name: "Hai Hour",  range: "21:00–23:00", cue: "Wooden shutters close and late footsteps echo clearly along the narrow edges of the old grid." }
+    ];
+
+    function getDoubleHourIndex(hour24) {
+      return Math.floor(((hour24 + 1) % 24) / 2);
+    }
+
+    // 12-Palace theme labels kept exactly as v6.2
     const TWELVE_PALACES_THEME = [
-      { zh: "命宮", en: "Origin",       spatial: "身體所在", action: "Notice where your own body stands and what anchors your immediate presence." },
-      { zh: "兄弟", en: "Parallel",     spatial: "平行",     action: "Look at what moves or stands alongside you at the same height without crossing paths." },
-      { zh: "夫妻", en: "Counterpart",  spatial: "對照",     action: "Look directly across from you at what mirrors or balances your current position." },
-      { zh: "子女", en: "Extension",    spatial: "延伸",     action: "Trace the marks, shadows, or paths extending outward from where you are." },
-      { zh: "財帛", en: "Exchange",     spatial: "調度",     action: "Notice what can be claimed, exchanged, or held here—and how your stance shifts around it." },
-      { zh: "疾厄", en: "Load-Bearing", spatial: "承重",     action: "Observe the walls, joints, or quiet strain carrying weight right beneath the surface." },
-      { zh: "遷移", en: "Threshold",    spatial: "出界",     action: "Watch the exact boundary where an interior space opens out to the public street." },
-      { zh: "交友", en: "Instrument",   spatial: "委託",     action: "Notice the tools, signs, or passersby executing functions on behalf of a larger system." },
-      { zh: "官祿", en: "Facade",       spatial: "招牌",     action: "Look at the public face presented to be read from a distance." },
-      { zh: "田宅", en: "Enclosure",    spatial: "領域",     action: "Notice the enclosed territory that holds belonging, shelter, or local influence." },
-      { zh: "福德", en: "Undercurrent", spatial: "底層",     action: "Stay with what quietly pulls your attention and refuses to let go." },
-      { zh: "父母", en: "Canopy",       spatial: "覆蓋",     action: "Look upward at the eaves, rules, or structures offering shelter while setting limits." }
+      { zh: "命宮", en: "Origin",       spatial: "身體所在", oracle: "Anchor yourself here first—notice what holds your stance steady right now." },
+      { zh: "兄弟", en: "Parallel",     spatial: "平行",     oracle: "Pay attention to whoever or whatever moves alongside you at the same level without colliding." },
+      { zh: "夫妻", en: "Counterpart",  spatial: "對照",     oracle: "Notice what stands directly across from you, mirroring your pace or challenging your comfort." },
+      { zh: "子女", en: "Extension",    spatial: "延伸",     oracle: "Trace the small marks, shadows, or lingering interactions that ripple outward from your presence." },
+      { zh: "財帛", en: "Exchange",     spatial: "調度",     oracle: "Observe what can be traded, claimed, or quietly kept here—and what drains your energy." },
+      { zh: "疾厄", en: "Load-Bearing", spatial: "承重",     oracle: "Notice the hidden support, walls, or quiet fatigue carrying weight beneath the clean surface." },
+      { zh: "遷移", en: "Threshold",    spatial: "出界",     oracle: "Watch how people cross between private shelter and public street—who hesitates at the edge." },
+      { zh: "交友", en: "Instrument",   spatial: "委託",     oracle: "Look at the signs, tools, or bystanders performing quiet duties on behalf of a larger order." },
+      { zh: "官祿", en: "Facade",       spatial: "招牌",     oracle: "Read the public face staged to be seen from afar, and sense what stays hidden behind it." },
+      { zh: "田宅", en: "Enclosure",    spatial: "領域",     oracle: "Feel the perimeter that marks belonging, local memory, and the comfort of staying inside." },
+      { zh: "福德", en: "Undercurrent", spatial: "底層",     oracle: "Stay with the quiet mood underneath the scenery—the subtle pull that refuses to release your focus." },
+      { zh: "父母", en: "Canopy",       spatial: "覆蓋",     oracle: "Look up at the eaves, rules, or institutions offering protection while setting firm limits." }
     ];
 
     const PALACES = [
-      { id: "si",   branch: "巳", stem: "己", name: "Si",   dir: "SE 南偏東", star: "天梁",     aux: "地劫 地空", row: 1, col: 1, tags: "still-inside-structural",
+      { id: "si",   branch: "巳", stem: "己", name: "Si",   dir: "SE 南偏東", star: "天梁",     aux: "地劫 地空", row: 1, col: 1,
         lensZh: "著重合宜與庇蔭；希望事物在規矩與可被保護的秩序中運作。",
-        lensEn: "Values order, propriety, and shelter; sees the city through protective rules and established boundaries.",
-        starEye: "Carry this stance: read spaces as shelters that protect through rules and proportion." },
-      { id: "wu",   branch: "午", stem: "庚", name: "Wu",   dir: "S 正南",    star: "七殺",     aux: "",          row: 1, col: 2, tags: "moving-outside-vivid",
+        lensEn: "Values order, propriety, and shelter; sees the city through protective rules and established boundaries." },
+      { id: "wu",   branch: "午", stem: "庚", name: "Wu",   dir: "S 正南",    star: "七殺",     aux: "",          row: 1, col: 2,
         lensZh: "著重直接與目標；不拐彎抹角，只在意眼前的界線與勝負。",
-        lensEn: "Direct and goal-driven; cuts straight to thresholds, heights, and immediate stakes without detour.",
-        starEye: "Carry this stance: read spaces as edges of territory and vantage points." },
-      { id: "wei",  branch: "未", stem: "辛", name: "Wei",  dir: "SW 南偏西", star: "無主星",   aux: "天鉞 火星", row: 1, col: 3, tags: "still-outside-structural",
+        lensEn: "Direct and goal-driven; cuts straight to thresholds, heights, and immediate stakes without detour." },
+      { id: "wei",  branch: "未", stem: "辛", name: "Wei",  dir: "SW 南偏西", star: "無主星",   aux: "天鉞 火星", row: 1, col: 3,
         lensZh: "沒有固定預設立場，隨當下周邊環境借力、映照出空間的縫隙。",
-        lensEn: "Holds no fixed preset stance; borrows posture from surrounding structures and reflects spatial gaps.",
-        starEye: "Carry this stance: borrow the tone of whatever stands right beside you." },
-      { id: "shen", branch: "申", stem: "壬", name: "Shen", dir: "WS 西偏南", star: "廉貞",     aux: "天馬",      row: 1, col: 4, tags: "still-inside-vivid",
+        lensEn: "Holds no fixed preset stance; borrows posture from surrounding structures and reflects spatial gaps." },
+      { id: "shen", branch: "申", stem: "壬", name: "Shen", dir: "WS 西偏南", star: "廉貞",     aux: "天馬",      row: 1, col: 4,
         lensZh: "著重同理心；敏銳感知邊界內的人事物與共鳴。",
-        lensEn: "Attuned to empathy; sharply senses the presence, wear, and resonance held inside a boundary.",
-        starEye: "Carry this stance: read spaces as membranes holding memory and presence inside." },
-      { id: "chen", branch: "辰", stem: "戊", name: "Chen", dir: "ES 東偏南", star: "紫微天相", aux: "文昌",      row: 2, col: 1, tags: "still-inside-quiet",
+        lensEn: "Attuned to empathy; sharply senses the presence, wear, and resonance held inside a boundary." },
+      { id: "chen", branch: "辰", stem: "戊", name: "Chen", dir: "ES 東偏南", star: "紫微天相", aux: "文昌",      row: 2, col: 1,
         lensZh: "著重尊嚴、位置感與均衡協調；習慣確認主從秩序與得體。",
-        lensEn: "Guided by dignity, poise, and balance; reads spaces for hierarchy, proportion, and social framing.",
-        starEye: "Carry this stance: read spaces for framing, poise, and balance between forces." },
-      { id: "you",  branch: "酉", stem: "癸", name: "You",  dir: "W 正西",    star: "無主星",   aux: "鈴星",      row: 2, col: 4, tags: "moving-inside-quiet",
+        lensEn: "Guided by dignity, poise, and balance; reads spaces for hierarchy, proportion, and social framing." },
+      { id: "you",  branch: "酉", stem: "癸", name: "You",  dir: "W 正西",    star: "無主星",   aux: "鈴星",      row: 2, col: 4,
         lensZh: "處於過渡與留白中，對他者留下的氣味與迴音特別敏感。",
-        lensEn: "Inhabits transition and blank space; receptive to echoes, traces, and ambient shifts left by others.",
-        starEye: "Carry this stance: read spaces as quiet echo chambers of what just passed through." },
-      { id: "mao",  branch: "卯", stem: "丁", name: "Mao",  dir: "E 正東",    star: "天機巨門", aux: "擎羊",      row: 3, col: 1, tags: "moving-outside-structural",
+        lensEn: "Inhabits transition and blank space; receptive to echoes, traces, and ambient shifts left by others." },
+      { id: "mao",  branch: "卯", stem: "丁", name: "Mao",  dir: "E 正東",    star: "天機巨門", aux: "擎羊",      row: 3, col: 1,
         lensZh: "善於陪伴、了解與支持，不越權；同時對沒說清楚的界線敏銳。",
-        lensEn: "Supportive without overstepping; acutely observant of unspoken borders, pathways, and fine details.",
-        starEye: "Carry this stance: read spaces for unspoken gaps, routes, and subtle alignments." },
-      { id: "xu",   branch: "戌", stem: "甲", name: "Xu",   dir: "WN 西偏北", star: "貪狼",     aux: "文曲",      row: 3, col: 4, tags: "moving-inside-vivid",
+        lensEn: "Supportive without overstepping; acutely observant of unspoken borders, pathways, and fine details." },
+      { id: "xu",   branch: "戌", stem: "甲", name: "Xu",   dir: "WN 西偏北", star: "貪狼",     aux: "文曲",      row: 3, col: 4,
         lensZh: "著重人際關係的爭取、認同與被看見的互動。",
-        lensEn: "Driven by connection and recognition; drawn toward lively signals, storefronts, and visible exchanges.",
-        starEye: "Carry this stance: read spaces as stages competing for attention and contact." },
-      { id: "yin",  branch: "寅", stem: "丙", name: "Yin",  dir: "EN 東偏北", star: "貪狼",     aux: "祿存",      row: 4, col: 1, tags: "moving-inside-structural",
+        lensEn: "Driven by connection and recognition; drawn toward lively signals, storefronts, and visible exchanges." },
+      { id: "yin",  branch: "寅", stem: "丙", name: "Yin",  dir: "EN 東偏北", star: "貪狼",     aux: "祿存",      row: 4, col: 1,
         lensZh: "著重人際關係的爭取與資源互動；透過被看見建立連結。",
-        lensEn: "Values mutual recognition and visible exchange; traces how desire gathers along urban corners.",
-        starEye: "Carry this stance: read spaces as junctions where signals and people intersect." },
-      { id: "chou", branch: "丑", stem: "丁", name: "Chou", dir: "NE 北偏東", star: "太陽太陰", aux: "左輔 右弼 天魁 陀羅", row: 4, col: 2, tags: "still-outside-quiet",
+        lensEn: "Values mutual recognition and visible exchange; traces how desire gathers along urban corners." },
+      { id: "chou", branch: "丑", stem: "丁", name: "Chou", dir: "NE 北偏東", star: "太陽太陰", aux: "左輔 右弼 天魁 陀羅", row: 4, col: 2,
         lensZh: "在主動發散與內收積累之間切換；同時看見表象與背光處。",
-        lensEn: "Switches between open exposure and quiet retention; notices both the lit face and its shadow.",
-        starEye: "Carry this stance: read the contrast between what is lit and what retreats." },
-      { id: "zi",   branch: "子", stem: "丙", name: "Zi",   dir: "N 正北",    star: "武曲天府", aux: "",          row: 4, col: 3, tags: "still-outside-vivid",
+        lensEn: "Switches between open exposure and quiet retention; notices both the lit face and its shadow." },
+      { id: "zi",   branch: "子", stem: "丙", name: "Zi",   dir: "N 正北",    star: "武曲天府", aux: "",          row: 4, col: 3,
         lensZh: "著重實際執行力、承擔力與豐裕高貴的質感。",
-        lensEn: "Grounded in practicality and substance; attends to load-bearing craft, weight, and material richness.",
-        starEye: "Carry this stance: read spaces for material weight, craft, and lasting value." },
-      { id: "hai",  branch: "亥", stem: "乙", name: "Hai",  dir: "NW 北偏西", star: "天同",     aux: "",          row: 4, col: 4, tags: "moving-outside-quiet",
+        lensEn: "Grounded in practicality and substance; attends to load-bearing craft, weight, and material richness." },
+      { id: "hai",  branch: "亥", stem: "乙", name: "Hai",  dir: "NW 北偏西", star: "天同",     aux: "",          row: 4, col: 4,
         lensZh: "著重每個人不同的價值觀，認為每個人得到自己的價值就是最快樂的事。",
-        lensEn: "Values distinct perspectives; moves quietly at the edge so every element can keep its own value.",
-        starEye: "Carry this stance: read spaces as quiet compromises allowing different needs to coexist." }
+        lensEn: "Values distinct perspectives; moves quietly at the edge so every element can keep its own value." }
     ];
 
+    // Kyoto 794 AD fixed markers anchored in real geography, Feng Shui & urban texture
     const CITY_SI_HUA = [
-      { key: "lu",   char: "祿", targetId: "shen", label: "FLOW (祿)",     lead: "Approach smoothly:" },
-      { key: "quan", char: "權", targetId: "xu",   label: "ORDER (權)",    lead: "Approach with awareness of structure:" },
-      { key: "ke",   char: "科", targetId: "zi",   label: "FRAME (科)",    lead: "Approach with clear observation:" },
-      { key: "ji",   char: "忌", targetId: "chou", label: "FRICTION (忌)", lead: "Pause where attention catches:" }
+      { key: "lu",   char: "祿", targetId: "shen", label: "FLOW (祿)",
+        geo: "Southwest Living Fabric · Residential alleys, machiya & neighborhood shelter" },
+      { key: "quan", char: "權", targetId: "xu",   label: "ORDER (權)",
+        geo: "West-Northwest Threshold · Mountain edge, torii gates & outer boundaries" },
+      { key: "ke",   char: "科", targetId: "zi",   label: "FRAME (科)",
+        geo: "North Central Axis · Imperial backing, straight grids & stone foundations" },
+      { key: "ji",   char: "忌", targetId: "chou", label: "FRICTION (忌)",
+        geo: "Northeast Demon Gate (Kimon) · Protective shrines, slope & exposed depletion" }
     ];
 
     const STEM_SI_HUA = {
@@ -977,62 +896,45 @@
       ji: "rgba(122, 73, 102, 0.14)"
     };
 
-    const COLLISION_TENSION = {
-      "lu-lu":     "雙祿疊合 (Double Flow) — The city opens up and your role drifts easily here. Too comfortable to rush; notice what slips by unexamined.",
-      "quan-quan": "雙權疊合 (Double Order) — Rigid rules meet rigid stance. Who actually owns this boundary, and who is quietly excluded?",
-      "ke-ke":     "雙科疊合 (Double Frame) — Double exposure, overly curated like a postcard. Step back and look just outside the frame.",
-      "ji-ji":     "雙忌疊合 (Double Friction) — Heavy, magnetic pull. You may feel stuck or strangely attached—stay with what refuses to release you.",
-      "lu-ji":     "城祿 × 役忌 (Flow meets Friction) — A smooth, welcoming street that makes your role hesitate. Notice where ease turns into sudden snag.",
-      "ji-lu":     "城忌 × 役祿 (Friction meets Flow) — What feels knotted or shadowed to the city actually flows naturally for your role.",
-      "lu-quan":   "城祿 × 役權 (Flow meets Order) — An open path where your role tries to hold control. Watch how rules interrupt natural drift.",
-      "quan-lu":   "城權 × 役祿 (Order meets Flow) — Strict urban structure meets your effortless movement. Look for the gap or loophole that lets you slip through.",
-      "lu-ke":     "城祿 × 役科 (Flow meets Frame) — Natural movement gets framed and noticed. Ask whether this corner is lived in or performed.",
-      "ke-lu":     "城科 × 役祿 (Frame meets Flow) — A curated, photographed spot that opens easily to your gaze. Trace where the crowd flows next.",
-      "quan-ji":   "城權 × 役忌 (Order meets Friction) — Hard limits push directly against your blind spot. Feel the weight of the wall or sign here.",
-      "ji-quan":   "城忌 × 役權 (Friction meets Order) — An uneasy corner where your role insists on pushing through or setting its own boundary.",
-      "quan-ke":   "城權 × 役科 (Order meets Frame) — Authority dressed as aesthetics. Notice how rules are softened into clean facades.",
-      "ke-quan":   "城科 × 役權 (Frame meets Order) — A framed view where your role asserts structure. Look at what lines straighten out the scene.",
-      "ke-ji":     "城科 × 役忌 (Frame meets Friction) — A polished surface hiding an unresolved crack. Look closer at the repair marks.",
-      "ji-ke":     "城忌 × 役科 (Friction meets Frame) — A tense spot your role tries to tidy up and read clearly. What remains messy?"
-    };
-
-    function getCollisionHtml(cityKey, roleHits) {
-      if (!roleHits || roleHits.length === 0) return "";
-      return roleHits.map(h => {
-        const pairKey = `${cityKey}-${h.huaKey}`;
-        const desc = COLLISION_TENSION[pairKey] || `城${ROLE_HUA_LABEL[cityKey]} × 役${ROLE_HUA_LABEL[h.huaKey]} — Two overlapping pulls meet here.`;
-        return `
-          <div class="r-collision">
-            <strong>⚡ TENSION · 城${ROLE_HUA_LABEL[cityKey]} × 役${ROLE_HUA_LABEL[h.huaKey]} (${h.starName})</strong>
-            ${desc}
-          </div>
-        `;
-      }).join("");
-    }
-
+    // Backend keyword dictionary -> maps free text straight to one of the 12 palaces
     const KEYWORDS = [
-      { words: ["artist","tourist","traveler","visitor","foreigner","outsider","cloud","wind"], mobility: "moving", position: "outside", presence: "quiet" },
-      { words: ["crow","bird","hawk","pigeon","drone","roof","police","guard"],                mobility: "moving", position: "outside", presence: "vivid" },
-      { words: ["machiya","house","home","wall","door","room","building","wood"],               mobility: "still",  position: "inside",  presence: "vivid" },
-      { words: ["temple","shrine","eave","gate","rule","fence","border"],                       mobility: "still",  position: "inside",  presence: "structural" },
-      { words: ["cat","dog","bike","bicycle","river","water","rain","umbrella","shadow"],       mobility: "moving", position: "outside", presence: "structural" },
-      { words: ["bridge","bench","stone","pillar","lamp","vending"],                            mobility: "still",  position: "outside", presence: "structural" },
-      { words: ["ghost","echo","alley","mist","dust","fog"],                                    mobility: "moving", position: "inside",  presence: "quiet" },
-      { words: ["shop","market","sign","neon","cafe","bar","crowd","salaryman"],                mobility: "moving", position: "inside",  presence: "vivid" }
+      { words: ["artist","tourist","traveler","visitor","foreigner","outsider","cloud","wind"], palaceId: "hai" },
+      { words: ["crow","bird","hawk","pigeon","drone","roof","police","guard"],                palaceId: "wu" },
+      { words: ["machiya","house","home","wall","door","room","building","wood"],               palaceId: "shen" },
+      { words: ["temple","shrine","eave","gate","rule","fence","border"],                       palaceId: "si" },
+      { words: ["cat","dog","bike","bicycle","river","water","rain","umbrella","shadow"],       palaceId: "mao" },
+      { words: ["bridge","bench","stone","pillar","lamp","vending"],                            palaceId: "zi" },
+      { words: ["ghost","echo","alley","mist","dust","fog"],                                    palaceId: "you" },
+      { words: ["shop","market","sign","neon","cafe","bar","crowd","salaryman"],                palaceId: "xu" }
     ];
 
     const PRESETS = [
-      { label: "Visiting Artist (亥)", name: "Visiting Artist", mobility: "moving", position: "outside", presence: "quiet" },
-      { label: "Kyoto Crow (午)",      name: "Kyoto Crow",      mobility: "moving", position: "outside", presence: "vivid" },
-      { label: "100-Yr Machiya (申)",  name: "100-Yr Machiya",  mobility: "still",  position: "inside",  presence: "vivid" }
+      { label: "Visiting Artist (亥)", name: "Visiting Artist", originId: "hai" },
+      { label: "Kyoto Crow (午)",      name: "Kyoto Crow",      originId: "wu" },
+      { label: "100-Yr Machiya (申)",  name: "100-Yr Machiya",  originId: "shen" }
     ];
+
+    // Deterministic hash fallback so any custom string maps consistently to a palace
+    function hashToPalaceId(str) {
+      let sum = 0;
+      for (let i = 0; i < str.length; i++) {
+        sum = (sum * 31 + str.charCodeAt(i)) % 997;
+      }
+      return RING_ORDER[sum % 12];
+    }
+
+    function autoAssignOrigin(rawText) {
+      const lower = rawText.trim().toLowerCase();
+      if (!lower) return { originId: "hai", mode: "Default" };
+      const hit = KEYWORDS.find(k => k.words.some(w => lower.includes(w)));
+      if (hit) return { originId: hit.palaceId, mode: "✓ Matched" };
+      return { originId: hashToPalaceId(lower), mode: "✓ Hash-routed" };
+    }
 
     let state = {
       name: "Visiting Artist",
-      mobility: "moving",
-      position: "outside",
-      presence: "quiet",
       originId: "hai",
+      hourIdx: getDoubleHourIndex(new Date().getHours()),
       rxNumber: 42
     };
 
@@ -1072,9 +974,7 @@
       e.stopPropagation();
       centerBox.classList.toggle("show-baseline");
     });
-    document.addEventListener("click", () => {
-      centerBox.classList.remove("show-baseline");
-    });
+    document.addEventListener("click", () => centerBox.classList.remove("show-baseline"));
 
     const presetContainer = document.getElementById("presetButtons");
     PRESETS.forEach(p => {
@@ -1082,68 +982,43 @@
       btn.textContent = p.label;
       btn.addEventListener("click", () => {
         state.name = p.name;
-        state.mobility = p.mobility;
-        state.position = p.position;
-        state.presence = p.presence;
+        state.originId = p.originId;
+        state.rxNumber++;
         document.getElementById("customName").value = p.name;
         document.getElementById("detectStatus").textContent = "Preset loaded";
-        syncTagButtons();
-        recalcFromTags();
+        render();
       });
       presetContainer.appendChild(btn);
     });
 
     const nameInput = document.getElementById("customName");
     nameInput.value = state.name;
-    nameInput.addEventListener("input", (e) => {
-      const raw = e.target.value;
+
+    function handleCustomAssign() {
+      const raw = nameInput.value;
       state.name = raw.trim() || "Anonymous Walker";
-      const lower = raw.toLowerCase();
-      const hit = KEYWORDS.find(k => k.words.some(w => lower.includes(w)));
-      if (hit) {
-        state.mobility = hit.mobility;
-        state.position = hit.position;
-        state.presence = hit.presence;
-        syncTagButtons();
-        document.getElementById("detectStatus").textContent = "✓ Auto-matched";
-        recalcFromTags();
-      } else {
-        document.getElementById("detectStatus").textContent = raw.trim() ? "Manual tags" : "";
-        render();
-      }
-    });
-
-    document.querySelectorAll(".tag-group button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const group = btn.parentElement.dataset.group;
-        state[group] = btn.dataset.val;
-        document.getElementById("detectStatus").textContent = "Manual tags";
-        syncTagButtons();
-        recalcFromTags();
-      });
-    });
-
-    function syncTagButtons() {
-      document.querySelectorAll(".tag-group").forEach(grp => {
-        const g = grp.dataset.group;
-        grp.querySelectorAll("button").forEach(b => {
-          b.classList.toggle("active", b.dataset.val === state[g]);
-        });
-      });
-    }
-
-    function recalcFromTags() {
-      const key = `${state.mobility}-${state.position}-${state.presence}`;
-      const match = PALACES.find(p => p.tags === key) || PALACES[11];
-      state.originId = match.id;
+      const result = autoAssignOrigin(raw);
+      state.originId = result.originId;
       state.rxNumber++;
+      document.getElementById("detectStatus").textContent = result.mode;
       render();
     }
+
+    document.getElementById("assignBtn").addEventListener("click", handleCustomAssign);
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleCustomAssign();
+    });
+
+    document.getElementById("switchHourBtn").addEventListener("click", () => {
+      state.hourIdx = (state.hourIdx + 1) % 12;
+      state.rxNumber++;
+      render();
+    });
 
     function buildQrHtml() {
       let html = "";
       for (let i = 0; i < 25; i++) {
-        const on = ((i * 7 + state.rxNumber) % 3 !== 0) || i < 5 || i % 5 === 0;
+        const on = ((i * 7 + state.rxNumber + state.hourIdx) % 3 !== 0) || i < 5 || i % 5 === 0;
         html += `<div class="qr-cell ${on ? "" : "off"}"></div>`;
       }
       return html;
@@ -1152,12 +1027,13 @@
     function render() {
       const origin = PALACES.find(p => p.id === state.originId);
       const roleFlying = getRoleFlyingMap(origin.stem);
+      const timeSlot = DOUBLE_HOURS[state.hourIdx];
 
       document.getElementById("flyingSummary").textContent =
         `Stem: ${origin.stem}干 (${origin.branch})`;
 
       document.getElementById("centerNote").innerHTML =
-        `<strong>ORIGIN</strong>: ${origin.stem}${origin.branch} · ${origin.star}`;
+        `<strong>ORIGIN</strong>: ${origin.stem}${origin.branch} · ${origin.star}<br><strong>TIME</strong>: ${timeSlot.branch}時`;
 
       const grid = document.getElementById("chartGrid");
       grid.querySelectorAll(".palace").forEach(el => el.remove());
@@ -1201,11 +1077,8 @@
         `;
         cell.addEventListener("click", () => {
           state.originId = p.id;
-          const [m, pos, pre] = p.tags.split("-");
-          state.mobility = m; state.position = pos; state.presence = pre;
-          document.getElementById("detectStatus").textContent = "Grid click";
-          syncTagButtons();
           state.rxNumber++;
+          document.getElementById("detectStatus").textContent = "Grid click";
           render();
         });
         grid.appendChild(cell);
@@ -1214,15 +1087,13 @@
       const promptHtml = CITY_SI_HUA.map(s => {
         const tp = PALACES.find(p => p.id === s.targetId);
         const newTheme = getRotatedPalaceTheme(state.originId, tp.id);
-        const roleHits = roleFlying[tp.id] || [];
-        const collisionHtml = getCollisionHtml(s.key, roleHits);
 
         return `
           <div class="r-prompt p-${s.key}">
             <div class="tag">${s.label} → ${tp.dir} [${tp.stem}${tp.branch}]</div>
+            <div class="geo">${s.geo}</div>
             <div class="reframe">${newTheme.zh} (${newTheme.spatial} / ${newTheme.en})</div>
-            <div>${s.lead} ${newTheme.action}</div>
-            ${collisionHtml}
+            <div class="oracle">${timeSlot.cue} ${newTheme.oracle}</div>
           </div>
         `;
       }).join("");
@@ -1237,18 +1108,18 @@
         <div class="r-double"></div>
 
         <div class="r-kv"><span>DATE</span><span>${dateStr}</span></div>
+        <div class="r-kv"><span>TIME</span><span>${timeSlot.branch}時 (${timeSlot.name} · ${timeSlot.range})</span></div>
         <div class="r-kv"><span>ROLE</span><span>${state.name}</span></div>
         <div class="r-kv"><span>ORIGIN</span><span>${origin.stem}${origin.branch} (${origin.star})</span></div>
 
         <div class="r-lens-box">
-          <div class="r-lens-title">[THE LENS / 角色眼光] — ${origin.star}</div>
+          <div class="r-lens-title">[THE LENS / 角色人格] — ${origin.star}</div>
           <div>${origin.lensZh}</div>
           <div class="r-lens-en">${origin.lensEn}</div>
-          <div class="r-lens-eye">${origin.starEye}</div>
         </div>
 
         <div class="r-sep"></div>
-        <div class="r-sec">[4 WALKING PROMPTS / 轉宮方向與張力]</div>
+        <div class="r-sec">[4 SPATIAL NOTES / 轉宮與流時籤詩]</div>
         ${promptHtml}
 
         <div class="r-sep"></div>
@@ -1256,8 +1127,8 @@
 | 巳  | 午S | 未  | 申祿|
 +-----+-----+-----+-----+
 | 辰  |  KYOTO 794  | 酉  |
-+-----+  GRID AD    +-----+
-| 卯  |   [${origin.stem}${origin.branch}]     | 戌權|
++-----+  [${origin.stem}${origin.branch} · ${timeSlot.branch}時] +-----+
+| 卯  |             | 戌權|
 +-----+-----+-----+-----+
 | 寅  | 丑忌| 子科| 亥  |
 +-----+-----+-----+-----+</div>
@@ -1270,7 +1141,6 @@
       `;
     }
 
-    syncTagButtons();
     render();
   </script>
 </body>
