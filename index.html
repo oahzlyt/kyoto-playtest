@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kyoto Spatial Clinic — 2027 | v7.1</title>
+  <title>Kyoto Spatial Clinic — 2027 | v9</title>
   <style>
     :root {
       --bg: #f6f5f1;
@@ -531,19 +531,9 @@
     }
     .r-sec {
       font-weight: bold;
-      margin: 8px 0 4px;
+      margin: 8px 0 6px;
       font-size: 10px;
       letter-spacing: 0.03em;
-    }
-
-    .r-time-cue {
-      font-size: 9.1px;
-      color: #444;
-      margin-top: 4px;
-      padding: 5px 7px;
-      background: #f5f4ef;
-      border-left: 2px solid #888;
-      line-height: 1.4;
     }
 
     .r-lens-box {
@@ -563,7 +553,7 @@
     .r-lens-en { margin-top: 3px; color: #333; }
 
     .r-prompt {
-      margin-bottom: 12px;
+      margin-bottom: 13px;
       padding-left: 8px;
       border-left: 2.5px solid #181818;
     }
@@ -573,9 +563,9 @@
     .r-prompt.p-ji   { border-left-color: var(--ji); }
 
     .r-prompt .tag { font-weight: bold; font-size: 9.8px; }
-    .r-prompt .geo { font-size: 8.8px; color: #666; margin-top: 1px; }
-    .r-prompt .reframe { font-size: 9.2px; color: #222; margin: 2px 0 3px; font-weight: 600; }
-    .r-prompt .oracle { font-size: 9.4px; color: #181818; line-height: 1.48; }
+    .r-prompt .geo { font-size: 8.5px; color: #666; margin-top: 1px; }
+    .r-prompt .reframe { font-size: 9.2px; color: #181818; margin: 2px 0 3px; font-weight: 600; }
+    .r-prompt .note { font-size: 9.4px; color: #181818; line-height: 1.48; }
 
     .r-ascii {
       white-space: pre;
@@ -682,7 +672,7 @@
 
   <header>
     <h1>KYOTO SPATIAL CLINIC — 2027</h1>
-    <div class="subtitle">794 AD CITY GRID × 12-HOUR FLOW (流時) × PALACE ROTATION</div>
+    <div class="subtitle">794 AD CITY GRID × 6 EXHIBITION SLOTS (13:00–17:00 FOCUS)</div>
   </header>
 
   <nav class="mobile-tabs" aria-label="Steps">
@@ -758,7 +748,7 @@
     <aside class="receipt-container" id="receiptSection">
       <div class="receipt" id="receiptOutput"></div>
       <div class="btn-row">
-        <button id="switchHourBtn" type="button">[ SWITCH HOUR ]</button>
+        <button id="switchSlotBtn" type="button">[ SWITCH SLOT ]</button>
         <button class="print-btn" type="button" onclick="window.print()">[ PRINT Rx ]</button>
       </div>
     </aside>
@@ -778,63 +768,39 @@
 
     const RING_ORDER = ["zi","chou","yin","mao","chen","si","wu","wei","shen","you","xu","hai"];
 
-    // 12 Traditional Double-Hours (流時): cue shown ONCE at top; action woven into each rotated prompt
-    const DOUBLE_HOURS = [
-      { branch: "子", name: "Zi Hour",   range: "23:00–01:00",
-        cue: "At midnight, storefronts shut down and only vending machines, stone shadows, and distant trains remain awake.",
-        action: "Under midnight stillness," },
-      { branch: "丑", name: "Chou Hour", range: "01:00–03:00",
-        cue: "In the deepest quiet before dawn, the city's defensive geometry stands bare without foot traffic to soften it.",
-        action: "In the bare quiet before dawn," },
-      { branch: "寅", name: "Yin Hour",  range: "03:00–05:00",
-        cue: "Cold blue light touches the temple roofs first while the wooden alleys stay sealed in sleep.",
-        action: "As first cold light grazes the eaves," },
-      { branch: "卯", name: "Mao Hour",  range: "05:00–07:00",
-        cue: "Early walkers, street sweepers, and temple bells quietly redraw the boundary between private rest and public space.",
-        action: "While morning bells redraw the streets," },
-      { branch: "辰", name: "Chen Hour", range: "07:00–09:00",
-        cue: "Water splashes over thresholds and commuters claim the grid as the city switches into daily order.",
-        action: "As daily commuters fill the grid," },
-      { branch: "巳", name: "Si Hour",   range: "09:00–11:00",
-        cue: "Morning sun climbs over the eaves, sharpening every sign, fence, and facade meant to be read from afar.",
-        action: "In crisp morning sunlight," },
-      { branch: "午", name: "Wu Hour",   range: "11:00–13:00",
-        cue: "Direct noon light flattens shadows and exposes every open courtyard, crowd line, and sunlit edge.",
-        action: "Under direct, flattening noon light," },
-      { branch: "未", name: "Wei Hour",  range: "13:00–15:00",
-        cue: "Slanted afternoon sun lengthens the eaves' shadows, dividing streets cleanly into bright and shaded halves.",
-        action: "As slanted shadows split the pavement," },
-      { branch: "申", name: "Shen Hour", range: "15:00–17:00",
-        cue: "Amber light slides across tiled roofs and plaster walls while the afternoon pace slowly loosens.",
-        action: "In loosening amber afternoon light," },
-      { branch: "酉", name: "You Hour",  range: "17:00–19:00",
-        cue: "At dusk, lanterns flick on and the threshold between warm interiors and cooling alleys begins to blur.",
-        action: "As lanterns glow against cooling alleys," },
-      { branch: "戌", name: "Xu Hour",   range: "19:00–21:00",
-        cue: "Evening crowds gather along lit avenues while neighboring residential lanes fall abruptly silent.",
-        action: "As evening crowds split from silent lanes," },
-      { branch: "亥", name: "Hai Hour",  range: "21:00–23:00",
-        cue: "Wooden shutters close and late footsteps echo clearly along the narrow edges of the old grid.",
-        action: "While shutters close and footsteps echo," }
+    // 6 Uneven Time Slots tailored to Old Okamoto Hospital (13:00–17:00)
+    const TIME_SLOTS = [
+      { id: 0, label: "Morning / 晨間",     range: "05:00–13:00" },
+      { id: 1, label: "Open Hour / 午初",   range: "13:00–14:00" },
+      { id: 2, label: "Slant / 偏西",       range: "14:00–15:00" },
+      { id: 3, label: "Amber / 琥珀",       range: "15:00–16:00" },
+      { id: 4, label: "Threshold / 閉館前", range: "16:00–17:00" },
+      { id: 5, label: "After Dark / 夜間",  range: "17:00–05:00" }
     ];
 
-    function getDoubleHourIndex(hour24) {
-      return Math.floor(((hour24 + 1) % 24) / 2);
+    function getSlotIndex(hour24) {
+      if (hour24 >= 5 && hour24 < 13) return 0;
+      if (hour24 === 13) return 1;
+      if (hour24 === 14) return 2;
+      if (hour24 === 15) return 3;
+      if (hour24 === 16) return 4;
+      return 5;
     }
 
+    // 12-Palace theme labels kept exactly as v6.2
     const TWELVE_PALACES_THEME = [
-      { zh: "命宮", en: "Origin",       spatial: "身體所在", oracle: "anchor yourself here first and notice what holds your stance steady" },
-      { zh: "兄弟", en: "Parallel",     spatial: "平行",     oracle: "notice what moves alongside you at the same level without colliding" },
-      { zh: "夫妻", en: "Counterpart",  spatial: "對照",     oracle: "watch what stands directly across from you, mirroring your pace" },
-      { zh: "子女", en: "Extension",    spatial: "延伸",     oracle: "trace the marks, shadows, or interactions rippling outward from you" },
-      { zh: "財帛", en: "Exchange",     spatial: "調度",     oracle: "observe what can be traded, claimed, or quietly drained here" },
-      { zh: "疾厄", en: "Load-Bearing", spatial: "承重",     oracle: "scan the hidden joints, walls, or quiet fatigue carrying weight beneath the surface" },
-      { zh: "遷移", en: "Threshold",    spatial: "出界",     oracle: "watch how people hesitate at the edge between private shelter and public street" },
-      { zh: "交友", en: "Instrument",   spatial: "委託",     oracle: "notice the signs, tools, or bystanders performing quiet duties for a larger order" },
-      { zh: "官祿", en: "Facade",       spatial: "招牌",     oracle: "read the public face staged to be seen from afar—and what hides behind it" },
-      { zh: "田宅", en: "Enclosure",    spatial: "領域",     oracle: "feel the perimeter marking belonging, local memory, and the comfort of staying inside" },
-      { zh: "福德", en: "Undercurrent", spatial: "底層",     oracle: "stay with the quiet pull beneath the scenery that refuses to release your focus" },
-      { zh: "父母", en: "Canopy",       spatial: "覆蓋",     oracle: "look up at the eaves, rules, or institutions offering shelter while setting firm limits" }
+      { zh: "命宮", en: "Origin",       spatial: "身體所在" },
+      { zh: "兄弟", en: "Parallel",     spatial: "平行" },
+      { zh: "夫妻", en: "Counterpart",  spatial: "對照" },
+      { zh: "子女", en: "Extension",    spatial: "延伸" },
+      { zh: "財帛", en: "Exchange",     spatial: "調度" },
+      { zh: "疾厄", en: "Load-Bearing", spatial: "承重" },
+      { zh: "遷移", en: "Threshold",    spatial: "出界" },
+      { zh: "交友", en: "Instrument",   spatial: "委託" },
+      { zh: "官祿", en: "Facade",       spatial: "招牌" },
+      { zh: "田宅", en: "Enclosure",    spatial: "領域" },
+      { zh: "福德", en: "Undercurrent", spatial: "底層" },
+      { zh: "父母", en: "Canopy",       spatial: "覆蓋" }
     ];
 
     const PALACES = [
@@ -878,18 +844,427 @@
 
     const CITY_SI_HUA = [
       { key: "lu",   char: "祿", targetId: "shen", label: "FLOW (祿)",
-        geo: "Southwest Living Fabric · Residential alleys, machiya & neighborhood shelter",
-        siteTail: "within these low-slung residential alleys." },
+        geo: "Southwest Living Fabric · Residential alleys, machiya & neighborhood shelter" },
       { key: "quan", char: "權", targetId: "xu",   label: "ORDER (權)",
-        geo: "West-Northwest Threshold · Mountain edge, torii gates & outer boundaries",
-        siteTail: "along this outer mountain-edge threshold." },
+        geo: "West-Northwest Threshold · Mountain edge, torii gates & outer boundaries" },
       { key: "ke",   char: "科", targetId: "zi",   label: "FRAME (科)",
-        geo: "North Central Axis · Imperial backing, straight grids & stone foundations",
-        siteTail: "along the straight northern axis and stone walls." },
+        geo: "North Central Axis · Imperial backing, straight grids & stone foundations" },
       { key: "ji",   char: "忌", targetId: "chou", label: "FRICTION (忌)",
-        geo: "Northeast Demon Gate (Kimon) · Protective shrines, slope & exposed depletion",
-        siteTail: "near the shaded northeastern shrines and slopes." }
+        geo: "Northeast Demon Gate (Kimon) · Protective shrines, slope & exposed depletion" }
     ];
+
+    // 288 completely independent comments: COMMENTS[roleId][siteId][slotIdx]
+    // Slot order: [0: Morning, 1: 13-14, 2: 14-15, 3: 15-16, 4: 16-17, 5: After Dark]
+    const COMMENTS = {
+      hai: { // Visiting Artist — 天同 (quiet, observational, open to others' values)
+        shen: [
+          "Morning water splashes along southwest stone steps—slip past the main road and watch residents open their screens quietly.",
+          "At 13:00, harsh overhead light hits the low wooden alleys; duck under the eaves and simply rest in the quiet.",
+          "Slanted afternoon shadows slice across potted plants; stop analyzing and notice which doorway feels unhurried.",
+          "Amber light warms the machiya wood slats—wonder gently how these everyday textures might echo into a piece.",
+          "Before closing, warm low sun hits the southwest alleys—just notice which doorways already look quietly like home.",
+          "After dark, paper screens glow softly from inside; keep your distance and let the neighborhood keep its own silence."
+        ],
+        xu: [
+          "Morning light wakes the western ridge; watch joggers cross cleanly between city asphalt and mountain trees.",
+          "At 13:00, bright glare fills the outer intersections; stand still at the curb and let the passing crowd go by.",
+          "Shrine shadows start stretching toward the road; notice where official rules soften into informal footpaths.",
+          "Late afternoon sun grazes the red torii pillars—every visitor seems slower right where the city grid ends.",
+          "In the final hour before closing, the western edge turns cool; linger where the avenue gives way to hillside.",
+          "Night settles thickly around the outer gates; listen to the sudden drop in traffic once you step past the edge."
+        ],
+        zi: [
+          "Morning sun lines up straight down the northern grid; enjoy the rare calm before the imperial perimeter fills.",
+          "Noon flattens the long stone walls of the north; walk slowly so the monumental scale stops feeling demanding.",
+          "Diagonal light picks out crisp stone joints—quiet craft built to outlast whoever happens to be passing today.",
+          "Soft amber side-light calms the rigid northern avenues; find a shaded bench and watch how orderly everything holds.",
+          "Before dusk, sky turns pale behind dark palace roofs; the straight grid feels more protective than strict now.",
+          "Under evening streetlamps, the northern axis stretches out cleanly; your footsteps sound gentler than during the day."
+        ],
+        chou: [
+          "Cool dawn air lingers around the northeast shrines; pause on the lower step before the morning crowds climb.",
+          "Even at 13:00, deep eaves keep the northeast corner cool; step inside the shade instead of fighting the sun.",
+          "Afternoon tilts away early here; mossy stones and dark cedars feel worlds apart from the bright center.",
+          "Amber light grazes only the upper shrine ridges; watch how people slow down instinctively at the slope.",
+          "Last hour of light slips fast off the northeast hills; stay quietly under the trees and notice your own fatigue.",
+          "After dark, shrine lanterns stand out deeply against black woods; pause without rushing to take a photo."
+        ]
+      },
+      wu: { // Kyoto Crow — 七殺 (direct, sharp, territorial, high vantage)
+        shen: [
+          "Morning quiet leaves the low southwest roofs wide open—pick a clear ridge before the street wakes up.",
+          "At 13:00, noon sun drops straight between the lanes; scan the narrow gap below to track every movement.",
+          "Shadows split the tiled rooftops cleanly; claim the shaded wire line where the view stays unobstructed.",
+          "Amber light warms the alleys—watch the neighborhood settle while keeping a firm eye on the rooftops.",
+          "Last hour of daylight hits the low southwest roofs; scan the wire grid above the lanes before evening quiet drops.",
+          "After dark, dim alley lamps draw sharp blind spots; perch high where the street below stays easy to read."
+        ],
+        xu: [
+          "Dawn wind lifts cleanly off the western hills; check the outer ridge line before commuters fill the road.",
+          "Bright 13:00 glare hits the western entryways; drop straight to the highest gate beam overlooking the crowd.",
+          "Long shadows cross the western threshold; mark exactly where town territory stops and hillside begins.",
+          "Afternoon glare catches outbound traffic—hold the corner line and watch who actually crosses the edge.",
+          "With daylight fading on the western ridge, claim the highest torii post and read the thinning crowd below.",
+          "Night pulls dark over the mountain edge; drop out of the lit intersection into the silent upper branches."
+        ],
+        zi: [
+          "Early mist clears over the straight northern grid; the long avenues read like clean flight corridors.",
+          "Overhead sun exposes every wide imperial courtyard; stay high where no shadow hides what moves below.",
+          "Afternoon light carves out the north stone walls—straight, defensible lines with zero wasted curves.",
+          "Warm side-light hits the palace roofs; glide along the ridge where every street intersection stays visible.",
+          "Final hour of light sharpens the northern spine; hold your post as the crowds thin along the stone perimeter.",
+          "Night lights lock the northern avenues into ruler lines—empty, stark, and effortless to patrol from above."
+        ],
+        chou: [
+          "Cold dawn drafts roll down the northeast slope; ride the ridge above the closed shrine gates.",
+          "At 13:00, cool pockets hide beneath the tall cedars; watch the shadowed stairs from an exposed branch.",
+          "The eastern slope darkens first; keep clear sightlines across the uphill border while people climb slowly.",
+          "Late sun grazes only the high northeast roofs; spot the walls built specifically to block something out.",
+          "Shadows close quickly over the northeast corner—retreat to the upper trees before full night settles in.",
+          "After dark, lit lanterns mark tiny clearings in the woods; stay quiet on the perimeter line."
+        ]
+      },
+      shen: { // 100-Yr Machiya — 廉貞 (memory, wear, human warmth inside boundaries)
+        shen: [
+          "Morning sweeping brushes over familiar worn stone steps—the neighborhood wakes in the same rhythm it always has.",
+          "At 13:00, midday heat rests against dark timber beams; hold the cool interior air behind the lattice screen.",
+          "Afternoon light slips past the eaves, warming scuffs on wooden thresholds built by decades of hands.",
+          "Amber light deepens the color of old plaster and cedar; this is the hour the whole street remembers itself.",
+          "Before closing, low sun lights up the narrow lane—watch neighbors nod quietly as they bring laundry inside.",
+          "After dark, paper screens glow like memory boxes; footsteps outside sound softer when timber holds the warmth."
+        ],
+        xu: [
+          "Morning air drifts in from the western hills, carrying pine scent down into the older residential streets.",
+          "Noon light exposes the busy western crossings; feel how newer concrete pushes against older wooden frames.",
+          "Shrine shadows lengthen toward the town edge—the boundary between lived-in rooms and wild hillside softens.",
+          "Amber light catches the outer gates; notice which shopfronts still carry weathered timber beneath fresh paint.",
+          "Closing hour cools the western breeze; the outer edge settles back into the steady hum of homeward traffic.",
+          "Late at night, wind brushes past shutters at the city edge, carrying quiet echoes from the hillside."
+        ],
+        zi: [
+          "Morning light aligns down the straight northern walls; old wood respects stone that has stood just as long.",
+          "At 13:00, stark sun bares the imperial foundation walls—quiet endurance that never needs to announce itself.",
+          "Diagonal shadows catch rough joints in the northern stone; every weathered edge holds decades of rain.",
+          "Warm afternoon sun grazes the long formal eaves, softening the strict grid for a single quiet hour.",
+          "Sky cools behind the northern rooflines; old timber settles softly as evening moisture returns to the air.",
+          "At night, the monumental northern walls grow silent, echoing only an occasional bicycle bell."
+        ],
+        chou: [
+          "Cool dawn mist clings to the northeast shrine steps—damp wood and mossy stone remember every wet season.",
+          "Deep eaves hold lingering cool air even at 13:00; the shaded slope guards quietness like an old hallway.",
+          "Afternoon tilts away quickly on the northeast edge, drawing long shadows over weathered wooden gates.",
+          "Amber light briefly warms the high cedar roofs while lower thresholds already smell of evening damp.",
+          "Final light fades fast off the corner shrines; old plaster absorbs the chill before the streetlights click on.",
+          "After dark, shrine lanterns flicker softly against dark timber—quiet protection holding steady through the night."
+        ]
+      },
+      si: { // 天梁 (rules, propriety, protective shelter)
+        shen: [
+          "Morning order settles into the southwest lanes; watch how clean thresholds and swept steps keep peace.",
+          "At 13:00, bright sun highlights clear wooden fences—respect the small rules that keep private alleys calm.",
+          "Slanted light marks exact borders between private potted plants and shared footpath.",
+          "Amber sun softens the neighborhood; notice how quietly neighbors maintain unspoken boundaries.",
+          "Before closing, warm light grazes the low eaves; check which porches still offer reliable shade.",
+          "After dark, dim corner lamps guard the lane calmly; order stays intact even without crowds."
+        ],
+        xu: [
+          "Morning walkers follow the western ridge cleanly; gates clearly divide town from hillside.",
+          "At 13:00, wide intersections test the boundary rules; note where clear signage keeps people moving steadily.",
+          "Shrine shadows stretch across the pavement—established rituals give the busy crossing its calm.",
+          "Late sun outlines red torii frames; clear thresholds make entering and leaving feel deliberate.",
+          "Last hour cools the western edge; watch foot traffic fold neatly back behind the city line.",
+          "After dark, lit gates hold firm against the black hills—orderly markers in the quiet."
+        ],
+        zi: [
+          "Morning sun aligns with the formal northern avenues; symmetry and rule feel effortless here.",
+          "Noon reveals the clean hierarchy of imperial walls—nothing out of place, nothing rushing.",
+          "Afternoon shadows sharpen straight stone foundations built to uphold lasting order.",
+          "Amber side-light graces the formal hedges and gates; dignified restraint shapes the whole spine.",
+          "Before dusk, straight rooftops silhouette cleanly against the pale sky; rules look protective, not cold.",
+          "Night streetlamps march in strict perspective down the north axis—calm, steady, unambiguous."
+        ],
+        chou: [
+          "Early morning bells rise over the northeast shrines; tradition steadies the sloped terrain.",
+          "Even at 13:00, deep eaves shelter the stone steps; protective structures earn their keep here.",
+          "Shadows lean early across the hillside gates—quiet guardians watching over the corner.",
+          "Warm light touches upper shrine roofs; centuries of custom still buffer the exposed slope.",
+          "Final daylight slips from the trees; notice how calm the ritual edge feels compared to busy roads.",
+          "After dark, lanterns mark safe footing along the mossy stairs—steady guidance in deep shade."
+        ]
+      },
+      wei: { // 無主星・未 (flexible, borrows posture from surroundings)
+        shen: [
+          "Morning air flows easily through southwest alleys; let the quiet street set your walking pace.",
+          "At 13:00, bright light bounces off pale walls; borrow shade from whatever eave is closest.",
+          "Slanted shadows cut open clean gaps between houses—step into the spaces people overlook.",
+          "Amber light turns the lanes soft and porous; adapt naturally to the neighborhood's slow exhale.",
+          "Before closing, warm sun lingers at corners; drift where the alley naturally opens wide.",
+          "After dark, window light spills into empty gaps; let the changing shadows guide where you turn."
+        ],
+        xu: [
+          "Morning mist drifts across the western boundary; notice how the city loosens as hills appear.",
+          "Noon crowds pull along the wide crossings; slip easily between groups without forcing a path.",
+          "Afternoon shadows blur the curb between shrine ground and public road.",
+          "Warm late light softens the red pillars; stand where street noise fades into tree rustle.",
+          "Last hour cools the ridge; adjust your stride as the crowd thins away from the edge.",
+          "Night opens quiet pockets beyond the streetlights; stay tuned to the changing wind."
+        ],
+        zi: [
+          "Morning lines up cleanly along the north grid; mirror the calm pace of early walkers.",
+          "At 13:00, wide open courtyards leave nowhere to hide—move light and stay adaptable.",
+          "Diagonal shadows soften the rigid northern stone walls, opening quiet resting pockets.",
+          "Amber light grazes the formal facades; even strict symmetry feels momentarily relaxed.",
+          "Before dusk, sky shifts above the palace roofs; notice the faint gap between order and mood.",
+          "After dark, empty avenues echo softly; let your pace match the stillness around you."
+        ],
+        chou: [
+          "Cool dawn drifts off the northeast slope; step lightly around the damp stone edges.",
+          "Deep shade at 13:00 keeps the corner fluid and calm—shift into the coolest pocket.",
+          "Afternoon light angles away fast; watch how quickly bright rock turns soft and dark.",
+          "Warm light touches high cedars while the ground stays cool; hold both moods at once.",
+          "Final hour drops the temperature along the hillside; pause where open air meets trees.",
+          "After dark, lantern light blurs into dark leaves—let the quiet set your direction."
+        ]
+      },
+      chen: { // 紫微天相 (dignity, poise, proportion, balance)
+        shen: [
+          "Morning sweeps restore dignity to the southwest lanes; even small frontages look composed.",
+          "At 13:00, bright sun shows the clean proportion of wooden screens and tiled roofs.",
+          "Slanted shadows frame every doorway neatly—notice how balance lives inside small spaces.",
+          "Amber light elevates humble plaster walls into calm, poised compositions.",
+          "Before closing, warm sun lingers across aligned eaves; modest scale feels deeply dignified.",
+          "After dark, paper lanterns hang at even heights, giving the narrow lane quiet poise."
+        ],
+        xu: [
+          "Morning frames the western hills cleanly beyond the avenue's symmetrical gates.",
+          "At 13:00, wide crossings test the street's visual balance; seek the calmest centerline.",
+          "Long shadows anchor the shrine entrances, balancing busy traffic with formal stillness.",
+          "Amber light catches tall torii pillars; proportion holds the threshold together cleanly.",
+          "Before dusk, crowds clear enough to read the balanced frame of road and ridge.",
+          "After dark, warm gate lamps hold dignified presence against the dark mountain."
+        ],
+        zi: [
+          "Morning sunlight locks squarely onto the northern axis—pure proportion and calm authority.",
+          "At 13:00, imperial stone walls command the wide frame without needing ornament.",
+          "Afternoon shadows lend crisp relief to the balanced northern facades.",
+          "Warm side-light brings richness to formal roofs and trimmed garden hedges.",
+          "Final hour deepens the sky behind dark palace ridges; grandeur feels serene.",
+          "Night streetlamps align in effortless perspective down the quiet northern spine."
+        ],
+        chou: [
+          "Dawn stillness lends formal grace to the elevated northeast shrine approaches.",
+          "At 13:00, deep eaves balance bright gravel courtyards with cool, composed shade.",
+          "Early shadows emphasize the poised climb of weathered stone terraces.",
+          "Amber light crowns the upper sanctuary roofs while lower paths cool quietly.",
+          "Last hour draws crisp contrast between lit cedar trunks and dark slopes.",
+          "After dark, evenly spaced lanterns guide the eye gracefully up the hillside."
+        ]
+      },
+      you: { // 無主星・酉 (transition, blank space, echoes & traces)
+        shen: [
+          "Early quiet leaves fresh water marks on southwest stones—traces of someone who just stepped inside.",
+          "At 13:00, bright air feels still between the houses; listen for faint sounds behind closed screens.",
+          "Slanted shadows turn alley walls into blank canvases catching passing bicycle echoes.",
+          "Amber light warms empty thresholds where conversations faded moments ago.",
+          "Before closing, low sun highlights quiet corners holding nothing but lingering warmth.",
+          "After dark, faint kitchen scents and distant TV murmurs drift into the quiet lane."
+        ],
+        xu: [
+          "Dawn wind carries cool mountain scent straight through the silent western gates.",
+          "Noon traffic passes quickly over the boundary; focus on the brief pauses between waves.",
+          "Afternoon shadows sweep across the crossing like silent marks of shifting hours.",
+          "Late sun softens the red pillars while fading footsteps trail toward the hills.",
+          "Final hour blurs town noise into hillside wind—stand in the quiet overlap.",
+          "After dark, empty crosswalks hold only the echo of distant evening bells."
+        ],
+        zi: [
+          "Morning opens pure blank space down the wide northern avenues before rush hour starts.",
+          "At 13:00, sunlight leaves crisp white gravel echoing softly beneath slow footsteps.",
+          "Long shadows stretch thin across stone walls like quiet marks of passing time.",
+          "Amber light fades gently off formal eaves, leaving cool empty air behind.",
+          "Before dusk, open sky widens over the northern grid—quiet breath between day and night.",
+          "After dark, streetlights carve silent pools of glow along the empty stone edge."
+        ],
+        chou: [
+          "Cold dawn hangs quietly around the northeast shrines like lingering incense.",
+          "At 13:00, deep shade softens street noise to a hushed echo beneath the cedars.",
+          "Early shadows slip over mossy steps carrying damp air from the hidden slope.",
+          "Late light catches dust motes drifting lazily across the quiet shrine path.",
+          "Final hour turns the corner cooler; small rustles in the trees sound surprisingly clear.",
+          "After dark, faint lantern glow fades into blank woods holding nothing but stillness."
+        ]
+      },
+      mao: { // 天機巨門 (supportive, observant of unspoken borders & fine detail)
+        shen: [
+          "Morning routines trace fine lines along southwest lanes—notice small kindnesses left by doorways.",
+          "At 13:00, sharp sun reveals tiny cracks in plaster walls and clever drainage seams.",
+          "Slanted shadows expose subtle markers showing where public path yields to private home.",
+          "Amber light brings out small details: hand-written signs, repaired wood joints, neat flowerpots.",
+          "Before closing, low sun highlights tucked-away side paths most visitors walk straight past.",
+          "After dark, dim lamps trace narrow turnings; listen closely to the quiet edges."
+        ],
+        xu: [
+          "Morning walkers reveal unspoken shortcuts linking town streets to the western ridge.",
+          "At 13:00, bright glare sharpens curbs, bollards, and signs directing the boundary flow.",
+          "Afternoon shadows uncover subtle shifts where paved city gives way to packed dirt.",
+          "Late light catches faded wooden plaques explaining old rules near the crossing.",
+          "Final hour thins the crowd enough to notice quiet side gates beside the main torii.",
+          "After dark, faint street reflections show exactly where the hill path bends away."
+        ],
+        zi: [
+          "Morning light picks out precise stone cuts lining the straight northern avenues.",
+          "At 13:00, exposed walls display every careful repair made over decades of rain.",
+          "Afternoon shadows accentuate subtle drainage channels running beneath formal hedges.",
+          "Warm side-light makes hidden masonry seams stand out along the imperial backing.",
+          "Before dusk, watch how calmly traffic obeys the straight grid lines at the edge.",
+          "After dark, distant hums and small gravel crunches read sharply in the clear air."
+        ],
+        chou: [
+          "Dawn mist highlights where water naturally drains down the northeast shrine slope.",
+          "At 13:00, cool shade reveals moss clinging carefully to specific damp stone joints.",
+          "Early shadows mark the subtle transition between flat road and steep sacred ground.",
+          "Amber light grazes worn steps showing exactly where generations placed their feet.",
+          "Final hour exposes quiet stone lanterns guiding hikers past the uneven roots.",
+          "After dark, soft pools of light pick out subtle forks along the uphill trail."
+        ]
+      },
+      xu: { // 貪狼・戌 (connection, recognition, lively signals & exchanges)
+        shen: [
+          "Morning greets neighbors opening wooden shutters—small nods tie the southwest lanes together.",
+          "At 13:00, bright signs and neatly displayed plants quietly invite passersby to look closer.",
+          "Afternoon shadows soften doorways where small cafes and studios catch wandering eyes.",
+          "Amber light turns the lanes magnetic—warm glow spills onto the street inviting conversation.",
+          "Before closing, low sun makes every corner shop window sparkle warmly against the wood.",
+          "After dark, glowing paper lanterns turn narrow alleys into intimate stages for evening talk."
+        ],
+        xu: [
+          "Morning hikers exchange quick hellos right where the western avenue meets the hills.",
+          "At 13:00, busy crossings hum with energy; storefronts and signs compete cleanly for attention.",
+          "Afternoon sun pulls lively crowds toward red torii gates and open street corners.",
+          "Warm light deepens the buzz of travelers trading directions and sharing photos.",
+          "Last hour turns the western edge golden—every departing figure stands out brightly.",
+          "After dark, warm shop windows glow vividly against the dark backdrop of the ridge."
+        ],
+        zi: [
+          "Morning joggers and early walkers share brief smiles down the wide northern spine.",
+          "At 13:00, sunlit plazas draw groups pausing to take in the grand northern vista.",
+          "Afternoon light softens the formal avenues enough to invite relaxed strolling.",
+          "Amber side-light turns the straight stone facades warmly photogenic.",
+          "Before dusk, lingering couples and photographers gather along the northern horizon line.",
+          "After dark, lit corners along the avenues anchor quiet late-evening conversations."
+        ],
+        chou: [
+          "Early visitors greet each other softly while climbing the cool northeast shrine steps.",
+          "At 13:00, shaded benches attract travelers escaping the sun for quiet breaks.",
+          "Afternoon shadows gather small clusters near wooden prayer plaques and water basins.",
+          "Amber light warms the upper shrine courtyard, drawing eyes toward bright vermilion trim.",
+          "Last hour gives glowing lantern edges that catch every passing glance.",
+          "After dark, intimate lantern light keeps the hillside entrance warmly welcoming."
+        ]
+      },
+      yin: { // 貪狼・寅 (mutual recognition, lively urban junctions)
+        shen: [
+          "Morning errands spark brief friendly exchanges across clean southwest intersections.",
+          "At 13:00, bright light highlights charming small signs tucked along residential corners.",
+          "Afternoon shadows invite spontaneous detours down sunlit wooden side streets.",
+          "Amber light warms every open sliding door—curiosity naturally draws you closer.",
+          "Before closing, low sun turns neighborhood corners into glowing meeting spots.",
+          "After dark, warm window glow makes quiet alleys feel unexpectedly alive."
+        ],
+        xu: [
+          "Morning commuters cross lively western junctions full of crisp movement.",
+          "At 13:00, bright light puts shops, cyclists, and visitors in vivid motion at the edge.",
+          "Afternoon warmth gathers crowds cleanly around the outer gates and bus stops.",
+          "Late sun highlights colorful signage pulsing along the transitional avenues.",
+          "Before dusk, golden light frames bustling travelers heading home or up the ridge.",
+          "After dark, glowing streetlamps trace energetic arcs past the darkened hills."
+        ],
+        zi: [
+          "Morning pace briskly energizes the clean northern crossroads.",
+          "At 13:00, open sightlines turn wide corners into natural places to pause and observe.",
+          "Afternoon sun pulls steady streams of walkers along the handsome stone walls.",
+          "Amber light brings warm life to formal facades across the northern grid.",
+          "Final hour sparks quiet admiration as sky color warms behind straight rooflines.",
+          "After dark, crisp streetlights frame solitary evening walkers with theatrical clarity."
+        ],
+        chou: [
+          "Dawn energy brings early hikers straight up the crisp northeast corner paths.",
+          "At 13:00, cool shaded springs attract steady quiet streams of thirsty visitors.",
+          "Afternoon light dances across prayer boards swaying gently in the hillside breeze.",
+          "Amber sun flashes bright red paint along the elevated shrine pavilions.",
+          "Last hour lights up hanging lanterns turning the uphill walk warmly inviting.",
+          "After dark, tiny glowing markers trace active paths through the quiet woods."
+        ]
+      },
+      chou: { // 太陽太陰 (switches between exposure & retention, lit & shadow)
+        shen: [
+          "Morning hits one side of the southwest lane brightly while leaving the opposite wall cool.",
+          "At 13:00, noon divides the alley between crisp sun patches and deep protective shade.",
+          "Afternoon tilts the bright side smoothly onto worn wooden screens.",
+          "Amber light glows warmly on exposed roofs while narrow passages underneath stay dim.",
+          "Before closing, low sun throws high contrast between dark shadows and bright windows.",
+          "After dark, warm interior light shines out while exterior lanes pull calmly into shadow."
+        ],
+        xu: [
+          "Morning sun illuminates the open western avenue while hills stay wrapped in cool shadow.",
+          "At 13:00, exposed intersections glare brightly right beside deep shaded shrine gates.",
+          "Afternoon shifts bright glare away from the town road toward the upper ridge.",
+          "Amber sun lights red gates vividly while wooded paths behind remain deeply dim.",
+          "Final hour holds crisp twilight: dark trees against glowing amber horizon.",
+          "After dark, bright streetlamps alternate sharply with black hillside silhouettes."
+        ],
+        zi: [
+          "Morning sun paints the eastern faces of northern stone walls bright while western faces rest.",
+          "At 13:00, the straight spine sits fully exposed—zero shade to hide the monumental scale.",
+          "Afternoon shifts crisp shadows cleanly across the wide northern gravel.",
+          "Amber side-light turns every formal edge half gold, half cool slate.",
+          "Before dusk, glowing sky balances neatly behind dark palace silhouettes.",
+          "After dark, bright evenly spaced lamps carve pools of glow out of deep quiet."
+        ],
+        chou: [
+          "Dawn hits the high northeast ridges first while lower corners stay wrapped in cool shade.",
+          "At 13:00, bright stone courtyards sit directly beside dark, sheltered cedar groves.",
+          "Afternoon pulls warmth quickly away from the slope, deepening natural shadow pockets.",
+          "Amber light grazes high shrine eaves while mossy steps remain deeply cool.",
+          "Last hour creates rich tension between glowing lantern warmth and fading twilight.",
+          "After dark, bright shrine fires hold calm balance against the dark mountain."
+        ]
+      },
+      zi: { // 武曲天府 (practicality, load-bearing craft, material richness)
+        shen: [
+          "Morning light shows sturdy timber foundations supporting southwest lanes cleanly.",
+          "At 13:00, bright sun reveals honest craftsmanship in aged cedar beams and fitted tiles.",
+          "Afternoon shadows highlight solid stone plinths keeping wooden walls dry for decades.",
+          "Amber light enriches dark wood grain and dense clay roof textures.",
+          "Before closing, low sun reveals the grounded weight of tightly packed neighborhood roofs.",
+          "After dark, firm timber shutters lock down tightly, holding calm interior warmth."
+        ],
+        xu: [
+          "Morning outlines heavy timber beams bracing the western gates against mountain wind.",
+          "At 13:00, glare highlights dense paving stones carrying daily waves of heavy traffic.",
+          "Afternoon shadows accent stout stone walls stabilizing the western ridge edge.",
+          "Amber light warms rich red lacquer and thick iron hardware along the torii posts.",
+          "Final hour cools the ridge while durable granite curbs anchor the boundary line.",
+          "After dark, substantial stone foundations sit quietly steady under bright streetlamps."
+        ],
+        zi: [
+          "Morning reveals the massive precision of northern stone walls built to endure centuries.",
+          "At 13:00, stark sun tests every heavy joint—zero ornament, pure load-bearing craft.",
+          "Afternoon shadows emphasize the solid thickness of formal imperial roofs.",
+          "Amber side-light brings tactile richness out of granite, cypress, and gravel.",
+          "Before dusk, straight structural silhouettes read with unmistakable permanence.",
+          "After dark, the northern walls hold quiet, unshakeable mass under dim skies."
+        ],
+        chou: [
+          "Cold dawn settles over hefty mossy retaining walls bracing the northeast hillside.",
+          "At 13:00, deep eaves shelter massive timber pillars anchored firmly into rock.",
+          "Early shadows highlight heavy stone stairs worn smooth by generations of weight.",
+          "Amber light warms dense cedar trunks supporting the quiet slope above the city.",
+          "Last hour sharpens the sturdy silhouettes of corner shrines holding the ridge.",
+          "After dark, solid stone bases sit calmly grounded beneath glowing lantern light."
+        ]
+      }
+    };
 
     const STEM_SI_HUA = {
       "甲": { lu: "廉貞", quan: "破軍", ke: "武曲", ji: "太陽" },
@@ -931,7 +1306,6 @@
       { label: "100-Yr Machiya (申)",  name: "100-Yr Machiya",  originId: "shen" }
     ];
 
-    // Pure Deterministic Hash preserving casing and spaces as personal nuance
     function hashToPalaceId(rawStr) {
       if (!rawStr) return "hai";
       let hash = 0;
@@ -944,7 +1318,7 @@
     let state = {
       name: "Visiting Artist",
       originId: "hai",
-      hourIdx: getDoubleHourIndex(new Date().getHours()),
+      slotIdx: getSlotIndex(new Date().getHours()),
       rxNumber: 42
     };
 
@@ -1016,8 +1390,8 @@
       if (e.key === "Enter") handleCustomAssign();
     });
 
-    document.getElementById("switchHourBtn").addEventListener("click", () => {
-      state.hourIdx = (state.hourIdx + 1) % 12;
+    document.getElementById("switchSlotBtn").addEventListener("click", () => {
+      state.slotIdx = (state.slotIdx + 1) % TIME_SLOTS.length;
       state.rxNumber++;
       render();
     });
@@ -1025,7 +1399,7 @@
     function buildQrHtml() {
       let html = "";
       for (let i = 0; i < 25; i++) {
-        const on = ((i * 7 + state.rxNumber + state.hourIdx) % 3 !== 0) || i < 5 || i % 5 === 0;
+        const on = ((i * 7 + state.rxNumber + state.slotIdx) % 3 !== 0) || i < 5 || i % 5 === 0;
         html += `<div class="qr-cell ${on ? "" : "off"}"></div>`;
       }
       return html;
@@ -1034,13 +1408,13 @@
     function render() {
       const origin = PALACES.find(p => p.id === state.originId);
       const roleFlying = getRoleFlyingMap(origin.stem);
-      const timeSlot = DOUBLE_HOURS[state.hourIdx];
+      const slot = TIME_SLOTS[state.slotIdx];
 
       document.getElementById("flyingSummary").textContent =
         `Stem: ${origin.stem}干 (${origin.branch})`;
 
       document.getElementById("centerNote").innerHTML =
-        `<strong>ORIGIN</strong>: ${origin.stem}${origin.branch} · ${origin.star}<br><strong>TIME</strong>: ${timeSlot.branch}時`;
+        `<strong>ORIGIN</strong>: ${origin.stem}${origin.branch} · ${origin.star}<br><strong>SLOT</strong>: ${slot.range}`;
 
       const grid = document.getElementById("chartGrid");
       grid.querySelectorAll(".palace").forEach(el => el.remove());
@@ -1093,13 +1467,16 @@
       const promptHtml = CITY_SI_HUA.map(s => {
         const tp = PALACES.find(p => p.id === s.targetId);
         const newTheme = getRotatedPalaceTheme(state.originId, tp.id);
+        const noteText = (COMMENTS[state.originId] && COMMENTS[state.originId][s.targetId])
+          ? COMMENTS[state.originId][s.targetId][state.slotIdx]
+          : "";
 
         return `
           <div class="r-prompt p-${s.key}">
             <div class="tag">${s.label} → ${tp.dir} [${tp.stem}${tp.branch}]</div>
             <div class="geo">${s.geo}</div>
             <div class="reframe">${newTheme.zh} (${newTheme.spatial} / ${newTheme.en})</div>
-            <div class="oracle">${timeSlot.action} ${newTheme.oracle} ${s.siteTail}</div>
+            <div class="note">${noteText}</div>
           </div>
         `;
       }).join("");
@@ -1114,11 +1491,9 @@
         <div class="r-double"></div>
 
         <div class="r-kv"><span>DATE</span><span>${dateStr}</span></div>
-        <div class="r-kv"><span>TIME</span><span>${timeSlot.branch}時 (${timeSlot.name} · ${timeSlot.range})</span></div>
+        <div class="r-kv"><span>SLOT</span><span>${slot.label} (${slot.range})</span></div>
         <div class="r-kv"><span>ROLE</span><span>${state.name}</span></div>
         <div class="r-kv"><span>ORIGIN</span><span>${origin.stem}${origin.branch} (${origin.star})</span></div>
-
-        <div class="r-time-cue">${timeSlot.cue}</div>
 
         <div class="r-lens-box">
           <div class="r-lens-title">[THE LENS / 角色人格] — ${origin.star}</div>
@@ -1135,7 +1510,7 @@
 | 巳  | 午S | 未  | 申祿|
 +-----+-----+-----+-----+
 | 辰  |  KYOTO 794  | 酉  |
-+-----+  [${origin.stem}${origin.branch} · ${timeSlot.branch}時] +-----+
++-----+ [${origin.stem}${origin.branch} · ${slot.range.slice(0,5)}] +-----+
 | 卯  |             | 戌權|
 +-----+-----+-----+-----+
 | 寅  | 丑忌| 子科| 亥  |
